@@ -355,7 +355,7 @@ function leaveWaitingRoom() {
         <h3 id="demoName">Demo Participant 1</h3>
         <div id="demoFlag" style="font-size:65px;margin:15px;">🌍</div>
 <p id="demoCountry">Kenya</p>
-        <p style="color:#20d99a;">Fictional demo profile</p>
+        <p id="demoLanguage">Language: English</p> <p id="demoInterests">Interests: Music, Football, Travel</p> <p style="color:#20d99a;">Fictional demo profile</p>
     </div>
 
     <div class="controls">
@@ -456,6 +456,11 @@ const demoProfiles = countryData.map((country, index) => ({
 let demoIndex = 0;
 
 function nextDemo() {
+    document.getElementById("demoLanguage").textContent =
+    "Language: " + demoProfiles[demoIndex].language;
+
+document.getElementById("demoInterests").textContent =
+    "Interests: " + demoProfiles[demoIndex].interests.join(", ");
     demoIndex = (demoIndex + 1) % demoProfiles.length;
 
     document.getElementById("demoName").textContent =
