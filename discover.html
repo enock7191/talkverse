@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TALKVERSE | Discover</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#080e1b;color:white}
+header{background:#101b2d;padding:22px 8%;display:flex;justify-content:space-between}
+.logo{color:#20d69b;font-size:23px;font-weight:bold}
+a{color:#20d69b;text-decoration:none}
+main{max-width:1100px;margin:40px auto;padding:20px}
+h1{font-size:36px;margin-bottom:12px}
+.intro{color:#aab8ca;margin-bottom:30px}
+.hero{background:linear-gradient(120deg,#103c3b,#11233d);padding:35px;border-radius:16px;margin-bottom:30px}
+.hero h2{color:#20d69b;margin-bottom:12px}
+.search{width:100%;padding:15px;background:#111f33;border:1px solid #30445c;border-radius:8px;color:white;margin-bottom:25px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#111f33;border:1px solid #20354c;border-radius:13px;padding:24px}
+.flag{font-size:38px;margin-bottom:12px}
+.card h2{color:#20d69b;margin-bottom:8px}
+.card p{color:#bdc9d8;line-height:1.6}
+.notice{background:#14283a;border-left:4px solid #20d69b;padding:20px;margin-top:30px;border-radius:8px;line-height:1.6}
+footer{text-align:center;padding:30px;color:#8292a8}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">TALKVERSE 🌍</div>
+<a href="dashboard.html">Dashboard</a>
+</header>
+
+<main>
+
+<h1>Discover the World 🌍</h1>
+<p class="intro">Explore countries, cultures, languages and traditions.</p>
+
+<div class="hero">
+<h2>One World. Many Stories.</h2>
+<p>Every country has something special to discover. Start exploring!</p>
+</div>
+
+<input class="search" id="search" type="text"
+placeholder="Search for a country..."
+oninput="searchCountries()">
+
+<div class="grid" id="countries">
+
+<div class="card" data-country="kenya">
+<div class="flag">🇰🇪</div>
+<h2>Kenya</h2>
+<p>Discover wildlife, diverse cultures, beautiful landscapes and Swahili traditions.</p>
+</div>
+
+<div class="card" data-country="japan">
+<div class="flag">🇯🇵</div>
+<h2>Japan</h2>
+<p>Explore Japanese traditions, food, technology and beautiful landscapes.</p>
+</div>
+
+<div class="card" data-country="brazil">
+<div class="flag">🇧🇷</div>
+<h2>Brazil</h2>
+<p>Discover music, football, rainforests and vibrant cultural traditions.</p>
+</div>
+
+<div class="card" data-country="france">
+<div class="flag">🇫🇷</div>
+<h2>France</h2>
+<p>Explore art, architecture, food and famous historical landmarks.</p>
+</div>
+
+<div class="card" data-country="india">
+<div class="flag">🇮🇳</div>
+<h2>India</h2>
+<p>Discover languages, festivals, history and regional traditions.</p>
+</div>
+
+<div class="card" data-country="canada">
+<div class="flag">🇨🇦</div>
+<h2>Canada</h2>
+<p>Explore natural landscapes, cities and cultural diversity.</p>
+</div>
+
+<div class="card" data-country="egypt">
+<div class="flag">🇪🇬</div>
+<h2>Egypt</h2>
+<p>Discover ancient history, monuments and the Nile River.</p>
+</div>
+
+<div class="card" data-country="italy">
+<div class="flag">🇮🇹</div>
+<h2>Italy</h2>
+<p>Explore Roman history, art, architecture and regional cuisine.</p>
+</div>
+
+</div>
+
+<div class="notice">
+<h2>🛡️ Discover Safely</h2>
+<p>Explore cultures respectfully. Do not share private information
+or reveal your live location to strangers. Country exploration
+does not connect you to real people.</p>
+</div>
+
+<p style="margin-top:25px"><a href="index.html">← Back to homepage</a></p>
+
+</main>
+
+<footer>
+© 2026 TALKVERSE 🌍 | Connect. Discover. Respect.
+</footer>
+
+<script>
+function searchCountries(){
+    const query=document.getElementById("search").value.toLowerCase();
+    document.querySelectorAll(".card").forEach(card=>{
+        card.style.display=card.dataset.country.includes(query)?"block":"none";
+    });
+}
+</script>
+
+</body>
+</html>
