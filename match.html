@@ -305,6 +305,36 @@ endButton.addEventListener("click", () => {
     statusText.textContent = "Chat ended.";
 });
 </script>
+<div class="panel" id="waitingRoom">
+    <h2>🌍 TALKVERSE Waiting Room</h2>
 
+    <p id="waitingStatus">
+        Ready to meet someone?
+    </p>
+
+    <button class="primary" onclick="joinWaitingRoom()">
+        Join Waiting Room
+    </button>
+
+    <button class="danger" onclick="leaveWaitingRoom()">
+        Leave Waiting Room
+    </button>
+
+    <p class="note">
+        Demo only. No real users are connected.
+    </p>
+</div>
+
+<script>
+function joinWaitingRoom() {
+    document.getElementById("waitingStatus").textContent =
+        "Searching for a safe demo match...";
+}
+
+function leaveWaitingRoom() {
+    document.getElementById("waitingStatus").textContent =
+        "You have left the waiting room.";
+}
+</script>
 </body>
 </html>
