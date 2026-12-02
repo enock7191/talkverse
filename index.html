@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TALKVERSE | Meet The World</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080e1b;
+  color: white;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 8%;
+  border-bottom: 1px solid #1d2b40;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  color: #38e6b0;
+}
+
+nav a {
+  color: #c5d0df;
+  text-decoration: none;
+  margin-left: 25px;
+}
+
+.hero {
+  text-align: center;
+  padding: 100px 20px 70px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 65px);
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #38e6b0;
+}
+
+.hero p {
+  color: #a7b5c9;
+  font-size: 18px;
+  max-width: 600px;
+  margin: auto;
+  line-height: 1.7;
+}
+
+.actions {
+  margin-top: 35px;
+}
+
+button {
+  padding: 15px 28px;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.primary {
+  background: #38e6b0;
+  color: #07131d;
+  font-weight: bold;
+}
+
+.secondary {
+  background: #19263b;
+  color: white;
+  margin-left: 10px;
+}
+
+.globe {
+  font-size: 100px;
+  margin: 40px 0 15px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 40px 8% 80px;
+}
+
+.card {
+  background: #111d30;
+  padding: 30px;
+  border: 1px solid #24344c;
+  border-radius: 15px;
+}
+
+.card h3 {
+  color: #38e6b0;
+  margin: 15px 0;
+}
+
+.card p {
+  color: #a7b5c9;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #8292a8;
+  border-top: 1px solid #1d2b40;
+}
+
+#notice {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000c;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal {
+  background: #142239;
+  padding: 30px;
+  border-radius: 15px;
+  max-width: 430px;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.modal h2 {
+  color: #38e6b0;
+  margin-bottom: 15px;
+}
+
+.modal button {
+  margin-top: 20px;
+}
+
+@media(max-width:600px) {
+  header { padding: 20px; }
+  nav a { margin-left: 10px; font-size: 12px; }
+  .hero { padding-top: 65px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">TALKVERSE 🌍</div>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#safety">Safety</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>THE WORLD IS<br>
+  <span>ONE CONVERSATION</span><br>
+  AWAY.</h1>
+
+  <p>
+    Meet new people, discover different cultures
+    and connect with the world through video.
+  </p>
+
+  <div class="actions">
+    <button class="primary" onclick="showNotice()">
+      GET STARTED →
+    </button>
+    <button class="secondary" onclick="location.href='#features'">
+      Explore
+    </button>
+  </div>
+
+  <div class="globe">🌐</div>
+</section>
+
+<section class="features" id="features">
+
+  <div class="card">
+    <div>🌍</div>
+    <h3>Worldwide Connections</h3>
+    <p>Discover people and cultures from around the world.</p>
+  </div>
+
+  <div class="card">
+    <div>🎥</div>
+    <h3>Live Video Chat</h3>
+    <p>Experience real-time video conversations.</p>
+  </div>
+
+  <div class="card">
+    <div>🛡️</div>
+    <h3>Age-Based Safety</h3>
+    <p>Separate age groups, supervised minor rooms and adult-only spaces.</p>
+  </div>
+
+  <div class="card" id="safety">
+    <div>🚨</div>
+    <h3>Safety Controls</h3>
+    <p>Reporting, blocking and moderation are essential parts of the platform.</p>
+  </div>
+
+</section>
+
+<footer>
+  © 2026 TALKVERSE. Connect with the world responsibly.
+</footer>
+
+<div id="notice">
+  <div class="modal">
+    <h2>Welcome to TALKVERSE</h2>
+    <p>
+      Before registration, users will need an appropriate
+      age check. Minors will only access supervised,
+      moderated group rooms with guardian consent.
+      Adults will use a separate adult-only service.
+    </p>
+    <p>
+      Account registration and video matching are
+      not yet available in this prototype.
+    </p>
+    <button class="primary" onclick="closeNotice()">Got it</button>
+  </div>
+</div>
+
+<script>
+function showNotice() {
+  document.getElementById("notice").style.display = "flex";
+}
+
+function closeNotice() {
+  document.getElementById("notice").style.display = "none";
+}
+</script>
+
+</body>
+</html>
