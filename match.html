@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TALKVERSE | Match</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080e1b;
+    color: white;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+a {
+    color: #20d99a;
+    text-decoration: none;
+}
+
+h1 {
+    color: #20d99a;
+    margin-bottom: 10px;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+}
+
+.panel {
+    background: #111c30;
+    border: 1px solid #263852;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.choices {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 13px 18px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.choice {
+    flex: 1;
+    background: #20334c;
+    color: white;
+}
+
+.choice.active {
+    background: #087c61;
+}
+
+.primary {
+    background: #20d99a;
+    color: #07151b;
+}
+
+.secondary {
+    background: #34445c;
+    color: white;
+}
+
+.danger {
+    background: #a83246;
+    color: white;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.video-box {
+    width: 100%;
+    min-height: 220px;
+    background: #050a13;
+    border: 1px solid #263852;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+video {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+}
+
+.status {
+    color: #20d99a;
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none;
+}
+
+.note {
+    color: #b6c4d5;
+    font-size: 13px;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+@media(max-width:500px) {
+    .choices {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <strong>🌍 TALKVERSE</strong>
+    <a href="dashboard.html">← Dashboard</a>
+</header>
+
+<div class="container">
+
+<h1>🌍 Meet Someone New</h1>
+<p>Choose how you would like to communicate.</p>
+
+<div class="panel">
+
+    <h2>Choose Chat Mode</h2>
+
+    <div class="choices">
+        <button class="choice active" id="textChoice">
+            💬 Text Chat
+        </button>
+
+        <button class="choice" id="videoChoice">
+            🎥 Video Chat
+        </button>
+    </div>
+
+    <div id="videoSection" class="hidden">
+
+        <h3 style="margin-top:20px;">Camera Preview</h3>
+
+        <div class="video-box">
+            <video id="localVideo" autoplay muted playsinline></video>
+            <p id="cameraMessage">Camera preview will appear here.</p>
+        </div>
+
+        <div class="controls">
+            <button class="secondary" id="cameraButton">
+                Turn On Camera
+            </button>
+        </div>
+
+    </div>
+
+    <div class="controls">
+        <button class="primary" id="startButton">
+            Start Chat
+        </button>
+
+        <button class="secondary" id="skipButton">
+            Skip
+        </button>
+
+        <button class="danger" id="endButton">
+            End Chat
+        </button>
+    </div>
+
+    <p class="status" id="status">
+        Choose a chat mode to begin.
+    </p>
+
+    <p class="note">
+        Demonstration only: no real people are connected.
+        Camera access requires your permission. You can leave
+        whenever you want.
+    </p>
+
+</div>
+
+</div>
+
+<script>
+const textChoice = document.getElementById("textChoice");
+const videoChoice = document.getElementById("videoChoice");
+const videoSection = document.getElementById("videoSection");
+const startButton = document.getElementById("startButton");
+const skipButton = document.getElementById("skipButton");
+const endButton = document.getElementById("endButton");
+const cameraButton = document.getElementById("cameraButton");
+const localVideo = document.getElementById("localVideo");
+const cameraMessage = document.getElementById("cameraMessage");
+const statusText = document.getElementById("status");
+
+let mode = "text";
+let cameraStream = null;
+let active = false;
+
+function selectMode(selected) {
+    mode = selected;
+
+    textChoice.classList.toggle("active", mode === "text");
+    videoChoice.classList.toggle("active", mode === "video");
+
+    videoSection.classList.toggle("hidden", mode !== "video");
+
+    stopCamera();
+
+    statusText.textContent = mode === "text"
+        ? "Text chat selected."
+        : "Video chat selected.";
+}
+
+textChoice.addEventListener("click", () => selectMode("text"));
+videoChoice.addEventListener("click", () => selectMode("video"));
+
+async function startCamera() {
+    try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false
+        });
+
+        localVideo.srcObject = cameraStream;
+        localVideo.classList.remove("hidden");
+        cameraMessage.classList.add("hidden");
+        cameraButton.textContent = "Camera On";
+        statusText.textContent = "Your camera preview is ready.";
+    } catch (error) {
+        statusText.textContent =
+            "Camera permission was not granted or the camera is unavailable.";
+    }
+}
+
+function stopCamera() {
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+    }
+
+    localVideo.srcObject = null;
+    localVideo.classList.add("hidden");
+    cameraMessage.classList.remove("hidden");
+    cameraButton.textContent = "Turn On Camera";
+}
+
+cameraButton.addEventListener("click", startCamera);
+
+startButton.addEventListener("click", async () => {
+    active = true;
+
+    if (mode === "video" && !cameraStream) {
+        await startCamera();
+    }
+
+    statusText.textContent = mode === "text"
+        ? "Text chat demo started. Waiting for a secure matching service."
+        : "Video preview demo started. Waiting for a secure matching service.";
+});
+
+skipButton.addEventListener("click", () => {
+    if (!active) {
+        statusText.textContent = "Start a demo first.";
+        return;
+    }
+
+    stopCamera();
+    active = false;
+    statusText.textContent =
+        "Demo skipped. Real random matching is not connected yet.";
+});
+
+endButton.addEventListener("click", () => {
+    active = false;
+    stopCamera();
+    statusText.textContent = "Chat ended.";
+});
+</script>
+
+</body>
+</html>
