@@ -1,122 +1,105 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TALKVERSE | Join the World</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
 body{
- font-family:Arial,sans-serif;
- background:#080e1b;
- color:white;
- min-height:100vh;
- display:flex;
- justify-content:center;
- align-items:center;
- padding:25px;
+font-family:Arial,sans-serif;
+background:#080e1b;
+color:white;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:25px;
 }
-
 .container{
- width:100%;
- max-width:480px;
- background:#111d30;
- border:1px solid #263951;
- border-radius:20px;
- padding:35px;
+width:100%;
+max-width:480px;
+background:#111d30;
+border:1px solid #263951;
+border-radius:20px;
+padding:35px;
 }
-
 .logo{
- text-align:center;
- color:#38e6b0;
- font-size:30px;
- font-weight:bold;
- margin-bottom:12px;
+text-align:center;
+color:#38e6b0;
+font-size:30px;
+font-weight:bold;
+margin-bottom:12px;
 }
-
 h2{text-align:center;margin:20px 0}
-
 .subtitle{
- text-align:center;
- color:#a7b5c9;
- line-height:1.6;
- margin-bottom:25px;
+text-align:center;
+color:#a7b5c9;
+line-height:1.6;
+margin-bottom:25px;
 }
-
 label{
- display:block;
- margin:16px 0 8px;
- color:#c5d0df;
+display:block;
+margin:16px 0 8px;
+color:#c5d0df;
 }
-
 input{
- width:100%;
- padding:14px;
- border-radius:8px;
- border:1px solid #344760;
- background:#080e1b;
- color:white;
- font-size:16px;
+width:100%;
+padding:14px;
+border-radius:8px;
+border:1px solid #344760;
+background:#080e1b;
+color:white;
+font-size:16px;
 }
-
 button{
- width:100%;
- padding:15px;
- margin-top:22px;
- border:0;
- border-radius:9px;
- background:#38e6b0;
- color:#07131d;
- font-weight:bold;
- font-size:16px;
- cursor:pointer;
+width:100%;
+padding:15px;
+margin-top:22px;
+border:0;
+border-radius:9px;
+background:#38e6b0;
+color:#07131d;
+font-weight:bold;
+font-size:16px;
+cursor:pointer;
 }
-
 .notice{
- margin-top:20px;
- padding:15px;
- background:#19263b;
- border-radius:10px;
- color:#bdcadb;
- line-height:1.6;
- font-size:13px;
+margin-top:20px;
+padding:15px;
+background:#19263b;
+border-radius:10px;
+color:#bdcadb;
+line-height:1.6;
+font-size:13px;
 }
-
 #result{
- display:none;
- margin-top:20px;
- padding:18px;
- border-radius:10px;
- background:#19263b;
- line-height:1.7;
+display:none;
+margin-top:20px;
+padding:18px;
+border-radius:10px;
+background:#19263b;
+line-height:1.7;
 }
-
 .small{
- text-align:center;
- color:#8292a8;
- font-size:12px;
- margin-top:20px;
+text-align:center;
+color:#8292a8;
+font-size:12px;
+margin-top:20px;
 }
 </style>
 </head>
-
 <body>
-
 <div class="container">
-
 <div class="logo">TALKVERSE 🌍</div>
-
 <h2>Meet the World</h2>
-
 <p class="subtitle">
 Create your profile and discover a world
 of conversations.
 </p>
 
 <form id="register">
-
 <label>Choose a username</label>
 <input id="username" type="text"
 placeholder="Your username" maxlength="25" required>
@@ -125,7 +108,6 @@ placeholder="Your username" maxlength="25" required>
 <input id="birth" type="date" required>
 
 <button type="submit">CONTINUE →</button>
-
 </form>
 
 <div id="result"></div>
@@ -141,80 +123,68 @@ placeholder="Your username" maxlength="25" required>
 <br>
 • Reporting and blocking are essential.
 <br>
-• Minors cannot access private random
-video matching.
+• Minors cannot access private random video matching.
 <br>
-• Minors require appropriate guardian
-involvement for supervised experiences.
+• Minors require appropriate guardian involvement for supervised experiences.
 </div>
 
 <p class="small">
 © 2026 TALKVERSE. Connect responsibly.
 </p>
-
 </div>
 
 <script>
 document.getElementById("register")
 .addEventListener("submit",function(e){
-
 e.preventDefault();
 
 const username =
 document.getElementById("username").value.trim();
-
 const birth =
 document.getElementById("birth").value;
-
 const result =
 document.getElementById("result");
 
 if(!username || !birth){
- alert("Please complete all fields.");
- return;
+alert("Please complete all fields.");
+return;
 }
 
 const dob = new Date(birth+"T00:00:00");
 const today = new Date();
 
 if(isNaN(dob.getTime()) || dob > today){
- alert("Please enter a valid date of birth.");
- return;
+alert("Please enter a valid date of birth.");
+return;
 }
 
 let age = today.getFullYear()-dob.getFullYear();
-
 const month = today.getMonth()-dob.getMonth();
 
 if(month < 0 ||
 (month === 0 && today.getDate()<dob.getDate())){
- age--;
+age--;
 }
 
 if(age < 0 || age > 120){
- alert("Please enter a valid date of birth.");
- return;
+alert("Please enter a valid date of birth.");
+return;
 }
 
 result.style.display="block";
 
 if(age < 18){
-
 result.innerHTML =
 "<h3>Welcome, "+escapeHTML(username)+"!</h3>"+
 "<p>You belong to the supervised younger-user experience.</p>"+
 "<p>Guardian involvement and additional safety checks are required before access.</p>"+
 "<p>Private random video matching is unavailable for minors.</p>";
-
 }else{
-
 result.innerHTML =
 "<h3>Welcome, "+escapeHTML(username)+"!</h3>"+
 "<p>You qualify for the adult registration pathway.</p>"+
 "<p>Additional secure account verification is required before video matching becomes available.</p>";
-
 }
-
 });
 
 function escapeHTML(value){
@@ -229,6 +199,5 @@ return {
 });
 }
 </script>
-
 </body>
 </html>
