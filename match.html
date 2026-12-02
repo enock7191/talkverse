@@ -452,29 +452,29 @@ const demoProfiles = countryData.map((country, index) => ({
     flag: getFlag(country[1])
 }));
 
-
 let demoIndex = 0;
 
-function nextDemo() {
+function showDemo() {
+    const profile = demoProfiles[demoIndex];
+
+    document.getElementById("demoName").textContent = profile.name;
+    document.getElementById("demoCountry").textContent = profile.country;
+    document.getElementById("demoFlag").textContent = profile.flag;
     document.getElementById("demoLanguage").textContent =
-    "Language: " + demoProfiles[demoIndex].language;
+        "Language: " + profile.language;
+    document.getElementById("demoInterests").textContent =
+        "Interests: " + profile.interests.join(", ");
+}
 
-document.getElementById("demoInterests").textContent =
-    "Interests: " + demoProfiles[demoIndex].interests.join(", ");
+function nextDemo() {
     demoIndex = (demoIndex + 1) % demoProfiles.length;
-
-    document.getElementById("demoName").textContent =
-        demoProfiles[demoIndex].name;
-
-    document.getElementById("demoCountry").textContent =
-        demoProfiles[demoIndex].country;
-
-    document.getElementById("demoFlag").textContent =
-        demoProfiles[demoIndex].flag;
+    showDemo();
 
     document.getElementById("demoStatus").textContent =
         "Showing another fictional demo profile.";
 }
+
+showDemo();
 </script>
 </body>
 </html>
