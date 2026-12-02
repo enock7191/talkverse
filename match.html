@@ -312,6 +312,11 @@ endButton.addEventListener("click", () => {
         Ready to meet someone?
     </p>
 
+    <div id="matchedCountry" style="display:none;text-align:center;margin:20px;">
+        <div id="matchedFlag" style="font-size:65px;">🇰🇪</div>
+        <h3 id="matchedCountryName">Kenya</h3>
+    </div>
+
     <button class="primary" onclick="joinWaitingRoom()">
         Join Waiting Room
     </button>
@@ -321,7 +326,7 @@ endButton.addEventListener("click", () => {
     </button>
 
     <p class="note">
-        Demo only. No real users are connected.
+        Country flags will appear when a real, consent-based match is connected.
     </p>
 </div>
 
@@ -344,6 +349,10 @@ function leaveWaitingRoom() {
 
     document.getElementById("waitingStatus").textContent =
         "You have left the waiting room.";
+
+    document.getElementById("matchedCountry").style.display = "none";
+    document.getElementById("matchedFlag").textContent = "";
+    document.getElementById("matchedCountryName").textContent = "";
 
 }
 </script>
