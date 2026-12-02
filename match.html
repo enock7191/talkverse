@@ -443,35 +443,6 @@ function getFlag(code) {
     ).join("");
 }
 
-const demoProfiles = countryData.map((country, index) => ({
-    name: "Demo Participant " + (index + 1),
-    country: country[0],
-    flag: getFlag(country[1])
-}));
-
-let demoIndex = 0;
-
-function showDemo() {
-    const profile = demoProfiles[demoIndex];
-
-    document.getElementById("demoName").textContent = profile.name;
-    document.getElementById("demoCountry").textContent = profile.country;
-    document.getElementById("demoFlag").textContent = profile.flag;
-    document.getElementById("demoLanguage").textContent =
-        "Language: " + profile.language;
-    document.getElementById("demoInterests").textContent =
-        "Interests: " + profile.interests.join(", ");
-}
-
-function nextDemo() {
-    demoIndex = (demoIndex + 1) % demoProfiles.length;
-    showDemo();
-
-    document.getElementById("demoStatus").textContent =
-        "Showing another fictional demo profile.";
-}
-
-showDemo();
 </script>
 </body>
 </html>
