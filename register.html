@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join TALKVERSE</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+padding:25px;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:Arial,sans-serif;
+background:#080e1b;
+color:white;
+}
+.container{
+width:100%;
+max-width:460px;
+padding:35px;
+background:#111d30;
+border:1px solid #263951;
+border-radius:18px;
+}
+.logo{text-align:center;color:#38e6b0;font-size:27px;font-weight:bold}
+h1{text-align:center;font-size:27px;margin-top:30px}
+p{color:#a7b5c9;line-height:1.6;text-align:center}
+label{display:block;margin:20px 0 8px}
+input{
+width:100%;
+padding:14px;
+border-radius:8px;
+border:1px solid #344760;
+background:#080e1b;
+color:white;
+font-size:16px;
+}
+button{
+width:100%;
+padding:15px;
+margin-top:25px;
+background:#38e6b0;
+border:0;
+border-radius:8px;
+font-weight:bold;
+font-size:16px;
+cursor:pointer;
+}
+.notice{
+margin-top:25px;
+padding:15px;
+background:#19263b;
+border-radius:9px;
+font-size:13px;
+line-height:1.7;
+color:#bdcadb;
+}
+#message{display:none;margin-top:20px;padding:15px;background:#19263b;border-radius:9px}
+.back{display:block;text-align:center;color:#38e6b0;margin-top:25px}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="logo">TALKVERSE 🌍</div>
+<h1>Join the World</h1>
+<p>Create your profile and get ready to discover new conversations.</p>
+
+<form id="register">
+<label for="username">Choose a username</label>
+<input id="username" type="text" maxlength="25" placeholder="Your username" required>
+
+<label for="birth">Date of birth</label>
+<input id="birth" type="date" required>
+
+<button type="submit">CONTINUE →</button>
+</form>
+
+<div id="message"></div>
+
+<div class="notice">
+<strong>🛡️ OUR SAFETY PROMISE</strong><br><br>
+• No pornography or nudity.<br>
+• No harassment or bullying.<br>
+• Respect every user.<br>
+• Report inappropriate behaviour.<br>
+• Younger users must have supervised, age-appropriate experiences.<br>
+• Private random video matching is unavailable to minors.
+</div>
+
+<a class="back" href="index.html">← Back to homepage</a>
+</div>
+
+<script>
+const form=document.getElementById("register");
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+
+const username=document.getElementById("username").value.trim();
+const birth=document.getElementById("birth").value;
+const message=document.getElementById("message");
+
+if(!username || !birth)return;
+
+const dob=new Date(birth+"T00:00:00");
+const today=new Date();
+
+if(isNaN(dob.getTime()) || dob>today){
+alert("Enter a valid date.");
+return;
+}
+
+let age=today.getFullYear()-dob.getFullYear();
+const month=today.getMonth()-dob.getMonth();
+
+if(month<0 || (month===0 && today.getDate()<dob.getDate()))age--;
+
+if(age<0 || age>120){
+alert("Enter a valid date.");
+return;
+}
+
+message.style.display="block";
+
+if(age<18){
+message.textContent="Welcome, "+username+". Younger-user access requires appropriate guardian involvement and supervised safety checks. Private random video matching is unavailable.";
+}else{
+message.textContent="Welcome, "+username+". You have reached the adult registration pathway. Secure account verification is still required before video matching.";
+}
+});
+</script>
+</body>
+</html>
