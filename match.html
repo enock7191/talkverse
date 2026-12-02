@@ -325,15 +325,26 @@ endButton.addEventListener("click", () => {
     </p>
 </div>
 
-<script>
+<script>let searchTimer;
+
 function joinWaitingRoom() {
+    clearTimeout(searchTimer);
+
     document.getElementById("waitingStatus").textContent =
-        "Searching for a safe demo match...";
+        "🔎 Searching for a safe demo match...";
+
+    searchTimer = setTimeout(function() {
+        document.getElementById("waitingStatus").textContent =
+            "No demo match available yet. Real matching is not connected.";
+    }, 5000);
 }
 
 function leaveWaitingRoom() {
+    clearTimeout(searchTimer);
+
     document.getElementById("waitingStatus").textContent =
         "You have left the waiting room.";
+
 }
 </script>
 </body>
