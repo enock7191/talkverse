@@ -105,7 +105,11 @@ of conversations.
 placeholder="Your username" maxlength="25" required>
 
 <label>Date of birth</label>
-<input id="birth" type="date" required>
+<input id="birth" type="text"
+placeholder="DD/MM/YYYY"
+onfocus="this.type='date'"
+onblur="if(!this.value)this.type='text'"
+required>
 
 <button type="submit">CONTINUE →</button>
 </form>
