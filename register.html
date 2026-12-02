@@ -39,22 +39,11 @@ font-size:27px;
 font-weight:bold;
 }
 
-h1{
-text-align:center;
-font-size:27px;
-margin-top:30px;
-}
+h1{text-align:center;font-size:27px;margin-top:30px}
 
-p{
-color:#a7b5c9;
-line-height:1.6;
-text-align:center;
-}
+p{color:#a7b5c9;line-height:1.6;text-align:center}
 
-label{
-display:block;
-margin:20px 0 8px;
-}
+label{display:block;margin:20px 0 8px}
 
 input{
 width:100%;
@@ -78,10 +67,7 @@ font-size:16px;
 cursor:pointer;
 }
 
-button:disabled{
-opacity:0.6;
-cursor:not-allowed;
-}
+button:disabled{opacity:.6;cursor:not-allowed}
 
 .notice{
 margin-top:25px;
@@ -153,7 +139,7 @@ CONTINUE →
 • No harassment or bullying.<br>
 • Respect every user.<br>
 • Report inappropriate behaviour.<br>
-• Younger users must have supervised, age-appropriate experiences.<br>
+• Younger users require appropriate guardian involvement and age-appropriate features.<br>
 • Private random video matching is unavailable to minors.
 </div>
 
@@ -162,9 +148,10 @@ CONTINUE →
 </div>
 
 <script>
-const SUPABASE_URL ="https://kxejymzfhqvunjuxspvk.supabase.co";
+const SUPABASE_URL =
+"https://kxejymzfhqvunjuxspvk.supabase.co";
 
-// Insert your NEW publishable key below.
+// Insert your existing publishable key here.
 const SUPABASE_KEY = "sb_publishable_ITHhU9HqfdYjzfmYjPJocQ_qSJxWUA1";
 
 const supabaseClient = window.supabase.createClient(
@@ -191,14 +178,16 @@ form.addEventListener("submit", async function(e) {
   const birth =
     document.getElementById("birth").value;
 
+  message.style.display = "block";
+
   if (!username || !email || !password || !birth) {
+    message.textContent = "Please complete every field.";
     return;
   }
 
   if (password.length < 8) {
-    message.style.display = "block";
     message.textContent =
-      "Your password must have at least 8 characters.";
+      "Password must contain at least 8 characters.";
     return;
   }
 
@@ -206,7 +195,6 @@ form.addEventListener("submit", async function(e) {
   const today = new Date();
 
   if (isNaN(dob.getTime()) || dob > today) {
-    message.style.display = "block";
     message.textContent = "Enter a valid date of birth.";
     return;
   }
@@ -222,15 +210,20 @@ form.addEventListener("submit", async function(e) {
   }
 
   if (age < 0 || age > 120) {
-    message.style.display = "block";
     message.textContent = "Enter a valid date of birth.";
     return;
   }
 
-  message.style.display = "block";
-  message.textContent = "Creating your account...";
+  // Do not register minors until a proper
+  // guardian-consent and age-appropriate system exists.
+  if (age < 18) {
+    message.textContent =
+      "Registration is currently unavailable for users under 18. Age-appropriate supervised access must be implemented first.";
+    return;
+  }
 
   submitButton.disabled = true;
+  message.textContent = "Creating your account...";
 
   try {
     const { data, error } =
@@ -238,6 +231,8 @@ form.addEventListener("submit", async function(e) {
         email: email,
         password: password,
         options: {
+          emailRedirectTo:
+            "https://enock7191.github.io/talkverse/",
           data: {
             username: username
           }
@@ -246,15 +241,12 @@ form.addEventListener("submit", async function(e) {
 
     if (error) throw error;
 
-    if (age < 18) {
+    if (data.session) {
       message.textContent =
-        "Registration submitted. Younger users require appropriate guardian involvement and supervised, age-appropriate features. Private random video matching is unavailable.";
-    } else if (data.session) {
-      message.textContent =
-        "Your account has been created. Continue to secure account setup.";
+        "Your account has been created successfully!";
     } else {
       message.textContent =
-        "Registration submitted! Please check your email for a confirmation link.";
+        "Registration submitted! Please check your email and confirm your account.";
     }
 
   } catch (error) {
