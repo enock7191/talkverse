@@ -347,5 +347,49 @@ function leaveWaitingRoom() {
 
 }
 </script>
+    <div class="panel" id="demoMatch">
+    <h2>🌍 Demo Matching</h2>
+
+    <div style="background:#20334c;padding:25px;border-radius:12px;margin-top:15px;text-align:center;">
+        <div style="font-size:55px;">👤</div>
+        <h3 id="demoName">Demo Participant 1</h3>
+        <p id="demoCountry">Kenya 🇰🇪</p>
+        <p style="color:#20d99a;">Fictional demo profile</p>
+    </div>
+
+    <div class="controls">
+        <button class="primary" onclick="nextDemo()">
+            Skip → Next Demo
+        </button>
+    </div>
+
+    <p class="note" id="demoStatus">
+        This is a fictional profile, not a real user.
+    </p>
+</div>
+
+<script>
+const demoProfiles = [
+    {name: "Demo Participant 1", country: "Kenya 🇰🇪"},
+    {name: "Demo Participant 2", country: "Japan 🇯🇵"},
+    {name: "Demo Participant 3", country: "Brazil 🇧🇷"},
+    {name: "Demo Participant 4", country: "France 🇫🇷"}
+];
+
+let demoIndex = 0;
+
+function nextDemo() {
+    demoIndex = (demoIndex + 1) % demoProfiles.length;
+
+    document.getElementById("demoName").textContent =
+        demoProfiles[demoIndex].name;
+
+    document.getElementById("demoCountry").textContent =
+        demoProfiles[demoIndex].country;
+
+    document.getElementById("demoStatus").textContent =
+        "Showing another fictional demo profile.";
+}
+</script>
 </body>
 </html>
