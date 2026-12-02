@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,78 +7,187 @@
 <title>TALKVERSE | Messages</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#080e1b;color:white}
-header{background:#101b2d;padding:20px 8%;display:flex;justify-content:space-between}
-.logo{color:#20d69b;font-size:23px;font-weight:bold}
-a{color:#20d69b;text-decoration:none}
-main{max-width:900px;margin:40px auto;padding:20px}
-h1{margin-bottom:10px}
-.subtitle{color:#aab8ca;margin-bottom:25px}
-.panel{background:#111f33;border:1px solid #20354c;border-radius:12px;padding:25px}
-.conversation{padding:18px;border-bottom:1px solid #30445c}
-.conversation h2{color:#20d69b;font-size:18px;margin-bottom:5px}
-.conversation p{color:#bdc9d8}
-.status{color:#f5c46b;font-size:13px;margin-top:8px}
-.notice{background:#14283a;border-left:4px solid #20d69b;padding:20px;margin-top:25px;border-radius:8px;line-height:1.6}
-footer{text-align:center;padding:30px;color:#8292a8}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080e1b;
+    color: white;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+a {
+    color: #20d99a;
+    text-decoration: none;
+}
+
+h1 {
+    color: #20d99a;
+    margin-bottom: 10px;
+}
+
+.chat {
+    max-width: 650px;
+    margin: 25px auto;
+    background: #111c30;
+    border: 1px solid #263852;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.chat-header {
+    padding: 20px;
+    background: #17263d;
+}
+
+.chat-header h2 {
+    color: #20d99a;
+}
+
+.messages {
+    height: 350px;
+    overflow-y: auto;
+    padding: 18px;
+}
+
+.message {
+    background: #20334c;
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    max-width: 85%;
+    overflow-wrap: anywhere;
+}
+
+.message.you {
+    background: #087c61;
+    margin-left: auto;
+}
+
+.sender {
+    font-size: 12px;
+    color: #a9c5d8;
+    margin-bottom: 5px;
+}
+
+form {
+    display: flex;
+    gap: 8px;
+    padding: 15px;
+    background: #17263d;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+button {
+    background: #20d99a;
+    color: #07151b;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.notice {
+    text-align: center;
+    color: #b6c4d5;
+    font-size: 13px;
+    padding: 15px;
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="logo">TALKVERSE 🌍</div>
-<a href="dashboard.html">Dashboard</a>
+    <strong>🌍 TALKVERSE</strong>
+    <a href="dashboard.html">← Dashboard</a>
 </header>
 
-<main>
-
 <h1>💬 Messages</h1>
-<p class="subtitle">Your communication centre.</p>
+<p>Your TALKVERSE chat demonstration.</p>
 
-<div class="panel">
+<div class="chat">
 
-<div class="conversation">
-<h2>🌍 Welcome to TALKVERSE</h2>
-<p>Your messages area is ready for future development.</p>
-<div class="status">System notice · Demo</div>
+    <div class="chat-header">
+        <h2>🌍 Demo Chat</h2>
+        <p>Local conversation</p>
+    </div>
+
+    <div class="messages" id="messages">
+        <div class="message">
+            <div class="sender">TALKVERSE</div>
+            Welcome! Type a message below to test the chat.
+        </div>
+    </div>
+
+    <form id="chatForm">
+        <input
+            type="text"
+            id="messageInput"
+            placeholder="Type a message..."
+            maxlength="300"
+            required
+        >
+        <button type="submit">Send</button>
+    </form>
+
+    <div class="notice">
+        Demo only. Messages are not shared with other devices.
+    </div>
+
 </div>
 
-<div class="conversation">
-<h2>🔒 Private Messaging</h2>
-<p>Secure messaging will be introduced after account security and moderation systems are developed.</p>
-<div class="status">Coming soon</div>
-</div>
+<script>
+const form = document.getElementById("chatForm");
+const input = document.getElementById("messageInput");
+const messages = document.getElementById("messages");
 
-<div class="conversation">
-<h2>🛡️ Safety First</h2>
-<p>Respect others. Never share passwords, private addresses or sensitive information.</p>
-<div class="status">Safety reminder</div>
-</div>
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
 
-</div>
+    const text = input.value.trim();
 
-<div class="notice">
-<h2>Important safety information</h2>
-<p>
-This is a demonstration page. It does not send or receive
-real messages. Real messaging requires secure accounts,
-privacy protections, reporting, blocking and moderation.
-Younger users must have age-appropriate supervised spaces
-separate from adults.
-</p>
-</div>
+    if (text === "") return;
 
-<p style="margin-top:25px">
-<a href="dashboard.html">← Back to dashboard</a>
-</p>
+    const bubble = document.createElement("div");
+    bubble.className = "message you";
 
-</main>
+    const sender = document.createElement("div");
+    sender.className = "sender";
+    sender.textContent = "You";
 
-<footer>
-© 2026 TALKVERSE 🌍 | Connect. Discover. Respect.
-</footer>
+    const content = document.createElement("div");
+    content.textContent = text;
+
+    bubble.appendChild(sender);
+    bubble.appendChild(content);
+
+    messages.appendChild(bubble);
+
+    input.value = "";
+    messages.scrollTop = messages.scrollHeight;
+});
+</script>
 
 </body>
 </html>
