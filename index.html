@@ -1,250 +1,232 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TALKVERSE | Meet The World</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TALKVERSE | Join the World</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ font-family:Arial,sans-serif;
+ background:#080e1b;
+ color:white;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:25px;
 }
 
-body {
-  font-family: Arial, sans-serif;
-  background: #080e1b;
-  color: white;
+.container{
+ width:100%;
+ max-width:480px;
+ background:#111d30;
+ border:1px solid #263951;
+ border-radius:20px;
+ padding:35px;
 }
 
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 25px 8%;
-  border-bottom: 1px solid #1d2b40;
+.logo{
+ text-align:center;
+ color:#38e6b0;
+ font-size:30px;
+ font-weight:bold;
+ margin-bottom:12px;
 }
 
-.logo {
-  font-size: 27px;
-  font-weight: bold;
-  color: #38e6b0;
+h2{text-align:center;margin:20px 0}
+
+.subtitle{
+ text-align:center;
+ color:#a7b5c9;
+ line-height:1.6;
+ margin-bottom:25px;
 }
 
-nav a {
-  color: #c5d0df;
-  text-decoration: none;
-  margin-left: 25px;
+label{
+ display:block;
+ margin:16px 0 8px;
+ color:#c5d0df;
 }
 
-.hero {
-  text-align: center;
-  padding: 100px 20px 70px;
+input{
+ width:100%;
+ padding:14px;
+ border-radius:8px;
+ border:1px solid #344760;
+ background:#080e1b;
+ color:white;
+ font-size:16px;
 }
 
-.hero h1 {
-  font-size: clamp(38px, 7vw, 65px);
-  margin-bottom: 20px;
+button{
+ width:100%;
+ padding:15px;
+ margin-top:22px;
+ border:0;
+ border-radius:9px;
+ background:#38e6b0;
+ color:#07131d;
+ font-weight:bold;
+ font-size:16px;
+ cursor:pointer;
 }
 
-.hero h1 span {
-  color: #38e6b0;
+.notice{
+ margin-top:20px;
+ padding:15px;
+ background:#19263b;
+ border-radius:10px;
+ color:#bdcadb;
+ line-height:1.6;
+ font-size:13px;
 }
 
-.hero p {
-  color: #a7b5c9;
-  font-size: 18px;
-  max-width: 600px;
-  margin: auto;
-  line-height: 1.7;
+#result{
+ display:none;
+ margin-top:20px;
+ padding:18px;
+ border-radius:10px;
+ background:#19263b;
+ line-height:1.7;
 }
 
-.actions {
-  margin-top: 35px;
-}
-
-button {
-  padding: 15px 28px;
-  border: none;
-  border-radius: 9px;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.primary {
-  background: #38e6b0;
-  color: #07131d;
-  font-weight: bold;
-}
-
-.secondary {
-  background: #19263b;
-  color: white;
-  margin-left: 10px;
-}
-
-.globe {
-  font-size: 100px;
-  margin: 40px 0 15px;
-}
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-  padding: 40px 8% 80px;
-}
-
-.card {
-  background: #111d30;
-  padding: 30px;
-  border: 1px solid #24344c;
-  border-radius: 15px;
-}
-
-.card h3 {
-  color: #38e6b0;
-  margin: 15px 0;
-}
-
-.card p {
-  color: #a7b5c9;
-  line-height: 1.6;
-}
-
-footer {
-  text-align: center;
-  padding: 30px;
-  color: #8292a8;
-  border-top: 1px solid #1d2b40;
-}
-
-#notice {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: #000c;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-.modal {
-  background: #142239;
-  padding: 30px;
-  border-radius: 15px;
-  max-width: 430px;
-  text-align: center;
-  line-height: 1.7;
-}
-
-.modal h2 {
-  color: #38e6b0;
-  margin-bottom: 15px;
-}
-
-.modal button {
-  margin-top: 20px;
-}
-
-@media(max-width:600px) {
-  header { padding: 20px; }
-  nav a { margin-left: 10px; font-size: 12px; }
-  .hero { padding-top: 65px; }
+.small{
+ text-align:center;
+ color:#8292a8;
+ font-size:12px;
+ margin-top:20px;
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">TALKVERSE 🌍</div>
-  <nav>
-    <a href="#features">Features</a>
-    <a href="#safety">Safety</a>
-  </nav>
-</header>
+<div class="container">
 
-<section class="hero">
-  <h1>THE WORLD IS<br>
-  <span>ONE CONVERSATION</span><br>
-  AWAY.</h1>
+<div class="logo">TALKVERSE 🌍</div>
 
-  <p>
-    Meet new people, discover different cultures
-    and connect with the world through video.
-  </p>
+<h2>Meet the World</h2>
 
-  <div class="actions">
-    <button class="primary" onclick="showNotice()">
-      GET STARTED →
-    </button>
-    <button class="secondary" onclick="location.href='#features'">
-      Explore
-    </button>
-  </div>
+<p class="subtitle">
+Create your profile and discover a world
+of conversations.
+</p>
 
-  <div class="globe">🌐</div>
-</section>
+<form id="register">
 
-<section class="features" id="features">
+<label>Choose a username</label>
+<input id="username" type="text"
+placeholder="Your username" maxlength="25" required>
 
-  <div class="card">
-    <div>🌍</div>
-    <h3>Worldwide Connections</h3>
-    <p>Discover people and cultures from around the world.</p>
-  </div>
+<label>Date of birth</label>
+<input id="birth" type="date" required>
 
-  <div class="card">
-    <div>🎥</div>
-    <h3>Live Video Chat</h3>
-    <p>Experience real-time video conversations.</p>
-  </div>
+<button type="submit">CONTINUE →</button>
 
-  <div class="card">
-    <div>🛡️</div>
-    <h3>Age-Based Safety</h3>
-    <p>Separate age groups, supervised minor rooms and adult-only spaces.</p>
-  </div>
+</form>
 
-  <div class="card" id="safety">
-    <div>🚨</div>
-    <h3>Safety Controls</h3>
-    <p>Reporting, blocking and moderation are essential parts of the platform.</p>
-  </div>
+<div id="result"></div>
 
-</section>
+<div class="notice">
+<strong>🛡️ TALKVERSE SAFETY POLICY</strong>
+<br><br>
+• No pornography or nudity.
+<br>
+• No harassment or inappropriate behaviour.
+<br>
+• Users must respect each other.
+<br>
+• Reporting and blocking are essential.
+<br>
+• Minors cannot access private random
+video matching.
+<br>
+• Minors require appropriate guardian
+involvement for supervised experiences.
+</div>
 
-<footer>
-  © 2026 TALKVERSE. Connect with the world responsibly.
-</footer>
+<p class="small">
+© 2026 TALKVERSE. Connect responsibly.
+</p>
 
-<div id="notice">
-  <div class="modal">
-    <h2>Welcome to TALKVERSE</h2>
-    <p>
-      Before registration, users will need an appropriate
-      age check. Minors will only access supervised,
-      moderated group rooms with guardian consent.
-      Adults will use a separate adult-only service.
-    </p>
-    <p>
-      Account registration and video matching are
-      not yet available in this prototype.
-    </p>
-    <button class="primary" onclick="closeNotice()">Got it</button>
-  </div>
 </div>
 
 <script>
-function showNotice() {
-  document.getElementById("notice").style.display = "flex";
+document.getElementById("register")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const username =
+document.getElementById("username").value.trim();
+
+const birth =
+document.getElementById("birth").value;
+
+const result =
+document.getElementById("result");
+
+if(!username || !birth){
+ alert("Please complete all fields.");
+ return;
 }
 
-function closeNotice() {
-  document.getElementById("notice").style.display = "none";
+const dob = new Date(birth+"T00:00:00");
+const today = new Date();
+
+if(isNaN(dob.getTime()) || dob > today){
+ alert("Please enter a valid date of birth.");
+ return;
+}
+
+let age = today.getFullYear()-dob.getFullYear();
+
+const month = today.getMonth()-dob.getMonth();
+
+if(month < 0 ||
+(month === 0 && today.getDate()<dob.getDate())){
+ age--;
+}
+
+if(age < 0 || age > 120){
+ alert("Please enter a valid date of birth.");
+ return;
+}
+
+result.style.display="block";
+
+if(age < 18){
+
+result.innerHTML =
+"<h3>Welcome, "+escapeHTML(username)+"!</h3>"+
+"<p>You belong to the supervised younger-user experience.</p>"+
+"<p>Guardian involvement and additional safety checks are required before access.</p>"+
+"<p>Private random video matching is unavailable for minors.</p>";
+
+}else{
+
+result.innerHTML =
+"<h3>Welcome, "+escapeHTML(username)+"!</h3>"+
+"<p>You qualify for the adult registration pathway.</p>"+
+"<p>Additional secure account verification is required before video matching becomes available.</p>";
+
+}
+
+});
+
+function escapeHTML(value){
+return value.replace(/[&<>"']/g,function(c){
+return {
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c];
+});
 }
 </script>
 
