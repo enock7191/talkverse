@@ -1,174 +1,236 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sign in to TALKVERSE</title>
+<title>TALKVERSE Dashboard</title>
 
-<!-- Load Supabase before the login script below. -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
 
 body{
-margin:0;
-padding:25px;
-min-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-font-family:Arial,sans-serif;
-background:#080e1b;
-color:white;
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#080e1b;
+  color:white;
 }
 
-.container{
-width:100%;
-max-width:460px;
-padding:35px;
-background:#111d30;
-border:1px solid #263951;
-border-radius:18px;
+body.loading{visibility:hidden}
+
+header{
+  padding:20px;
+  background:#111d30;
+  border-bottom:1px solid #263951;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
 }
 
 .logo{
-text-align:center;
-color:#38e6b0;
-font-size:27px;
-font-weight:bold;
+  color:#38e6b0;
+  font-size:24px;
+  font-weight:bold;
 }
 
-h1{text-align:center;font-size:27px;margin-top:30px}
-
-p{color:#a7b5c9;line-height:1.6;text-align:center}
-
-label{display:block;margin:20px 0 8px}
-
-input{
-width:100%;
-padding:14px;
-border-radius:8px;
-border:1px solid #344760;
-background:#080e1b;
-color:white;
-font-size:16px;
-}
+a{color:#38e6b0;text-decoration:none}
 
 button{
-width:100%;
-padding:15px;
-margin-top:25px;
-background:#38e6b0;
-border:0;
-border-radius:8px;
-font-weight:bold;
-font-size:16px;
-cursor:pointer;
+  background:#38e6b0;
+  color:#080e1b;
+  border:0;
+  padding:11px 18px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
 }
 
-button:disabled{opacity:.6;cursor:not-allowed}
-
-#message{
-display:none;
-margin-top:20px;
-padding:15px;
-background:#19263b;
-border-radius:9px;
-line-height:1.6;
-overflow-wrap:anywhere;
+main{
+  max-width:1000px;
+  margin:auto;
+  padding:30px 20px;
 }
 
-.back{
-display:block;
-text-align:center;
-color:#38e6b0;
-margin-top:25px;
+h1{font-size:30px}
+
+.intro{color:#a7b5c9;line-height:1.6}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;
+  margin-top:30px;
+}
+
+.card{
+  background:#111d30;
+  border:1px solid #263951;
+  border-radius:14px;
+  padding:22px;
+}
+
+.card p{
+  color:#a7b5c9;
+  line-height:1.6;
+}
+
+.card a{
+  display:inline-block;
+  margin-top:10px;
+  font-weight:bold;
+}
+
+.safety{
+  margin-top:25px;
+  background:#111d30;
+  padding:22px;
+  border-radius:14px;
+  line-height:1.7;
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  color:#8292a9;
 }
 </style>
 </head>
 
-<body>
+<body class="loading">
 
-<div class="container">
+<header>
+  <div class="logo">TALKVERSE 🌍</div>
 
-<div class="logo">TALKVERSE 🌍</div>
+  <div>
+    <a href="index.html">Home</a>
+    &nbsp;&nbsp;
+    <button id="signOutButton">Sign out</button>
+  </div>
+</header>
 
-<h1>Welcome Back</h1>
+<main>
+  <h1>Welcome to TALKVERSE</h1>
 
-<p>Sign in to continue exploring the world.</p>
+  <p class="intro">
+    Your dashboard — a place to connect, discover and communicate.
+  </p>
 
-<form id="login">
+  <h2 id="welcomeUser">Welcome!</h2>
 
-<label for="email">Email address</label>
-<input id="email" type="email" autocomplete="email"
-placeholder="Your email address" required>
+  <div class="grid">
 
-<label for="password">Password</label>
-<input id="password" type="password" autocomplete="current-password"
-placeholder="Your password" required>
+    <section class="card">
+      <h2>🌍 Discover</h2>
+      <p>Explore different cultures and discover the world.</p>
+      <a href="discover.html">Explore the World →</a>
+    </section>
 
-<button id="submitButton" type="submit">
-SIGN IN →
-</button>
+    <section class="card">
+      <h2>👤 My Profile</h2>
+      <p>Visit your TALKVERSE profile area.</p>
+      <a href="profile.html">Open My Profile →</a>
+    </section>
 
-</form>
+    <section class="card">
+      <h2>💬 Messages</h2>
+      <p>Visit your communication centre.</p>
+      <a href="messages.html">Open Messages →</a>
+    </section>
 
-<div id="message" role="status" aria-live="polite"></div>
+    <section class="card">
+      <h2>🎥 Video Chat</h2>
+      <p>Live video conversations are not available yet.</p>
+    </section>
 
-<a class="back" href="forgot-password.html">Forgot password?</a>
-<a class="back" href="register.html">Create an account</a>
-<a class="back" href="index.html">← Back to homepage</a>
+    <section class="card">
+      <h2>🛡️ Safety Centre</h2>
+      <p>Learn about respectful communication and online safety.</p>
+      <a href="safety.html">Visit Safety Centre →</a>
+    </section>
 
-</div>
+    <section class="card">
+      <h2>⚙️ Settings</h2>
+      <p>Account settings will be added in a future update.</p>
+    </section>
+
+  </div>
+
+  <section class="safety">
+    <h2>🛡️ TALKVERSE Safety Promise</h2>
+    <p>
+      No pornography or nudity. No harassment or bullying.
+      Respect every user. Report inappropriate behaviour.
+      Younger users must have age-appropriate, supervised spaces
+      separate from adults. Never share passwords or private information.
+    </p>
+  </section>
+
+  <p class="intro">
+    More features coming soon. TALKVERSE is still under development.
+  </p>
+</main>
+
+<footer>
+  © 2026 TALKVERSE 🌍 | Connect. Discover. Respect.
+</footer>
 
 <script>
 const SUPABASE_URL =
-"https://kxejymzfhqvunjuxspvk.supabase.co";
+  "https://kxejymzfhqvunjuxspvk.supabase.co";
 
-// This is the existing browser-safe publishable key, not a secret key.
-const SUPABASE_KEY = "sb_publishable_ITHhU9HqfdYjzfmYjPJocQ_qSJxWUA1";
+// Paste the SAME browser-safe publishable key used in login.html.
+const SUPABASE_KEY = "PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
-const form = document.getElementById("login");
-const message = document.getElementById("message");
-const submitButton = document.getElementById("submitButton");
+async function checkSession() {
+  const { data, error } = await supabaseClient.auth.getSession();
 
-form.addEventListener("submit", async function (e) {
-  e.preventDefault();
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  message.style.display = "block";
-
-  if (!email || !password) {
-    message.textContent = "Enter your email address and password.";
+  if (error || !data.session) {
+    window.location.replace("login.html");
     return;
   }
 
-  submitButton.disabled = true;
-  message.textContent = "Signing you in...";
+  const user = data.session.user;
+  const username =
+    user.user_metadata?.username ||
+    user.email?.split("@")[0] ||
+    "User";
 
-  try {
-    const { error } = await supabaseClient.auth.signInWithPassword({
-      email: email,
-      password: password
-    });
+  document.getElementById("welcomeUser").textContent =
+    "Welcome, " + username + "!";
 
-    if (error) throw error;
+  document.body.classList.remove("loading");
+}
 
-    window.location.href = "dashboard.html";
-  } catch (error) {
-    message.textContent = "Sign-in error: " + error.message;
-  } finally {
-    submitButton.disabled = false;
+document.getElementById("signOutButton").addEventListener(
+  "click",
+  async function () {
+    const button = this;
+    button.disabled = true;
+    button.textContent = "Signing out...";
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+      alert("Sign-out failed: " + error.message);
+      button.disabled = false;
+      button.textContent = "Sign out";
+      return;
+    }
+
+    window.location.replace("login.html");
   }
-});
+);
+
+checkSession();
 </script>
 
 </body>
