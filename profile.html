@@ -224,12 +224,9 @@ button:disabled {
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+
 <script>
-
-// YOUR SUPABASE DETAILS
 const SUPABASE_URL = "https://kxejymzfhqvunjuxspvk.supabase.co";
-
-// Replace this with your existing SUPABASE PUBLISHABLE KEY.
 const SUPABASE_KEY = "sb_publishable_ITHhU9HqfdYjzfmYjPJocQ_qSJxWUA1";
 
 const db = window.supabase.createClient(
@@ -242,6 +239,7 @@ const statusBox = document.getElementById("status");
 const saveButton = document.getElementById("saveButton");
 
 let currentUser = null;
+let detectedCountry = null;
 
 function showStatus(message, success = false) {
     statusBox.textContent = message;
@@ -254,13 +252,13 @@ function updatePreview() {
         || "Your username";
 
     document.getElementById("previewCountry").textContent =
-        document.getElementById("country").value.trim()
-        || "Your country";
+        detectedCountry || "Country unavailable";
 
     document.getElementById("previewBio").textContent =
         document.getElementById("bio").value.trim()
         || "Your introduction will appear here.";
 }
+
 async function detectCountry() {
     const countryInput = document.getElementById("country");
 
@@ -279,23 +277,22 @@ async function detectCountry() {
             throw new Error("Country not returned");
         }
 
-        countryInput.value = result.country;
+        detectedCountry = result.country;
+        countryInput.value = detectedCountry;
 
-        return result.country;
+        return detectedCountry;
 
     } catch (error) {
         console.error("Country detection failed:", error);
 
+        detectedCountry = null;
         countryInput.value = "Detection unavailable";
-
-        showStatus(
-            "Could not detect your country. Check your connection and try again."
-        );
 
         return null;
     }
-async function loadProfile() {
+}
 
+async function loadProfile() {
     showStatus("Loading your profile...", true);
 
     const { data: sessionData, error: sessionError } =
@@ -307,38 +304,105 @@ async function loadProfile() {
     }
 
     currentUser = sessionData.session.user;
-    const detectedCountry = await detectCountry();
 
     const { data, error } = await db
         .from("profiles")
-        .select("country, bio")
+        .select("username, country, bio")
         .eq("id", currentUser.id)
         .maybeSingle();
 
     if (error) {
-        showStatus("Could not load your profile: " + error.message);
+        showStatus("Could not load profile: " + error.message);
         return;
     }
 
     const metadata = currentUser.user_metadata || {};
 
     document.getElementById("username").value =
-        metadata.username || metadata.display_name || "";
+        data?.username ||
+        metadata.username ||
+        metadata.display_name ||
+        currentUser.email?.split("@")[0] ||
+        "";
 
-if (data) {
     document.getElementById("bio").value =
-        data.bio || "";
-}
+        data?.bio || "";
 
-if (detectedCountry) {
-    const username =
-        document.getElementById("username").value.trim()
-        || currentUser.email?.split("@")[0]
-        || "User";
+    // Automatically detect the estimated country.
+    const country = await detectCountry();
 
+    if (!country) {
+        updatePreview();
+        showStatus("Country detection failed. Please refresh and try again.");
+        return;
+    }
+
+    // Save the detected country to Supabase.
+    const username = document.getElementById("username").value.trim();
     const bio = document.getElementById("bio").value.trim();
 
-    const { error } = await db
+    const { error: saveError } = await db
+        .from("profiles")
+        .upsert({
+            id: currentUser.id,
+            username: username,
+            country: country,
+            bio: bio
+        }, {
+            onConflict: "id"
+        });
+
+    if (saveError) {
+        showStatus("Country detected, but saving failed: " + saveError.message);
+    } else {
+        showStatus("Country detected and saved: " + country, true);
+    }
+
+    updatePreview();
+}
+
+// Save profile button.
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (!currentUser) {
+        showStatus("Please sign in again.");
+        return;
+    }
+
+    if (!detectedCountry) {
+        showStatus("Country detection is unavailable. Please refresh.");
+        return;
+    }
+
+    const username = document.getElementById("username").value.trim();
+    const bio = document.getElementById("bio").value.trim();
+
+    if (!username || !bio) {
+        showStatus("Please complete your display name and introduction.");
+        return;
+    }
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    showStatus("Saving your profile...", true);
+
+    const { error: authError } = await db.auth.updateUser({
+        data: {
+            username: username,
+            display_name: username
+        }
+    });
+
+    if (authError) {
+        showStatus("Could not update username: " + authError.message);
+        saveButton.disabled = false;
+        saveButton.textContent = "Save Profile";
+        return;
+    }
+
+    const { error: profileError } = await db
         .from("profiles")
         .upsert({
             id: currentUser.id,
@@ -349,73 +413,8 @@ if (detectedCountry) {
             onConflict: "id"
         });
 
-    if (error) {
-        showStatus("Country detected, but saving failed: " + error.message);
-    } else {
-        showStatus("Country detected and saved: " + detectedCountry, true);
-    }
-
-updatePreview();
-}
-
-form.addEventListener("submit", async function(event) {
-
-    event.preventDefault();
-
-    if (!currentUser) {
-        showStatus("Please sign in again.");
-        return;
-    }
-
-    const username = document
-        .getElementById("username").value.trim();
-
-    const country = document
-        .getElementById("country").value.trim();
-
-    const bio = document
-        .getElementById("bio").value.trim();
-
-    if (!username || !country || !bio) {
-        showStatus("Please complete all fields.");
-        return;
-    }
-
-    saveButton.disabled = true;
-    saveButton.textContent = "Saving...";
-
-    showStatus("Saving your profile...", true);
-
-    // Save display name to account metadata.
-    const { error: authError } = await db.auth.updateUser({
-        data: {
-            username: username,
-            display_name: username
-        }
-    });
-
-    if (authError) {
-        showStatus("Could not update your display name: " +
-            authError.message);
-        saveButton.disabled = false;
-        saveButton.textContent = "Save Profile";
-        return;
-    }
-// Save username, country and bio to profiles table.
-const { error: profileError } = await db
-    .from("profiles")
-    .upsert({
-        id: currentUser.id,
-        username: username,
-        country: country,
-        bio: bio
-    }, {
-        onConflict: "id"
-    });
-
     if (profileError) {
-        showStatus("Could not save your profile: " +
-            profileError.message);
+        showStatus("Could not save profile: " + profileError.message);
     } else {
         updatePreview();
         showStatus("Profile saved successfully! 🌍", true);
@@ -423,13 +422,11 @@ const { error: profileError } = await db
 
     saveButton.disabled = false;
     saveButton.textContent = "Save Profile";
-
 });
 
 // Profile picture preview only.
 document.getElementById("photo")
 .addEventListener("change", function() {
-
     const file = this.files[0];
 
     if (!file) return;
@@ -449,7 +446,6 @@ document.getElementById("photo")
     const reader = new FileReader();
 
     reader.onload = function(event) {
-
         const avatar = document.getElementById("avatar");
         const img = document.createElement("img");
 
@@ -460,12 +456,11 @@ document.getElementById("photo")
     };
 
     reader.readAsDataURL(file);
-
 });
 
 loadProfile();
-
 </script>
+
 
 </body>
 </html>
