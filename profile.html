@@ -345,17 +345,17 @@ form.addEventListener("submit", async function(event) {
         saveButton.textContent = "Save Profile";
         return;
     }
-
-    // Save country and bio to profiles table.
-    const { error: profileError } = await db
-        .from("profiles")
-        .upsert({
-            id: currentUser.id,
-            country: country,
-            bio: bio
-        }, {
-            onConflict: "id"
-        });
+// Save username, country and bio to profiles table.
+const { error: profileError } = await db
+    .from("profiles")
+    .upsert({
+        id: currentUser.id,
+        username: username,
+        country: country,
+        bio: bio
+    }, {
+        onConflict: "id"
+    });
 
     if (profileError) {
         showStatus("Could not save your profile: " +
