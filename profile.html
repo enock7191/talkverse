@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -68,11 +69,24 @@ h1 {
     place-items: center;
     font-size: 40px;
     margin: 0 auto 15px;
+    overflow: hidden;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .preview {
     text-align: center;
     margin-bottom: 25px;
+}
+
+.preview p {
+    color: #aab8ca;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
 }
 
 label {
@@ -108,12 +122,24 @@ button {
     cursor: pointer;
 }
 
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 .notice {
     margin-top: 20px;
     color: #aab8ca;
     line-height: 1.6;
     font-size: 13px;
 }
+
+#status {
+    margin-top: 15px;
+    text-align: center;
+    line-height: 1.5;
+}
+
 </style>
 </head>
 
@@ -127,67 +153,239 @@ button {
 <main>
 
     <h1>My Profile 👤</h1>
-    <p class="subtitle">Create your TALKVERSE profile preview.</p>
+    <p class="subtitle">Manage your TALKVERSE profile.</p>
 
     <div class="profile-card">
 
         <div class="preview">
             <div class="avatar" id="avatar">👤</div>
             <h2 id="previewName">Your username</h2>
+            <p id="previewCountry">Your country</p>
             <p id="previewBio">Your introduction will appear here.</p>
         </div>
 
         <form id="profileForm">
 
             <label for="username">Display name</label>
-            <input id="username" type="text"
-                   maxlength="25" placeholder="Choose a display name"
-                   required>
+            <input
+                id="username"
+                type="text"
+                maxlength="25"
+                placeholder="Choose a display name"
+                required
+            >
+
+            <label for="country">Your country</label>
+            <input
+                id="country"
+                type="text"
+                maxlength="60"
+                placeholder="Enter your actual country"
+                required
+            >
 
             <label for="photo">Profile picture</label>
-            <input id="photo" type="file" accept="image/*">
+            <input
+                id="photo"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+            >
 
             <label for="bio">Short introduction</label>
-            <textarea id="bio" maxlength="160"
-                      placeholder="Tell people about your interests..."
-                      required></textarea>
+            <textarea
+                id="bio"
+                maxlength="160"
+                placeholder="Tell people about your interests..."
+                required
+            ></textarea>
 
-            <button type="submit">Update Preview</button>
+            <button type="submit" id="saveButton">
+                Save Profile
+            </button>
 
         </form>
 
+        <p id="status"></p>
+
         <p class="notice">
-            This is a local profile preview only. Your information is
-            not uploaded or saved to an account. Do not enter private
-            information such as your address, phone number or school.
+            Your country is based on what you enter; it is not
+            independently verified. Your profile information is
+            currently private to your account. Do not enter your
+            home address, phone number or school.
+            Profile pictures are currently preview-only and are
+            not uploaded.
         </p>
 
     </div>
 
 </main>
 
-<script>
-const form = document.getElementById("profileForm");
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-form.addEventListener("submit", function(event) {
+<script>
+
+// YOUR SUPABASE DETAILS
+const SUPABASE_URL = "https://kxejymzfhqvunjuxspvk.supabase.co";
+
+// Replace this with your existing SUPABASE PUBLISHABLE KEY.
+const SUPABASE_KEY = "sb_publishable_ITHhU9HqfdYjzfmYjPJocQ_qSJxWUA1";
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+const form = document.getElementById("profileForm");
+const statusBox = document.getElementById("status");
+const saveButton = document.getElementById("saveButton");
+
+let currentUser = null;
+
+function showStatus(message, success = false) {
+    statusBox.textContent = message;
+    statusBox.style.color = success ? "#20d69b" : "#ff9999";
+}
+
+function updatePreview() {
+    document.getElementById("previewName").textContent =
+        document.getElementById("username").value.trim()
+        || "Your username";
+
+    document.getElementById("previewCountry").textContent =
+        document.getElementById("country").value.trim()
+        || "Your country";
+
+    document.getElementById("previewBio").textContent =
+        document.getElementById("bio").value.trim()
+        || "Your introduction will appear here.";
+}
+
+async function loadProfile() {
+
+    showStatus("Loading your profile...", true);
+
+    const { data: sessionData, error: sessionError } =
+        await db.auth.getSession();
+
+    if (sessionError || !sessionData.session) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    currentUser = sessionData.session.user;
+
+    const { data, error } = await db
+        .from("profiles")
+        .select("country, bio")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+    if (error) {
+        showStatus("Could not load your profile: " + error.message);
+        return;
+    }
+
+    const metadata = currentUser.user_metadata || {};
+
+    document.getElementById("username").value =
+        metadata.username || metadata.display_name || "";
+
+    if (data) {
+        document.getElementById("country").value =
+            data.country || "";
+
+        document.getElementById("bio").value =
+            data.bio || "";
+    }
+
+    updatePreview();
+    showStatus("Your profile is ready.", true);
+}
+
+form.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
-    const name = document.getElementById("username").value.trim();
-    const bio = document.getElementById("bio").value.trim();
+    if (!currentUser) {
+        showStatus("Please sign in again.");
+        return;
+    }
 
-    if (!name || !bio) return;
+    const username = document
+        .getElementById("username").value.trim();
 
-    document.getElementById("previewName").textContent = name;
-    document.getElementById("previewBio").textContent = bio;
+    const country = document
+        .getElementById("country").value.trim();
+
+    const bio = document
+        .getElementById("bio").value.trim();
+
+    if (!username || !country || !bio) {
+        showStatus("Please complete all fields.");
+        return;
+    }
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    showStatus("Saving your profile...", true);
+
+    // Save display name to account metadata.
+    const { error: authError } = await db.auth.updateUser({
+        data: {
+            username: username,
+            display_name: username
+        }
+    });
+
+    if (authError) {
+        showStatus("Could not update your display name: " +
+            authError.message);
+        saveButton.disabled = false;
+        saveButton.textContent = "Save Profile";
+        return;
+    }
+
+    // Save country and bio to profiles table.
+    const { error: profileError } = await db
+        .from("profiles")
+        .upsert({
+            id: currentUser.id,
+            country: country,
+            bio: bio
+        }, {
+            onConflict: "id"
+        });
+
+    if (profileError) {
+        showStatus("Could not save your profile: " +
+            profileError.message);
+    } else {
+        updatePreview();
+        showStatus("Profile saved successfully! 🌍", true);
+    }
+
+    saveButton.disabled = false;
+    saveButton.textContent = "Save Profile";
+
 });
 
-document.getElementById("photo").addEventListener("change", function() {
+// Profile picture preview only.
+document.getElementById("photo")
+.addEventListener("change", function() {
+
     const file = this.files[0];
 
-    if (!file || !file.type.startsWith("image/")) return;
+    if (!file) return;
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        showStatus("Choose a JPG, PNG or WebP image.");
+        this.value = "";
+        return;
+    }
 
     if (file.size > 2 * 1024 * 1024) {
-        alert("Please choose an image smaller than 2 MB.");
+        showStatus("Please choose an image smaller than 2 MB.");
         this.value = "";
         return;
     }
@@ -195,13 +393,22 @@ document.getElementById("photo").addEventListener("change", function() {
     const reader = new FileReader();
 
     reader.onload = function(event) {
-        document.getElementById("avatar").innerHTML =
-            '<img src="' + event.target.result +
-            '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
+
+        const avatar = document.getElementById("avatar");
+        const img = document.createElement("img");
+
+        img.src = event.target.result;
+        img.alt = "Profile picture preview";
+
+        avatar.replaceChildren(img);
     };
 
     reader.readAsDataURL(file);
+
 });
+
+loadProfile();
+
 </script>
 
 </body>
