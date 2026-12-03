@@ -5,181 +5,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TALKVERSE | Dashboard</title>
 
+<!-- Load Supabase before the sign-out script below. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #080e1b;
-    color: white;
-}
-
-header {
-    padding: 22px 8%;
-    background: #101b2d;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    color: #20d69b;
-    font-size: 23px;
-    font-weight: bold;
-}
-
-header a {
-    color: white;
-    text-decoration: none;
-}
-
-main {
-    padding: 45px 8%;
-}
-
-h1 {
-    font-size: 34px;
-    margin-bottom: 10px;
-}
-
-.intro {
-    color: #aab8ca;
-    margin-bottom: 35px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
-
-.card {
-    background: #111f33;
-    border: 1px solid #20354c;
-    padding: 25px;
-    border-radius: 14px;
-}
-
-.card h2 {
-    color: #20d69b;
-    margin-bottom: 12px;
-    font-size: 21px;
-}
-
-.card p {
-    color: #bdc9d8;
-    line-height: 1.6;
-    margin-bottom: 20px;
-}
-
-.card a {
-    display: inline-block;
-    background: #20d69b;
-    color: #07131b;
-    text-decoration: none;
-    padding: 11px 16px;
-    border-radius: 7px;
-    font-weight: bold;
-}
-
-.notice {
-    margin-top: 30px;
-    background: #14283a;
-    border-left: 4px solid #20d69b;
-    padding: 20px;
-    border-radius: 8px;
-    line-height: 1.6;
-}
-
-footer {
-    text-align: center;
-    padding: 30px;
-    color: #8292a8;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: #080e1b; color: white; }
+header { padding: 22px 8%; background: #101b2d; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+.logo { color: #20d69b; font-size: 23px; font-weight: bold; }
+.header-actions { display: flex; align-items: center; gap: 18px; }
+header a { color: white; text-decoration: none; }
+.sign-out { border: 1px solid #20d69b; border-radius: 7px; background: transparent; color: #20d69b; padding: 9px 14px; font-weight: bold; cursor: pointer; }
+.sign-out:disabled { opacity: .6; cursor: not-allowed; }
+main { padding: 45px 8%; }
+h1 { font-size: 34px; margin-bottom: 10px; }
+.intro { color: #aab8ca; margin-bottom: 35px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.card { background: #111f33; border: 1px solid #20354c; padding: 25px; border-radius: 14px; }
+.card h2 { color: #20d69b; margin-bottom: 12px; font-size: 21px; }
+.card p { color: #bdc9d8; line-height: 1.6; margin-bottom: 20px; }
+.card a { display: inline-block; background: #20d69b; color: #07131b; text-decoration: none; padding: 11px 16px; border-radius: 7px; font-weight: bold; }
+.notice { margin-top: 30px; background: #14283a; border-left: 4px solid #20d69b; padding: 20px; border-radius: 8px; line-height: 1.6; }
+footer { text-align: center; padding: 30px; color: #8292a8; }
 </style>
 </head>
-
 <body>
-
 <header>
-    <div class="logo">TALKVERSE 🌍</div>
+  <div class="logo">TALKVERSE 🌍</div>
+  <div class="header-actions">
     <a href="index.html">Home</a>
+    <button id="signOutButton" class="sign-out" type="button">Sign out</button>
+  </div>
 </header>
 
 <main>
+  <h1>Welcome to TALKVERSE</h1>
+  <p class="intro">Your dashboard — a place to connect, discover and communicate.</p>
 
-    <h1>Welcome to TALKVERSE</h1>
-    <p class="intro">Your dashboard — a place to connect, discover and communicate.</p>
-
-    <div class="grid">
-
-        <div class="card">
-            <h2>🌍 Discover</h2>
-            <p>Explore the idea of meeting people and learning about different cultures.</p>
-           <a href="discover.html">Explore the World</a>
-        </div>
-
-      <div class="card">
-    <h2>👤 My Profile</h2>
-    <p>Your profile area will be available when secure accounts are introduced.</p>
-    <a href="profile.html">Open My Profile</a>
-</div>
-
-<div class="card">
-    <h2>💬 Messages</h2>
-    <p>Visit your TALKVERSE communication centre.</p>
-    <a href="messages.html">Open Messages</a>
-</div>
-  
-        </div>
-
-        <div class="card">
-            <h2>🎥 Video Chat</h2>
-            <p>Live video conversations are planned but are not available yet.</p>
-            <a href="#coming-soon">Coming soon</a>
-        </div>
-
-        <div class="card">
-            <h2>🛡️ Safety Centre</h2>
-            <p>Learn about respectful communication, reporting and staying safe online.</p>
-            <a href="safety.html">Open Safety Centre</a>
-        </div>
-
-        <div class="card">
-            <h2>⚙️ Settings</h2>
-            <p>Account settings will be added when secure accounts are developed.</p>
-            <a href="#coming-soon">Coming soon</a>
-        </div>
-
+  <div class="grid">
+    <div class="card">
+      <h2>🌍 Discover</h2>
+      <p>Explore the idea of meeting people and learning about different cultures.</p>
+      <a href="discover.html">Explore the World</a>
     </div>
-
-    <div class="notice" id="safety">
-        <h2>🛡️ TALKVERSE Safety Promise</h2>
-        <p>
-            No pornography or nudity. No harassment or bullying.
-            Respect every user. Report inappropriate behaviour.
-            Younger users must have age-appropriate, supervised spaces
-            separate from adults. Never share passwords or private information.
-        </p>
+    <div class="card">
+      <h2>👤 My Profile</h2>
+      <p>Your profile area will be available when secure accounts are introduced.</p>
+      <a href="profile.html">Open My Profile</a>
     </div>
-
-    <div class="notice" id="coming-soon">
-        <h2>🚀 More features coming soon</h2>
-        <p>
-            This is currently a website prototype. Secure accounts,
-            moderation tools and live video chat still need to be developed.
-        </p>
+    <div class="card">
+      <h2>💬 Messages</h2>
+      <p>Visit your TALKVERSE communication centre.</p>
+      <a href="messages.html">Open Messages</a>
     </div>
+    <div class="card">
+      <h2>🎥 Video Chat</h2>
+      <p>Live video conversations are planned but are not available yet.</p>
+      <a href="#coming-soon">Coming soon</a>
+    </div>
+    <div class="card">
+      <h2>🛡️ Safety Centre</h2>
+      <p>Learn about respectful communication, reporting and staying safe online.</p>
+      <a href="safety.html">Open Safety Centre</a>
+    </div>
+    <div class="card">
+      <h2>⚙️ Settings</h2>
+      <p>Account settings will be added when secure accounts are developed.</p>
+      <a href="#coming-soon">Coming soon</a>
+    </div>
+  </div>
 
+  <div class="notice" id="safety">
+    <h2>🛡️ TALKVERSE Safety Promise</h2>
+    <p>No pornography or nudity. No harassment or bullying. Respect every user. Report inappropriate behaviour. Younger users must have age-appropriate, supervised spaces separate from adults. Never share passwords or private information.</p>
+  </div>
+
+  <div class="notice" id="coming-soon">
+    <h2>🚀 More features coming soon</h2>
+    <p>This is currently a website prototype. Secure accounts, moderation tools and live video chat still need to be developed.</p>
+  </div>
 </main>
 
-<footer>
-    © 2026 TALKVERSE 🌍 | Connect. Discover. Respect.
-</footer>
+<footer>© 2026 TALKVERSE 🌍 | Connect. Discover. Respect.</footer>
 
+<script>
+const SUPABASE_URL = "https://kxejymzfhqvunjuxspvk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ITHhU9HqfdYjzfmYjPJocQ_qSJxWUA1";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const signOutButton = document.getElementById("signOutButton");
+
+signOutButton.addEventListener("click", async function () {
+  signOutButton.disabled = true;
+  signOutButton.textContent = "Signing out...";
+
+  try {
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) throw error;
+    window.location.href = "login.html";
+  } catch (error) {
+    signOutButton.disabled = false;
+    signOutButton.textContent = "Sign out";
+    alert("Could not sign out: " + error.message);
+  }
+});
+</script>
 </body>
 </html>
