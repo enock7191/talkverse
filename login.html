@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in to TALKVERSE</title>
+
+<!-- Load Supabase before the login script below. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+padding:25px;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:Arial,sans-serif;
+background:#080e1b;
+color:white;
+}
+
+.container{
+width:100%;
+max-width:460px;
+padding:35px;
+background:#111d30;
+border:1px solid #263951;
+border-radius:18px;
+}
+
+.logo{
+text-align:center;
+color:#38e6b0;
+font-size:27px;
+font-weight:bold;
+}
+
+h1{text-align:center;font-size:27px;margin-top:30px}
+
+p{color:#a7b5c9;line-height:1.6;text-align:center}
+
+label{display:block;margin:20px 0 8px}
+
+input{
+width:100%;
+padding:14px;
+border-radius:8px;
+border:1px solid #344760;
+background:#080e1b;
+color:white;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:15px;
+margin-top:25px;
+background:#38e6b0;
+border:0;
+border-radius:8px;
+font-weight:bold;
+font-size:16px;
+cursor:pointer;
+}
+
+button:disabled{opacity:.6;cursor:not-allowed}
+
+#message{
+display:none;
+margin-top:20px;
+padding:15px;
+background:#19263b;
+border-radius:9px;
+line-height:1.6;
+overflow-wrap:anywhere;
+}
+
+.back{
+display:block;
+text-align:center;
+color:#38e6b0;
+margin-top:25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">TALKVERSE 🌍</div>
+
+<h1>Welcome Back</h1>
+
+<p>Sign in to continue exploring the world.</p>
+
+<form id="login">
+
+<label for="email">Email address</label>
+<input id="email" type="email" autocomplete="email"
+placeholder="Your email address" required>
+
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password"
+placeholder="Your password" required>
+
+<button id="submitButton" type="submit">
+SIGN IN →
+</button>
+
+</form>
+
+<div id="message" role="status" aria-live="polite"></div>
+
+<a class="back" href="register.html">Create an account</a>
+<a class="back" href="index.html">← Back to homepage</a>
+
+</div>
+
+<script>
+const SUPABASE_URL =
+"https://kxejymzfhqvunjuxspvk.supabase.co";
+
+// This is the existing browser-safe publishable key, not a secret key.
+const SUPABASE_KEY = "sb_publishable_ITHhU9HqfdYjzfmYjPJocQ_qSJxWUA1";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const form = document.getElementById("login");
+const message = document.getElementById("message");
+const submitButton = document.getElementById("submitButton");
+
+form.addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  message.style.display = "block";
+
+  if (!email || !password) {
+    message.textContent = "Enter your email address and password.";
+    return;
+  }
+
+  submitButton.disabled = true;
+  message.textContent = "Signing you in...";
+
+  try {
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) throw error;
+
+    window.location.href = "dashboard.html";
+  } catch (error) {
+    message.textContent = "Sign-in error: " + error.message;
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+</script>
+
+</body>
+</html>
