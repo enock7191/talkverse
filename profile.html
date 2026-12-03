@@ -262,28 +262,36 @@ function updatePreview() {
         || "Your introduction will appear here.";
 }
 async function detectCountry() {
+    const countryInput = document.getElementById("country");
+
+    countryInput.value = "Detecting country...";
+
     try {
         const response = await fetch("https://ipwho.is/");
 
         if (!response.ok) {
-            throw new Error("Country detection service unavailable.");
+            throw new Error("Detection service error");
         }
 
         const result = await response.json();
 
         if (!result.success || !result.country) {
-            throw new Error("Could not detect country.");
+            throw new Error("Country not returned");
         }
 
-        document.getElementById("country").value = result.country;
+        countryInput.value = result.country;
 
         return result.country;
 
     } catch (error) {
-        console.error("Country detection:", error);
+        console.error("Country detection failed:", error);
+
+        countryInput.value = "Detection unavailable";
+
         showStatus(
-            "Country detection failed. Please try again later."
+            "Could not detect your country. Check your connection and try again."
         );
+
         return null;
     }
 async function loadProfile() {
