@@ -251,11 +251,8 @@ body.vpn-checking > :not(#vpn-gate) {
   cursor: pointer;
 }
 
-</style>
-</head>
 
 (async function checkTALKVERSEVPN() {
-
   const gate = document.getElementById("vpn-gate");
   const title = document.getElementById("vpn-title");
   const message = document.getElementById("vpn-message");
@@ -266,21 +263,38 @@ body.vpn-checking > :not(#vpn-gate) {
     document.body.classList.add("vpn-checking");
 
     title.textContent = "Checking connection...";
-    message.textContent = "Please wait while TALKVERSE checks your network.";
+    message.textContent = "Please wait...";
     retry.hidden = true;
 
-    try {
-      const { VPNDetection } = await import(
-        "https://cdn.jsdelivr.net/npm/vpndetection-web@1/+esm"
-      );
+    let timer;
 
-      const detector = new VPNDetection();
-      const result = await detector.myIp();
+    try {
+      const check = async () => {
+        const { VPNDetection } = await import(
+          "https://cdn.jsdelivr.net/npm/vpndetection-web@1/+esm"
+        );
+
+        const detector = new VPNDetection({
+          timeoutMs: 10000
+        });
+
+        return await detector.myIp();
+      };
+
+      const result = await Promise.race([
+        check(),
+        new Promise((_, reject) => {
+          timer = setTimeout(
+            () => reject(new Error("Check timed out")),
+            15000
+          );
+        })
+      ]);
 
       if (result.isVpn === true) {
-        title.textContent = "🚫 VPN DETECTED";
+        title.textContent = "VPN DETECTED";
         message.textContent =
-          "VPN detected. Please turn off your VPN to continue using TALKVERSE.";
+          "Please turn off your VPN to continue using TALKVERSE.";
         return;
       }
 
@@ -293,19 +307,20 @@ body.vpn-checking > :not(#vpn-gate) {
       throw new Error("VPN status unavailable");
 
     } catch (error) {
-      console.error("VPN check failed:", error);
+      console.error("TALKVERSE VPN check:", error);
 
       title.textContent = "Connection check unavailable";
       message.textContent =
-        "TALKVERSE could not verify your connection. Please try again.";
+        "We couldn't verify your connection. Please try again.";
       retry.hidden = false;
+
+    } finally {
+      clearTimeout(timer);
     }
   }
 
   retry.addEventListener("click", checkConnection);
-
-  checkConnection();
-
+  await checkConnection();
 })();
 
 <body class="vpn-checking">  <div id="vpn-gate" role="alert" aria-live="assertive">   <div class="vpn-box">     <h2 id="vpn-title">Checking connection...</h2>     <p id="vpn-message">       TALKVERSE is checking your network.     </p>     <button id="vpn-retry" hidden>Try Again</button>   </div> </div>
