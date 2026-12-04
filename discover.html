@@ -9,182 +9,50 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
-  font-family:Arial,sans-serif;
-  background:#080e1b;
-  color:white;
-}
-
-header{
-  background:#101b2d;
-  padding:22px 8%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
+body{font-family:Arial,sans-serif;background:#080e1b;color:white}
+header{background:#101b2d;padding:22px 8%;display:flex;justify-content:space-between;align-items:center}
 .logo{color:#20d69b;font-size:23px;font-weight:bold}
 a{color:#20d69b;text-decoration:none}
-
 main{max-width:1100px;margin:40px auto;padding:20px}
 h1{font-size:36px;margin-bottom:12px}
 h2{margin-bottom:12px}
-
-.intro,.section-intro{
-  color:#aab8ca;
-  line-height:1.6;
-}
-
+.intro,.section-intro{color:#aab8ca;line-height:1.6}
 .intro{margin-bottom:30px}
 .section-intro{margin-bottom:22px}
-
-.hero{
-  background:linear-gradient(120deg,#103c3b,#11233d);
-  padding:35px;
-  border-radius:16px;
-  margin-bottom:40px;
-}
-
+.hero{background:linear-gradient(120deg,#103c3b,#11233d);padding:35px;border-radius:16px;margin-bottom:40px}
 .hero h2{color:#20d69b}
 .section{margin-top:45px}
-
-.search{
-  width:100%;
-  padding:15px;
-  background:#111f33;
-  border:1px solid #30445c;
-  border-radius:8px;
-  color:white;
-  margin-bottom:25px;
-  font-size:16px;
-}
-
+.search{width:100%;padding:15px;background:#111f33;border:1px solid #30445c;border-radius:8px;color:white;margin-bottom:25px;font-size:16px}
 .search:focus{outline:2px solid #20d69b}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:18px;
-}
-
-.card,.member-card{
-  background:#111f33;
-  border:1px solid #20354c;
-  border-radius:13px;
-  padding:24px;
-  overflow-wrap:anywhere;
-}
-
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card,.member-card{background:#111f33;border:1px solid #20354c;border-radius:13px;padding:24px;overflow-wrap:anywhere}
 .flag{font-size:38px;margin-bottom:12px}
 .card h2{color:#20d69b;font-size:21px;margin-bottom:8px}
 .card p,.member-card p{color:#bdc9d8;line-height:1.6}
-
-.member-card{
-  background:linear-gradient(145deg,#111f33,#14243c);
-  border-color:#30445c;
-}
-
-.member-avatar{
-  width:55px;
-  height:55px;
-  border-radius:50%;
-  background:#263653;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:23px;
-  margin-bottom:15px;
-  color:#20d69b;
-}
-
-.member-name{
-  display:block;
-  background:none;
-  border:0;
-  color:#20d69b;
-  font-size:19px;
-  font-weight:bold;
-  cursor:pointer;
-  text-align:left;
-  margin-bottom:10px;
-  overflow-wrap:anywhere;
-}
-
+.member-card{background:linear-gradient(145deg,#111f33,#14243c);border-color:#30445c}
+.member-avatar{width:55px;height:55px;border-radius:50%;background:#263653;display:flex;align-items:center;justify-content:center;font-size:23px;margin-bottom:15px;color:#20d69b}
+.member-name{display:block;background:none;border:0;color:#20d69b;font-size:19px;font-weight:bold;cursor:pointer;text-align:left;margin-bottom:10px;overflow-wrap:anywhere}
 .member-name:hover{text-decoration:underline}
-.member-name:focus-visible{outline:2px solid #20d69b}
-
-.member-label{
-  display:inline-block;
-  color:#4adeb2;
-  font-size:12px;
-  margin-top:15px;
-}
-
-.profile-view{
-  background:linear-gradient(145deg,#111f33,#14243c);
-  border:1px solid #30445c;
-  border-radius:16px;
-  padding:30px;
-  margin-top:25px;
-}
-
-.profile-view .member-avatar{
-  width:85px;
-  height:85px;
-  font-size:35px;
-}
-
+.member-label{display:inline-block;color:#4adeb2;font-size:12px;margin-top:15px}
+.follow-button{background:#20d69b;color:#08151c;border:0;padding:10px 17px;border-radius:7px;font-weight:bold;cursor:pointer;margin-top:15px}
+.follow-button:hover{background:#4adeb2}
+.follow-button.following{background:#263653;color:#d4e2f3;border:1px solid #506780}
+.follow-button:disabled{opacity:.55;cursor:not-allowed}
+.profile-view{background:linear-gradient(145deg,#111f33,#14243c);border:1px solid #30445c;border-radius:16px;padding:30px;margin-top:25px}
+.profile-view .member-avatar{width:85px;height:85px;font-size:35px}
 .profile-view h2{color:#20d69b;margin:15px 0}
 .profile-view p{color:#bdc9d8;line-height:1.7}
-
-.back-button{
-  background:#20d69b;
-  color:#08151c;
-  border:0;
-  padding:12px 20px;
-  border-radius:8px;
-  font-weight:bold;
-  cursor:pointer;
-  margin-bottom:25px;
-}
-
-.back-button:hover{background:#4adeb2}
-
-.notice{
-  background:#14283a;
-  border-left:4px solid #20d69b;
-  padding:20px;
-  margin-top:40px;
-  border-radius:8px;
-  line-height:1.6;
-}
-
-.message{
-  color:#aab8ca;
-  padding:20px;
-  background:#111f33;
-  border-radius:10px;
-  margin-bottom:20px;
-  line-height:1.6;
-}
-
+.back-button{background:#20d69b;color:#08151c;border:0;padding:12px 20px;border-radius:8px;font-weight:bold;cursor:pointer;margin-bottom:25px}
+.notice{background:#14283a;border-left:4px solid #20d69b;padding:20px;margin-top:40px;border-radius:8px;line-height:1.6}
+.message{color:#aab8ca;padding:20px;background:#111f33;border-radius:10px;margin-bottom:20px;line-height:1.6}
 .error{color:#fca5a5}
 footer{text-align:center;padding:30px;color:#8292a8}
-
 [hidden]{display:none!important}
-
-@media(max-width:600px){
-  header{padding:20px}
-  main{margin:20px auto}
-  h1{font-size:29px}
-  .hero{padding:25px}
-}
+@media(max-width:600px){header{padding:20px}main{margin:20px auto}h1{font-size:29px}.hero{padding:25px}}
 </style>
 </head>
 
 <body>
-
 <header>
   <div class="logo">TALKVERSE 🌍</div>
   <a href="dashboard.html">Dashboard</a>
@@ -192,177 +60,149 @@ footer{text-align:center;padding:30px;color:#8292a8}
 
 <main>
 
-<!-- DISCOVERY PAGE -->
 <div id="discoveryPage">
+  <h1>Discover the World 🌍</h1>
+  <p class="intro">Explore countries, cultures, languages, traditions and discover members who choose to share their profiles.</p>
 
-<h1>Discover the World 🌍</h1>
+  <div class="hero">
+    <h2>One World. Many Stories.</h2>
+    <p>Every country and every person has something special to share.</p>
+  </div>
 
-<p class="intro">
-Explore countries, cultures, languages, traditions
-and discover members who choose to share their profiles.
-</p>
+  <section class="section">
+    <h2>🌍 Discover TALKVERSE Members</h2>
+    <p class="section-intro">Explore profiles shared by members who have chosen to make their profiles discoverable.</p>
 
-<div class="hero">
-  <h2>One World. Many Stories.</h2>
-  <p>Every country and every person has something special to share.</p>
+    <input class="search" id="memberSearch" type="text" placeholder="Search members by username..." aria-label="Search members">
+
+    <div id="memberStatus" class="message">Checking your account...</div>
+    <div class="grid" id="membersGrid"></div>
+  </section>
+
+  <section class="section">
+    <h2>Explore Countries</h2>
+    <p class="section-intro">Explore different cultures, traditions and places around the world.</p>
+
+    <input class="search" id="countrySearch" type="text" placeholder="Search for a country..." aria-label="Search countries">
+
+    <div class="grid" id="countries">
+      <div class="card" data-country="kenya"><div class="flag">🇰🇪</div><h2>Kenya</h2><p>Discover wildlife, diverse cultures, beautiful landscapes and Swahili traditions.</p></div>
+      <div class="card" data-country="japan"><div class="flag">🇯🇵</div><h2>Japan</h2><p>Explore Japanese traditions, food, technology and beautiful landscapes.</p></div>
+      <div class="card" data-country="brazil"><div class="flag">🇧🇷</div><h2>Brazil</h2><p>Discover music, football, rainforests and vibrant cultural traditions.</p></div>
+      <div class="card" data-country="france"><div class="flag">🇫🇷</div><h2>France</h2><p>Explore art, architecture, food and famous historical landmarks.</p></div>
+      <div class="card" data-country="india"><div class="flag">🇮🇳</div><h2>India</h2><p>Discover languages, festivals, history and regional traditions.</p></div>
+      <div class="card" data-country="canada"><div class="flag">🇨🇦</div><h2>Canada</h2><p>Explore natural landscapes, cities and cultural diversity.</p></div>
+      <div class="card" data-country="egypt"><div class="flag">🇪🇬</div><h2>Egypt</h2><p>Discover ancient history, monuments and the Nile River.</p></div>
+      <div class="card" data-country="italy"><div class="flag">🇮🇹</div><h2>Italy</h2><p>Explore Roman history, art, architecture and regional cuisine.</p></div>
+    </div>
+  </section>
+
+  <div class="notice">
+    <h2>🛡️ Discover Safely</h2>
+    <p>Respect other members. Never share passwords, private contact information, school details or your live location. Only information members choose to share is displayed here.</p>
+  </div>
+
+  <p style="margin-top:25px"><a href="index.html">← Back to homepage</a></p>
 </div>
 
-<section class="section">
-<h2>🌍 Discover TALKVERSE Members</h2>
-
-<p class="section-intro">
-Explore profiles shared by members who have chosen
-to make their profiles discoverable. Click a name to view a profile.
-</p>
-
-<input
-  class="search"
-  id="memberSearch"
-  type="text"
-  placeholder="Search members by username..."
-  aria-label="Search members"
->
-
-<div id="memberStatus" class="message">
-Checking your account...
-</div>
-
-<div class="grid" id="membersGrid"></div>
-</section>
-
-<section class="section">
-<h2>Explore Countries</h2>
-
-<p class="section-intro">
-Explore different cultures, traditions and places around the world.
-</p>
-
-<input
-  class="search"
-  id="countrySearch"
-  type="text"
-  placeholder="Search for a country..."
-  aria-label="Search countries"
->
-
-<div class="grid" id="countries">
-
-<div class="card" data-country="kenya">
-<div class="flag">🇰🇪</div>
-<h2>Kenya</h2>
-<p>Discover wildlife, diverse cultures, beautiful landscapes and Swahili traditions.</p>
-</div>
-
-<div class="card" data-country="japan">
-<div class="flag">🇯🇵</div>
-<h2>Japan</h2>
-<p>Explore Japanese traditions, food, technology and beautiful landscapes.</p>
-</div>
-
-<div class="card" data-country="brazil">
-<div class="flag">🇧🇷</div>
-<h2>Brazil</h2>
-<p>Discover music, football, rainforests and vibrant cultural traditions.</p>
-</div>
-
-<div class="card" data-country="france">
-<div class="flag">🇫🇷</div>
-<h2>France</h2>
-<p>Explore art, architecture, food and famous historical landmarks.</p>
-</div>
-
-<div class="card" data-country="india">
-<div class="flag">🇮🇳</div>
-<h2>India</h2>
-<p>Discover languages, festivals, history and regional traditions.</p>
-</div>
-
-<div class="card" data-country="canada">
-<div class="flag">🇨🇦</div>
-<h2>Canada</h2>
-<p>Explore natural landscapes, cities and cultural diversity.</p>
-</div>
-
-<div class="card" data-country="egypt">
-<div class="flag">🇪🇬</div>
-<h2>Egypt</h2>
-<p>Discover ancient history, monuments and the Nile River.</p>
-</div>
-
-<div class="card" data-country="italy">
-<div class="flag">🇮🇹</div>
-<h2>Italy</h2>
-<p>Explore Roman history, art, architecture and regional cuisine.</p>
-</div>
-
-</div>
-</section>
-
-<div class="notice">
-<h2>🛡️ Discover Safely</h2>
-<p>
-Respect other members. Never share passwords, private contact
-information, school details or your live location.
-Only information members choose to share is displayed here.
-</p>
-</div>
-
-<p style="margin-top:25px">
-<a href="index.html">← Back to homepage</a>
-</p>
-
-</div>
-
-<!-- PUBLIC MEMBER PROFILE -->
 <section id="profilePage" class="profile-view" hidden>
-
-<button class="back-button" id="backButton">
-← Back to Discover
-</button>
-
-<div class="member-avatar" id="profileAvatar">T</div>
-
-<h2 id="profileName">Member</h2>
-
-<p id="profileBio"></p>
-
-<span class="member-label">● Discoverable profile</span>
-
-<p style="margin-top:20px;color:#8292a8;font-size:13px">
-This profile displays only information the member has chosen
-to share publicly with signed-in TALKVERSE members.
-</p>
-
+  <button class="back-button" id="backButton">← Back to Discover</button>
+  <div class="member-avatar" id="profileAvatar">T</div>
+  <h2 id="profileName">Member</h2>
+  <p id="profileBio"></p>
+  <button class="follow-button" id="profileFollowButton" type="button">Follow</button>
+  <span class="member-label">● Discoverable profile</span>
+  <p style="margin-top:20px;color:#8292a8;font-size:13px">Only information shared through the TALKVERSE discovery view is displayed here.</p>
 </section>
 
 </main>
 
-<footer>
-© 2026 TALKVERSE 🌍 | Connect. Discover. Respect.
-</footer>
+<footer>© 2026 TALKVERSE 🌍 | Connect. Discover. Respect.</footer>
 
 <script>
-const SUPABASE_URL =
-"https://kxejymzfhqvunjuxspvk.supabase.co";
+const SUPABASE_URL = "https://kxejymzfhqvunjuxspvk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ITHhU9HqfdYjzfmYjPJocQ_qSJxWUA1";
 
-const SUPABASE_KEY =
-"sb_publishable_ITHhU9HqfdYjzfmYjPJocQ_qSJxWUA1";
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const membersGrid = document.getElementById("membersGrid");
 const memberStatus = document.getElementById("memberStatus");
 const memberSearch = document.getElementById("memberSearch");
-
 const discoveryPage = document.getElementById("discoveryPage");
 const profilePage = document.getElementById("profilePage");
 
 let allMembers = [];
+let currentUserId = null;
+let followingIds = new Set();
+let activeMember = null;
+let busyIds = new Set();
 
-function openProfile(member){
+function isFollowing(id) {
+  return followingIds.has(id);
+}
+
+function makeFollowButton(member) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "follow-button";
+
+  const isOwnProfile = member.id === currentUserId;
+  const following = isFollowing(member.id);
+
+  button.textContent = isOwnProfile
+    ? "Your profile"
+    : following ? "Unfollow" : "Follow";
+
+  if (following) button.classList.add("following");
+
+  button.disabled = isOwnProfile || busyIds.has(member.id);
+
+  if (!isOwnProfile) {
+    button.addEventListener("click", () => toggleFollow(member));
+  }
+
+  return button;
+}
+
+function renderMembers(list) {
+  membersGrid.innerHTML = "";
+
+  if (list.length === 0) {
+    memberStatus.style.display = "block";
+    memberStatus.textContent = "No discoverable members found.";
+    return;
+  }
+
+  memberStatus.style.display = "none";
+
+  list.forEach(member => {
+    const card = document.createElement("article");
+    card.className = "member-card";
+
+    const avatar = document.createElement("div");
+    avatar.className = "member-avatar";
+    avatar.textContent = (member.username || "T").charAt(0).toUpperCase();
+
+    const name = document.createElement("button");
+    name.className = "member-name";
+    name.type = "button";
+    name.textContent = member.username || "TALKVERSE Member";
+    name.addEventListener("click", () => openProfile(member));
+
+    const description = document.createElement("p");
+    description.textContent = member.bio || "This member hasn't added a bio yet.";
+
+    const label = document.createElement("span");
+    label.className = "member-label";
+    label.textContent = "● Discoverable profile";
+
+    card.append(avatar, name, description, makeFollowButton(member), label);
+    membersGrid.appendChild(card);
+  });
+}
+
+function openProfile(member) {
+  activeMember = member;
 
   document.getElementById("profileAvatar").textContent =
     (member.username || "T").charAt(0).toUpperCase();
@@ -373,126 +213,142 @@ function openProfile(member){
   document.getElementById("profileBio").textContent =
     member.bio || "This member hasn't added a bio yet.";
 
+  const oldButton = document.getElementById("profileFollowButton");
+  const newButton = makeFollowButton(member);
+  newButton.id = "profileFollowButton";
+  oldButton.replaceWith(newButton);
+
   discoveryPage.hidden = true;
   profilePage.hidden = false;
-
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function closeProfile(){
-
+function closeProfile() {
   profilePage.hidden = true;
   discoveryPage.hidden = false;
-
+  activeMember = null;
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-document.getElementById("backButton")
-.addEventListener("click",closeProfile);
+document.getElementById("backButton").addEventListener("click", closeProfile);
 
-function renderMembers(list){
+async function toggleFollow(member) {
+  if (!currentUserId || member.id === currentUserId || busyIds.has(member.id)) return;
 
-  membersGrid.innerHTML = "";
+  busyIds.add(member.id);
+  renderMembers(filterList());
 
-  if(list.length === 0){
-    memberStatus.style.display = "block";
-    memberStatus.textContent = "No discoverable members found.";
-    return;
+  if (activeMember && activeMember.id === member.id) {
+    const oldButton = document.getElementById("profileFollowButton");
+    const newButton = makeFollowButton(member);
+    newButton.id = "profileFollowButton";
+    oldButton.replaceWith(newButton);
   }
 
-  memberStatus.style.display = "none";
+  let result;
 
-  list.forEach(member=>{
+  if (isFollowing(member.id)) {
+    result = await db
+      .from("member_follows")
+      .delete()
+      .eq("follower_id", currentUserId)
+      .eq("followed_id", member.id);
+  } else {
+    result = await db
+      .from("member_follows")
+      .insert({
+        follower_id: currentUserId,
+        followed_id: member.id
+      });
+  }
 
-    const card = document.createElement("article");
-    card.className = "member-card";
+  busyIds.delete(member.id);
 
-    const avatar = document.createElement("div");
-    avatar.className = "member-avatar";
-    avatar.textContent =
-      (member.username || "T").charAt(0).toUpperCase();
+  if (result.error) {
+    alert("Could not update your follow. Please try again.");
+    console.error(result.error);
+  } else {
+    if (isFollowing(member.id)) {
+      followingIds.delete(member.id);
+    } else {
+      followingIds.add(member.id);
+    }
+  }
 
-    const name = document.createElement("button");
-    name.className = "member-name";
-    name.textContent = member.username || "TALKVERSE Member";
-    name.type = "button";
-    name.addEventListener("click",()=>openProfile(member));
+  renderMembers(filterList());
 
-    const description = document.createElement("p");
-    description.textContent =
-      member.bio || "This member hasn't added a bio yet.";
-
-    const label = document.createElement("span");
-    label.className = "member-label";
-    label.textContent = "● Discoverable profile";
-
-    card.append(avatar,name,description,label);
-    membersGrid.appendChild(card);
-  });
+  if (activeMember && activeMember.id === member.id) {
+    const oldButton = document.getElementById("profileFollowButton");
+    const newButton = makeFollowButton(member);
+    newButton.id = "profileFollowButton";
+    oldButton.replaceWith(newButton);
+  }
 }
 
-async function loadMembers(){
-
-  memberStatus.style.display = "block";
-  memberStatus.className = "message";
-  memberStatus.textContent = "Loading members...";
-
-  const {data:{session},error:authError} =
-    await db.auth.getSession();
-
-  if(authError){
-    memberStatus.textContent =
-      "Could not verify your account. Please try again.";
-    memberStatus.classList.add("error");
-    return;
-  }
-
-  if(!session){
-    memberStatus.textContent =
-      "Please sign in to discover TALKVERSE members.";
-    return;
-  }
-
-  const {data,error} = await db
-    .from("discoverable_profiles")
-    .select("id,username,bio")
-    .order("username",{ascending:true});
-
-  if(error){
-    memberStatus.textContent =
-      "Could not load members. Please try again.";
-    memberStatus.classList.add("error");
-    console.error(error);
-    return;
-  }
-
-  allMembers = data || [];
-  filterMembers();
-}
-
-function filterMembers(){
-
+function filterList() {
   const query = memberSearch.value.trim().toLowerCase();
-
-  const filtered = allMembers.filter(member=>
+  return allMembers.filter(member =>
     (member.username || "").toLowerCase().includes(query)
   );
-
-  renderMembers(filtered);
 }
 
-memberSearch.addEventListener("input",filterMembers);
+function filterMembers() {
+  renderMembers(filterList());
+}
 
-document.getElementById("countrySearch")
-.addEventListener("input",function(){
+memberSearch.addEventListener("input", filterMembers);
 
+document.getElementById("countrySearch").addEventListener("input", function() {
   const query = this.value.toLowerCase();
 
-  document.querySelectorAll("#countries .card").forEach(card=>{
+  document.querySelectorAll("#countries .card").forEach(card => {
     card.style.display =
       card.dataset.country.includes(query) ? "block" : "none";
   });
 });
+
+async function loadMembers() {
+  memberStatus.style.display = "block";
+  memberStatus.className = "message";
+  memberStatus.textContent = "Loading members...";
+
+  const {data:{session}, error:authError} = await db.auth.getSession();
+
+  if (authError || !session) {
+    memberStatus.textContent = "Please sign in to discover TALKVERSE members.";
+    return;
+  }
+
+  currentUserId = session.user.id;
+
+  const [membersResult, followsResult] = await Promise.all([
+    db.from("discoverable_profiles")
+      .select("id,username,bio")
+      .order("username", {ascending:true}),
+    db.from("member_follows")
+      .select("followed_id")
+      .eq("follower_id", currentUserId)
+  ]);
+
+  if (membersResult.error) {
+    memberStatus.textContent = "Could not load members. Please try again.";
+    memberStatus.classList.add("error");
+    console.error(membersResult.error);
+    return;
+  }
+
+  if (followsResult.error) {
+    memberStatus.textContent = "Could not load your follow list. Please refresh.";
+    memberStatus.classList.add("error");
+    console.error(followsResult.error);
+    return;
+  }
+
+  allMembers = membersResult.data || [];
+  followingIds = new Set((followsResult.data || []).map(row => row.followed_id));
+
+  filterMembers();
+}
 
 loadMembers();
 </script>
