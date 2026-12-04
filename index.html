@@ -194,21 +194,26 @@ section {
     color: #9ba8c1;
 }
 
+
 .cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px;
+    align-items: stretch;
+    gap: 28px;
     max-width: 1050px;
-    margin: auto;
+    margin: 0 auto;
 }
 
 .card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 260px;
     position: relative;
     background: linear-gradient(145deg, #151d34, #0d1325);
     border: 1px solid #293653;
     padding: 35px;
     border-radius: 20px;
-    min-height: 230px;
     transition: all .3s ease;
     overflow: hidden;
 }
