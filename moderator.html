@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TALKVERSE | Moderator</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#080e1b;color:white;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.logo{color:#20d99a;font-size:22px;font-weight:bold}
+a{color:#20d99a;text-decoration:none}
+main{max-width:850px;margin:auto}
+h1{color:#20d99a;margin-bottom:10px}
+.subtitle{color:#a9b9cd;margin-bottom:25px}
+.panel{background:#111c30;border:1px solid #263852;border-radius:14px;padding:22px;margin-bottom:20px}
+.panel h2{color:#20d99a;margin-bottom:15px}
+#feedback{color:#facc15;margin:15px 0;line-height:1.5}
+.message{background:#1c2d45;padding:18px;border-radius:10px;margin:14px 0}
+.message p{line-height:1.6;overflow-wrap:anywhere;margin:12px 0}
+.meta{font-size:12px;color:#a9b9cd}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+button{padding:11px 17px;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
+.approve{background:#20d99a;color:#07151b}
+.reject{background:#f87171;color:#210909}
+.refresh{background:#263852;color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+.empty{color:#a9b9cd;padding:20px 0}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🌍 TALKVERSE ADMIN</div>
+<a href="dashboard.html">← Dashboard</a>
+</header>
+
+<main>
+<h1>🛡️ Moderator Dashboard</h1>
+<p class="subtitle">Review community messages before publication.</p>
+
+<div class="panel">
+<h2>Pending Messages</h2>
+<button class="refresh" id="refreshButton">Refresh Messages</button>
+<div id="feedback">Checking moderator access...</div>
+<div id="pendingMessages"></div>
+</div>
+
+</main>
+
+<script>
+const SUPABASE_URL="https://kxejymzfhqvunjuxspvk.supabase.co";
+const SUPABASE_KEY="sb_publishable_ITHhU9HqfdYjzfmYjPJocQ_qSJxWUA1";
+
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const feedback=document.getElementById("feedback");
+const container=document.getElementById("pendingMessages");
+const refreshButton=document.getElementById("refreshButton");
+
+let user=null;
+
+function status(message){
+feedback.textContent=message;
+}
+
+async function loadPending(){
+container.replaceChildren();
+status("Loading pending messages...");
+
+const {data,error}=await db
+.from("community_messages")
+.select("id,content,created_at")
+.eq("status","pending")
+.order("created_at",{ascending:true});
+
+if(error){
+status("Could not load messages. Check database permissions.");
+return;
+}
+
+if(!data || data.length===0){
+status("No pending messages. You're all caught up!");
+return;
+}
+
+status(data.length+" message(s) awaiting review.");
+
+data.forEach(item=>{
+const card=document.createElement("div");
+card.className="message";
+
+const date=document.createElement("div");
+date.className="meta";
+date.textContent=new Date(item.created_at).toLocaleString();
+
+const content=document.createElement("p");
+content.textContent=item.content;
+
+const actions=document.createElement("div");
+actions.className="actions";
+
+const approve=document.createElement("button");
+approve.className="approve";
+approve.textContent="Approve";
+
+const reject=document.createElement("button");
+reject.className="reject";
+reject.textContent="Reject";
+
+approve.addEventListener("click",()=>review(item.id,"approved",approve,reject));
+reject.addEventListener("click",()=>review(item.id,"rejected",approve,reject));
+
+actions.append(approve,reject);
+card.append(date,content,actions);
+container.appendChild(card);
+});
+}
+
+async function review(id,newStatus,approve,reject){
+approve.disabled=true;
+reject.disabled=true;
+status("Updating message...");
+
+const {error}=await db
+.from("community_messages")
+.update({status:newStatus})
+.eq("id",id)
+.eq("status","pending");
+
+if(error){
+status("Update failed. Please refresh and try again.");
+approve.disabled=false;
+reject.disabled=false;
+return;
+}
+
+status(newStatus==="approved"?"Message approved.":"Message rejected.");
+await loadPending();
+}
+
+async function start(){
+const {data,error}=await db.auth.getSession();
+
+if(error || !data.session){
+window.location.href="login.html";
+return;
+}
+
+user=data.session.user;
+
+const {data:isAdmin,error:roleError}=await db.rpc(
+"is_talkverse_moderator"
+);
+
+if(roleError || isAdmin!==true){
+status("Access denied. This account is not an authorized moderator.");
+return;
+}
+
+status("Moderator access verified.");
+await loadPending();
+}
+
+refreshButton.addEventListener("click",loadPending);
+
+start();
+</script>
+
+</body>
+</html>
