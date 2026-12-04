@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TALKVERSE | Discover</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#080e1b;color:white}
@@ -33,6 +32,7 @@ h2{margin-bottom:12px}
 .member-avatar{width:55px;height:55px;border-radius:50%;background:#263653;display:flex;align-items:center;justify-content:center;font-size:23px;margin-bottom:15px;color:#20d69b}
 .member-name{display:block;background:none;border:0;color:#20d69b;font-size:19px;font-weight:bold;cursor:pointer;text-align:left;margin-bottom:10px;overflow-wrap:anywhere}
 .member-name:hover{text-decoration:underline}
+.member-country{color:#4adeb2!important;font-size:13px;margin-bottom:10px}
 .member-label{display:inline-block;color:#4adeb2;font-size:12px;margin-top:15px}
 .follow-button{background:#20d69b;color:#08151c;border:0;padding:10px 17px;border-radius:7px;font-weight:bold;cursor:pointer;margin-top:15px}
 .follow-button:hover{background:#4adeb2}
@@ -51,7 +51,6 @@ footer{text-align:center;padding:30px;color:#8292a8}
 @media(max-width:600px){header{padding:20px}main{margin:20px auto}h1{font-size:29px}.hero{padding:25px}}
 </style>
 </head>
-
 <body>
 <header>
   <div class="logo">TALKVERSE 🌍</div>
@@ -59,7 +58,6 @@ footer{text-align:center;padding:30px;color:#8292a8}
 </header>
 
 <main>
-
 <div id="discoveryPage">
   <h1>Discover the World 🌍</h1>
   <p class="intro">Explore countries, cultures, languages, traditions and discover members who choose to share their profiles.</p>
@@ -72,9 +70,7 @@ footer{text-align:center;padding:30px;color:#8292a8}
   <section class="section">
     <h2>🌍 Discover TALKVERSE Members</h2>
     <p class="section-intro">Explore profiles shared by members who have chosen to make their profiles discoverable.</p>
-
-    <input class="search" id="memberSearch" type="text" placeholder="Search members by username..." aria-label="Search members">
-
+    <input class="search" id="memberSearch" type="text" placeholder="Search members by username or country..." aria-label="Search members">
     <div id="memberStatus" class="message">Checking your account...</div>
     <div class="grid" id="membersGrid"></div>
   </section>
@@ -82,9 +78,7 @@ footer{text-align:center;padding:30px;color:#8292a8}
   <section class="section">
     <h2>Explore Countries</h2>
     <p class="section-intro">Explore different cultures, traditions and places around the world.</p>
-
     <input class="search" id="countrySearch" type="text" placeholder="Search for a country..." aria-label="Search countries">
-
     <div class="grid" id="countries">
       <div class="card" data-country="kenya"><div class="flag">🇰🇪</div><h2>Kenya</h2><p>Discover wildlife, diverse cultures, beautiful landscapes and Swahili traditions.</p></div>
       <div class="card" data-country="japan"><div class="flag">🇯🇵</div><h2>Japan</h2><p>Explore Japanese traditions, food, technology and beautiful landscapes.</p></div>
@@ -101,7 +95,6 @@ footer{text-align:center;padding:30px;color:#8292a8}
     <h2>🛡️ Discover Safely</h2>
     <p>Respect other members. Never share passwords, private contact information, school details or your live location. Only information members choose to share is displayed here.</p>
   </div>
-
   <p style="margin-top:25px"><a href="index.html">← Back to homepage</a></p>
 </div>
 
@@ -109,12 +102,12 @@ footer{text-align:center;padding:30px;color:#8292a8}
   <button class="back-button" id="backButton">← Back to Discover</button>
   <div class="member-avatar" id="profileAvatar">T</div>
   <h2 id="profileName">Member</h2>
+  <p id="profileCountry" class="member-country"></p>
   <p id="profileBio"></p>
   <button class="follow-button" id="profileFollowButton" type="button">Follow</button>
   <span class="member-label">● Discoverable profile</span>
   <p style="margin-top:20px;color:#8292a8;font-size:13px">Only information shared through the TALKVERSE discovery view is displayed here.</p>
 </section>
-
 </main>
 
 <footer>© 2026 TALKVERSE 🌍 | Connect. Discover. Respect.</footer>
@@ -122,7 +115,6 @@ footer{text-align:center;padding:30px;color:#8292a8}
 <script>
 const SUPABASE_URL = "https://kxejymzfhqvunjuxspvk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_ITHhU9HqfdYjzfmYjPJocQ_qSJxWUA1";
-
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const membersGrid = document.getElementById("membersGrid");
@@ -146,28 +138,21 @@ function makeFollowButton(member) {
   button.type = "button";
   button.className = "follow-button";
 
-  const isOwnProfile = member.id === currentUserId;
+  const own = member.id === currentUserId;
   const following = isFollowing(member.id);
 
-  button.textContent = isOwnProfile
-    ? "Your profile"
-    : following ? "Unfollow" : "Follow";
-
+  button.textContent = own ? "Your profile" : following ? "Unfollow" : "Follow";
   if (following) button.classList.add("following");
+  button.disabled = own || busyIds.has(member.id);
 
-  button.disabled = isOwnProfile || busyIds.has(member.id);
-
-  if (!isOwnProfile) {
-    button.addEventListener("click", () => toggleFollow(member));
-  }
-
+  if (!own) button.addEventListener("click", () => toggleFollow(member));
   return button;
 }
 
 function renderMembers(list) {
   membersGrid.innerHTML = "";
 
-  if (list.length === 0) {
+  if (!list.length) {
     memberStatus.style.display = "block";
     memberStatus.textContent = "No discoverable members found.";
     return;
@@ -189,6 +174,10 @@ function renderMembers(list) {
     name.textContent = member.username || "TALKVERSE Member";
     name.addEventListener("click", () => openProfile(member));
 
+    const memberCountry = document.createElement("p");
+    memberCountry.className = "member-country";
+    memberCountry.textContent = "🌍 " + (member.country || "Country unavailable");
+
     const description = document.createElement("p");
     description.textContent = member.bio || "This member hasn't added a bio yet.";
 
@@ -196,7 +185,7 @@ function renderMembers(list) {
     label.className = "member-label";
     label.textContent = "● Discoverable profile";
 
-    card.append(avatar, name, description, makeFollowButton(member), label);
+    card.append(avatar, name, memberCountry, description, makeFollowButton(member), label);
     membersGrid.appendChild(card);
   });
 }
@@ -209,6 +198,9 @@ function openProfile(member) {
 
   document.getElementById("profileName").textContent =
     member.username || "TALKVERSE Member";
+
+  document.getElementById("profileCountry").textContent =
+    "🌍 " + (member.country || "Country unavailable");
 
   document.getElementById("profileBio").textContent =
     member.bio || "This member hasn't added a bio yet.";
@@ -235,49 +227,39 @@ document.getElementById("backButton").addEventListener("click", closeProfile);
 async function toggleFollow(member) {
   if (!currentUserId || member.id === currentUserId || busyIds.has(member.id)) return;
 
+  const wasFollowing = isFollowing(member.id);
   busyIds.add(member.id);
   renderMembers(filterList());
 
-  if (activeMember && activeMember.id === member.id) {
+  if (activeMember?.id === member.id) {
     const oldButton = document.getElementById("profileFollowButton");
     const newButton = makeFollowButton(member);
     newButton.id = "profileFollowButton";
     oldButton.replaceWith(newButton);
   }
 
-  let result;
-
-  if (isFollowing(member.id)) {
-    result = await db
-      .from("member_follows")
-      .delete()
-      .eq("follower_id", currentUserId)
-      .eq("followed_id", member.id);
-  } else {
-    result = await db
-      .from("member_follows")
-      .insert({
+  const result = wasFollowing
+    ? await db.from("member_follows").delete()
+        .eq("follower_id", currentUserId).eq("followed_id", member.id)
+    : await db.from("member_follows").insert({
         follower_id: currentUserId,
         followed_id: member.id
       });
-  }
 
   busyIds.delete(member.id);
 
   if (result.error) {
     alert("Could not update your follow. Please try again.");
     console.error(result.error);
+  } else if (wasFollowing) {
+    followingIds.delete(member.id);
   } else {
-    if (isFollowing(member.id)) {
-      followingIds.delete(member.id);
-    } else {
-      followingIds.add(member.id);
-    }
+    followingIds.add(member.id);
   }
 
   renderMembers(filterList());
 
-  if (activeMember && activeMember.id === member.id) {
+  if (activeMember?.id === member.id) {
     const oldButton = document.getElementById("profileFollowButton");
     const newButton = makeFollowButton(member);
     newButton.id = "profileFollowButton";
@@ -288,22 +270,17 @@ async function toggleFollow(member) {
 function filterList() {
   const query = memberSearch.value.trim().toLowerCase();
   return allMembers.filter(member =>
-    (member.username || "").toLowerCase().includes(query)
+    (member.username || "").toLowerCase().includes(query) ||
+    (member.country || "").toLowerCase().includes(query)
   );
 }
 
-function filterMembers() {
-  renderMembers(filterList());
-}
-
-memberSearch.addEventListener("input", filterMembers);
+memberSearch.addEventListener("input", () => renderMembers(filterList()));
 
 document.getElementById("countrySearch").addEventListener("input", function() {
   const query = this.value.toLowerCase();
-
   document.querySelectorAll("#countries .card").forEach(card => {
-    card.style.display =
-      card.dataset.country.includes(query) ? "block" : "none";
+    card.style.display = card.dataset.country.includes(query) ? "block" : "none";
   });
 });
 
@@ -323,7 +300,7 @@ async function loadMembers() {
 
   const [membersResult, followsResult] = await Promise.all([
     db.from("discoverable_profiles")
-      .select("id,username,bio")
+      .select("id,username,country,bio")
       .order("username", {ascending:true}),
     db.from("member_follows")
       .select("followed_id")
@@ -331,7 +308,7 @@ async function loadMembers() {
   ]);
 
   if (membersResult.error) {
-    memberStatus.textContent = "Could not load members. Please try again.";
+    memberStatus.textContent = "Could not load members. Check that the Supabase view includes country.";
     memberStatus.classList.add("error");
     console.error(membersResult.error);
     return;
@@ -346,12 +323,10 @@ async function loadMembers() {
 
   allMembers = membersResult.data || [];
   followingIds = new Set((followsResult.data || []).map(row => row.followed_id));
-
-  filterMembers();
+  renderMembers(filterList());
 }
 
 loadMembers();
 </script>
-
 </body>
 </html>
