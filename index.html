@@ -225,9 +225,10 @@ footer {
     <a href="#features">Features</a>
     <a href="#safety">Safety</a>
     <a href="#join">Join</a>
-    <a href="login.html">Login</a>
-    <a href="register.html">Create Account</a>
-    <a href="profile.html">My Profile</a>
+    <a href="login.html" id="loginLink">Login</a>
+    <a href="register.html" id="registerLink">Create Account</a>
+    <a href="profile.html" id="profileLink" style="display:none;">My Profile</a>
+    <a href="#" id="logoutLink" style="display:none;">Logout</a>
 </nav>
 </header>
 
@@ -326,6 +327,48 @@ footer {
 <footer>
   © 2026 TALKVERSE. Connect with the world responsibly.
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+const SUPABASE_URL = "https://kxejymzfhqvunjuxspvk.supabase.co";
+
+// Paste the same publishable key used in login.html
+const SUPABASE_KEY = "sb_publishable_ITHhU9HqfdYjzfmYjPJocQ_qSJxWUA1";
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+async function updateNavigation() {
+    const { data } = await db.auth.getSession();
+    const loggedIn = !!data.session;
+
+    document.getElementById("loginLink").style.display =
+        loggedIn ? "none" : "inline";
+
+    document.getElementById("registerLink").style.display =
+        loggedIn ? "none" : "inline";
+
+    document.getElementById("profileLink").style.display =
+        loggedIn ? "inline" : "none";
+
+    document.getElementById("logoutLink").style.display =
+        loggedIn ? "inline" : "none";
+}
+
+document.getElementById("logoutLink").addEventListener("click", async function(event) {
+    event.preventDefault();
+
+    await db.auth.signOut();
+    window.location.reload();
+});
+
+updateNavigation();
+
+db.auth.onAuthStateChange(() => {
+    updateNavigation();
+});
+</script>
 </body>
 </html>
