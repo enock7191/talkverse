@@ -347,7 +347,7 @@ async function loadProfile() {
             id: currentUser.id,
             username: username,
             country: country,
-            bio: bio
+            bio: bio, profile_completed: true, profile_completed: true, profile_completed: true
         }, {
             onConflict: "id"
         });
@@ -408,7 +408,7 @@ form.addEventListener("submit", async function(event) {
             id: currentUser.id,
             username: username,
             country: detectedCountry,
-            bio: bio
+            bio: bio, profile_completed: true, profile_completed: true, profile_completed: true
         }, {
             onConflict: "id"
         });
