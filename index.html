@@ -188,36 +188,44 @@ section {
 }
 
 .card {
-    background: linear-gradient(145deg, #151d34, #101629);
+    position: relative;
+    background: linear-gradient(145deg, #151d34, #0d1325);
     border: 1px solid #293653;
-    padding: 32px;
-    border-radius: 18px;
-    transition: .3s;
+    padding: 35px;
+    border-radius: 20px;
+    min-height: 230px;
+    transition: all .3s ease;
+    overflow: hidden;
 }
 
 .card:hover {
-    transform: translateY(-6px);
-    border-color: #8061dc;
-    box-shadow: 0 15px 35px rgba(0,0,0,.25);
+    transform: translateY(-7px);
+    border-color: #8b5cf6;
+    box-shadow: 0 15px 40px rgba(99, 102, 241, .15);
 }
 
 .card .emoji {
-    font-size: 36px;
-    margin-bottom: 20px;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(139, 92, 246, .13);
+    border-radius: 16px;
+    font-size: 30px;
+    margin-bottom: 24px;
 }
 
 .card h3 {
+    font-size: 20px;
     margin-bottom: 12px;
-    font-size: 21px;
 }
 
 .card p {
     color: #a5b0c7;
     line-height: 1.8;
     font-size: 14px;
-    margin-bottom: 20px;
 }
-
 .card .primary {
     margin-top: 5px;
 }
