@@ -36,10 +36,7 @@ header{
   color:transparent;
 }
 
-header a{
-  color:#b9c6da;
-  text-decoration:none;
-}
+header a{color:#b9c6da;text-decoration:none}
 
 .container{
   max-width:950px;
@@ -66,7 +63,7 @@ label{
   font-size:14px;
 }
 
-input,textarea{
+input,textarea,select{
   width:100%;
   padding:13px;
   background:#080f1e;
@@ -77,12 +74,11 @@ input,textarea{
   font:inherit;
 }
 
-input:focus,textarea:focus{
+input:focus,textarea:focus,select:focus{
   border-color:#8b5cf6;
 }
 
 textarea{resize:vertical;min-height:100px}
-
 input[type=file]{padding:10px}
 
 button{
@@ -166,9 +162,10 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
 <section class="panel">
   <h1>Build your profile</h1>
+
   <p class="subtitle">
     Introduce yourself to the TALKVERSE community.
-    Only the details you choose to share should appear on your profile.
+    Choose what you want other members to see.
   </p>
 
   <form id="profileForm">
@@ -181,6 +178,12 @@ button:disabled{opacity:.6;cursor:not-allowed}
     <input id="country" type="text" maxlength="50"
       placeholder="Your country">
 
+    <label for="privacy">Profile visibility</label>
+    <select id="privacy">
+      <option value="private">Private — only me</option>
+      <option value="discoverable">Discoverable — signed-in members</option>
+    </select>
+
     <label for="photo">Profile picture (optional)</label>
     <input id="photo" type="file"
       accept="image/png,image/jpeg,image/webp">
@@ -190,20 +193,22 @@ button:disabled{opacity:.6;cursor:not-allowed}
       placeholder="Write a short introduction..." required></textarea>
 
     <div class="notice">
-      <strong>Profile privacy</strong><br>
-      Your display name and bio are intended for signed-in
-      TALKVERSE members. Your email, phone number, school and
-      precise location must remain private. Your picture is
-      currently preview-only and is not uploaded.
+      <strong>Your privacy matters</strong><br>
+      Discoverable profiles share only your display name and bio
+      through the TALKVERSE discovery view. Your email, phone number,
+      address, date of birth and school are not included.
+      Your profile picture is currently preview-only and is not uploaded.
     </div>
 
     <button id="saveBtn" type="submit">Save Profile</button>
     <p id="status" role="status"></p>
+
   </form>
 </section>
 
 <aside class="panel preview">
   <h2>Profile preview</h2>
+
   <img id="avatar" class="avatar" alt="Profile picture"
     src="https://placehold.co/110x110/263653/ffffff?text=TV">
 
@@ -213,7 +218,9 @@ button:disabled{opacity:.6;cursor:not-allowed}
     <p id="previewBio">Your introduction will appear here.</p>
   </div>
 
-  <p class="shared">● Profile details intended for signed-in members</p>
+  <p id="previewPrivacy" class="shared">
+    ● Private profile
+  </p>
 </aside>
 
 </main>
@@ -233,6 +240,7 @@ const db = window.supabase.createClient(
 const form = document.getElementById("profileForm");
 const username = document.getElementById("username");
 const country = document.getElementById("country");
+const privacy = document.getElementById("privacy");
 const bio = document.getElementById("bio");
 const photo = document.getElementById("photo");
 const statusText = document.getElementById("status");
@@ -241,6 +249,7 @@ const saveBtn = document.getElementById("saveBtn");
 let currentUser = null;
 
 function updatePreview(){
+
   document.getElementById("previewName").textContent =
     username.value.trim() || "Your display name";
 
@@ -249,13 +258,21 @@ function updatePreview(){
 
   document.getElementById("previewBio").textContent =
     bio.value.trim() || "Your introduction will appear here.";
+
+  document.getElementById("previewPrivacy").textContent =
+    privacy.value === "discoverable"
+      ? "● Discoverable profile"
+      : "● Private profile";
 }
 
 [username,country,bio].forEach(field=>{
   field.addEventListener("input",updatePreview);
 });
 
+privacy.addEventListener("change",updatePreview);
+
 photo.addEventListener("change",()=>{
+
   const file = photo.files[0];
   if(!file) return;
 
@@ -276,6 +293,7 @@ photo.addEventListener("change",()=>{
 });
 
 async function loadProfile(){
+
   statusText.textContent = "Loading profile...";
 
   const {data:{session},error:sessionError} =
@@ -290,12 +308,13 @@ async function loadProfile(){
 
   const {data,error} = await db
     .from("profiles")
-    .select("username,country,bio,profile_completed")
+    .select("username,country,bio,profile_completed,privacy")
     .eq("id",currentUser.id)
     .maybeSingle();
 
   if(error){
-    statusText.textContent = "Could not load your profile. " + error.message;
+    statusText.textContent =
+      "Could not load your profile. " + error.message;
     return;
   }
 
@@ -306,12 +325,14 @@ async function loadProfile(){
 
   country.value = data?.country || "";
   bio.value = data?.bio || "";
+  privacy.value = data?.privacy || "private";
 
   updatePreview();
   statusText.textContent = "";
 }
 
 form.addEventListener("submit",async(event)=>{
+
   event.preventDefault();
 
   if(!currentUser) return;
@@ -321,7 +342,13 @@ form.addEventListener("submit",async(event)=>{
   const bioValue = bio.value.trim();
 
   if(!name || !bioValue){
-    statusText.textContent = "Please enter your display name and bio.";
+    statusText.textContent =
+      "Please enter your display name and bio.";
+    return;
+  }
+
+  if(!["private","discoverable"].includes(privacy.value)){
+    statusText.textContent = "Invalid privacy setting.";
     return;
   }
 
@@ -330,6 +357,7 @@ form.addEventListener("submit",async(event)=>{
   statusText.textContent = "";
 
   try{
+
     const {error:authError} = await db.auth.updateUser({
       data:{
         username:name,
@@ -346,17 +374,23 @@ form.addEventListener("submit",async(event)=>{
         username:name,
         country:countryValue || null,
         bio:bioValue,
+        privacy:privacy.value,
         profile_completed:true
       },{onConflict:"id"});
 
     if(profileError) throw profileError;
 
     statusText.textContent = "Profile saved successfully!";
+
     window.location.href = "dashboard.html";
 
   }catch(error){
-    statusText.textContent = "Save failed: " + error.message;
+
+    statusText.textContent =
+      "Save failed: " + error.message;
+
   }finally{
+
     saveBtn.disabled = false;
     saveBtn.textContent = "Save Profile";
   }
