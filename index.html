@@ -63,11 +63,12 @@ header {
     color: #ffffff;
 }
 
+
 nav {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 25px;
+    gap: 28px;
     flex-wrap: wrap;
 }
 
@@ -75,13 +76,20 @@ nav a {
     color: #b7bfd3;
     text-decoration: none;
     font-size: 14px;
-    transition: .3s;
+    font-weight: 500;
+    padding: 8px 0;
+    transition: color .3s ease;
 }
 
 nav a:hover {
     color: #a78bfa;
 }
 
+nav a:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 5px;
+    border-radius: 3px;
+}
 .hero {
     min-height: 570px;
     padding: 110px 8%;
