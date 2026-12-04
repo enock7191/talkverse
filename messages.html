@@ -5,133 +5,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TALKVERSE | Messages</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
-font-family:Arial,sans-serif;
-background:#080e1b;
-color:white;
-min-height:100vh;
-padding:20px;
-}
-
-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:30px;
-}
-
+body{font-family:Arial,sans-serif;background:#080e1b;color:white;min-height:100vh;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
 .logo{color:#20d99a;font-size:22px;font-weight:bold}
 a{color:#20d99a;text-decoration:none}
-
 h1{color:#20d99a;margin-bottom:10px}
 .intro{color:#a9b9cd}
-
-.chat{
-max-width:750px;
-margin:30px auto;
-background:#111c30;
-border:1px solid #263852;
-border-radius:15px;
-overflow:hidden;
-}
-
-.chat-header{
-padding:20px;
-background:#17263d;
-display:flex;
-justify-content:space-between;
-align-items:center;
-}
-
+.chat{max-width:750px;margin:30px auto;background:#111c30;border:1px solid #263852;border-radius:15px;overflow:hidden}
+.chat-header{padding:20px;background:#17263d;display:flex;justify-content:space-between;align-items:center}
 .chat-header h2{color:#20d99a}
-
-.status{
-font-size:12px;
-color:#facc15;
-}
-
-.messages{
-height:380px;
-overflow-y:auto;
-padding:20px;
-}
-
-.message{
-background:#20334c;
-padding:13px;
-border-radius:12px;
-margin-bottom:13px;
-max-width:85%;
-overflow-wrap:anywhere;
-}
-
-.message.you{
-background:#087c61;
-margin-left:auto;
-}
-
-.sender{
-font-size:12px;
-color:#b8cadb;
-margin-bottom:6px;
-}
-
-form{
-display:flex;
-gap:9px;
-padding:15px;
-background:#17263d;
-}
-
-input{
-flex:1;
-min-width:0;
-padding:14px;
-border-radius:8px;
-border:none;
-outline:none;
-font-size:15px;
-}
-
-button{
-background:#20d99a;
-color:#07151b;
-border:none;
-padding:12px 20px;
-border-radius:8px;
-font-weight:bold;
-cursor:pointer;
-}
-
-.notice{
-text-align:center;
-color:#b6c4d5;
-font-size:13px;
-padding:16px;
-line-height:1.6;
-}
-
-.safety{
-max-width:750px;
-margin:auto;
-background:#14283a;
-padding:18px;
-border-radius:10px;
-border-left:4px solid #20d99a;
-}
-
-.safety h3{color:#20d99a;margin-bottom:8px}
-.safety p{color:#b6c4d5;line-height:1.6}
-
-@media(max-width:500px){
-body{padding:14px}
-.messages{height:350px}
-button{padding:12px}
-}
+.status{font-size:12px;color:#facc15}
+.messages{height:380px;overflow-y:auto;padding:20px}
+.message{background:#20334c;padding:13px;border-radius:12px;margin-bottom:13px;max-width:85%;overflow-wrap:anywhere}
+.message.you{background:#087c61;margin-left:auto}
+.sender{font-size:12px;color:#b8cadb;margin-bottom:6px}
+.pending{font-size:11px;color:#facc15;margin-top:8px}
+form{display:flex;gap:9px;padding:15px;background:#17263d}
+input{flex:1;min-width:0;padding:14px;border-radius:8px;border:none;outline:none;font-size:15px}
+button{background:#20d99a;color:#07151b;border:none;padding:12px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.notice{color:#b6c4d5;font-size:13px;padding:16px;text-align:center;line-height:1.6}
+.info{max-width:750px;margin:auto;background:#14283a;padding:18px;border-radius:10px;border-left:4px solid #20d99a}
+.info h3{color:#20d99a;margin-bottom:8px}
+.info p{color:#b6c4d5;line-height:1.6}
+#feedback{text-align:center;color:#facc15;padding:10px;font-size:13px}
+@media(max-width:500px){body{padding:14px}.messages{height:350px}button{padding:12px}}
 </style>
 </head>
 
@@ -143,24 +45,26 @@ button{padding:12px}
 </header>
 
 <h1>💬 Messages</h1>
-<p class="intro">Connect and communicate with the TALKVERSE community.</p>
+<p class="intro">Connect with the TALKVERSE community.</p>
 
 <div class="chat">
 
 <div class="chat-header">
 <div>
-<h2>🌍 TALKVERSE Chat</h2>
-<p>Personal chat preview</p>
+<h2>🌍 Community Chat</h2>
+<p>Shared community messages</p>
 </div>
-<div class="status">● DEMO MODE</div>
+<div class="status">● MODERATED</div>
 </div>
 
 <div class="messages" id="messages">
 <div class="message">
 <div class="sender">TALKVERSE</div>
-Welcome to TALKVERSE Messages! You can test the chat below.
+Loading messages...
 </div>
 </div>
+
+<div id="feedback"></div>
 
 <form id="chatForm">
 <input
@@ -171,53 +75,152 @@ maxlength="300"
 autocomplete="off"
 required
 >
-<button type="submit">Send</button>
+<button id="sendButton" type="submit">Send</button>
 </form>
 
 <div class="notice">
-Demo mode: messages are visible only in this browser.
-They are not sent to other members.
+Messages are reviewed before appearing to the community.
 </div>
 
 </div>
 
-<div class="safety">
+<div class="info">
 <h3>🛡️ Community Safety</h3>
 <p>
-Be respectful. Never share your password, private contact details,
-home address or school information. Report inappropriate behaviour
-when community messaging becomes available.
+Be respectful. Never share passwords, home addresses,
+school details or private contact information.
 </p>
 </div>
 
 <script>
-const form=document.getElementById("chatForm");
-const input=document.getElementById("messageInput");
-const messages=document.getElementById("messages");
+const SUPABASE_URL = "https://kxejymzfhqvunjuxspvk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ITHhU9HqfdYjzfmYjPJocQ_qSJxWUA1";
 
-form.addEventListener("submit",function(event){
-event.preventDefault();
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 
-const text=input.value.trim();
-if(!text)return;
+const messagesBox = document.getElementById("messages");
+const form = document.getElementById("chatForm");
+const input = document.getElementById("messageInput");
+const feedback = document.getElementById("feedback");
+const sendButton = document.getElementById("sendButton");
 
-const bubble=document.createElement("div");
-bubble.className="message you";
+let currentUser = null;
 
-const sender=document.createElement("div");
-sender.className="sender";
-sender.textContent="You";
+function showFeedback(message) {
+    feedback.textContent = message;
+}
 
-const content=document.createElement("div");
-content.textContent=text;
+function addMessage(senderName, content, own, pending) {
+    const bubble = document.createElement("div");
+    bubble.className = own ? "message you" : "message";
 
-bubble.appendChild(sender);
-bubble.appendChild(content);
-messages.appendChild(bubble);
+    const sender = document.createElement("div");
+    sender.className = "sender";
+    sender.textContent = senderName;
 
-input.value="";
-messages.scrollTop=messages.scrollHeight;
+    const text = document.createElement("div");
+    text.textContent = content;
+
+    bubble.appendChild(sender);
+    bubble.appendChild(text);
+
+    if (pending) {
+        const status = document.createElement("div");
+        status.className = "pending";
+        status.textContent = "Awaiting moderator approval";
+        bubble.appendChild(status);
+    }
+
+    messagesBox.appendChild(bubble);
+}
+
+async function loadMessages() {
+    messagesBox.replaceChildren();
+
+    const { data, error } = await db
+        .from("community_messages")
+        .select("id, sender_id, content, status, created_at")
+        .order("created_at", { ascending: true })
+        .limit(100);
+
+    if (error) {
+        showFeedback("Could not load messages. Please refresh.");
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        addMessage(
+            "TALKVERSE",
+            "No messages yet. Be the first to contribute!",
+            false,
+            false
+        );
+        return;
+    }
+
+    data.forEach(message => {
+        const own = message.sender_id === currentUser.id;
+        const pending = message.status === "pending";
+
+        addMessage(
+            own ? "You" : "Community member",
+            message.content,
+            own,
+            pending
+        );
+    });
+
+    messagesBox.scrollTop = messagesBox.scrollHeight;
+}
+
+async function startPage() {
+    const { data, error } = await db.auth.getSession();
+
+    if (error || !data.session) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    currentUser = data.session.user;
+
+    await loadMessages();
+}
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const content = input.value.trim();
+
+    if (!content || !currentUser) return;
+
+    sendButton.disabled = true;
+    showFeedback("Sending...");
+
+    const { error } = await db
+        .from("community_messages")
+        .insert({
+            sender_id: currentUser.id,
+            content: content,
+            status: "pending"
+        });
+
+    sendButton.disabled = false;
+
+    if (error) {
+        showFeedback("Message could not be sent. Please try again.");
+        return;
+    }
+
+    input.value = "";
+    showFeedback("Message submitted for review!");
+
+    await loadMessages();
 });
+
+startPage();
 </script>
 
 </body>
