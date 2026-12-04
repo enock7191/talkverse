@@ -307,7 +307,7 @@ async function loadProfile() {
 
     const { data, error } = await db
         .from("profiles")
-        .select("username, country, bio")
+        .select("username, country, bio, profile_completed")
         .eq("id", currentUser.id)
         .maybeSingle();
 
@@ -328,39 +328,27 @@ async function loadProfile() {
     document.getElementById("bio").value =
         data?.bio || "";
 
-    // Automatically detect the estimated country.
-    const country = await detectCountry();
-
-    if (!country) {
-        updatePreview();
-        showStatus("Country detection failed. Please refresh and try again.");
-        return;
-    }
-
-    // Save the detected country to Supabase.
-    const username = document.getElementById("username").value.trim();
-    const bio = document.getElementById("bio").value.trim();
-
-    const { error: saveError } = await db
-        .from("profiles")
-        .upsert({
-            id: currentUser.id,
-            username: username,
-            country: country,
-            bio: bio, profile_completed: true, profile_completed: true, profile_completed: true
-        }, {
-            onConflict: "id"
-        });
-
-    if (saveError) {
-        showStatus("Country detected, but saving failed: " + saveError.message);
+    if (data?.country) {
+        detectedCountry = data.country;
+        document.getElementById("country").value = data.country;
     } else {
-        showStatus("Country detected and saved: " + country, true);
+        const country = await detectCountry();
+
+        if (!country) {
+            updatePreview();
+            showStatus("Country detection failed. Please refresh.");
+            return;
+        }
     }
 
     updatePreview();
-}
 
+    if (data?.profile_completed) {
+        showStatus("Your saved profile is loaded! 🌍", true);
+    } else {
+        showStatus("Please complete and save your profile.");
+    }
+}
 // Save profile button.
 form.addEventListener("submit", async function(event) {
     event.preventDefault();
@@ -402,26 +390,26 @@ form.addEventListener("submit", async function(event) {
         return;
     }
 
-    const { error: profileError } = await db
-        .from("profiles")
-        .upsert({
-            id: currentUser.id,
-            username: username,
-            country: detectedCountry,
-            bio: bio, profile_completed: true, profile_completed: true, profile_completed: true
-        }, {
-            onConflict: "id"
-        });
+   const { error: profileError } = await db
+    .from("profiles")
+    .upsert({
+        id: currentUser.id,
+        username: username,
+        country: detectedCountry,
+        bio: bio,
+        profile_completed: true
+    }, {
+        onConflict: "id"
+    });
 
-    if (profileError) {
-        showStatus("Could not save profile: " + profileError.message);
-    } else {
-        updatePreview();
-        showStatus("Profile saved successfully! 🌍", true);
-    }
-
+if (profileError) {
+    showStatus("Could not save profile: " + profileError.message);
     saveButton.disabled = false;
     saveButton.textContent = "Save Profile";
+} else {
+    showStatus("Profile saved successfully! 🌍", true);
+    window.location.href = "index.html";
+}
 });
 
 // Profile picture preview only.
