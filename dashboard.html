@@ -251,7 +251,7 @@ async function checkSession() {
     document.getElementById("welcomeCountry");
 
   const countryName = profile?.country || "";
-  const countryCode = profile?.country_code || "";
+  const countryCode = (profile?.country_code || "").trim().toUpperCase();
 
   if (countryName && countryCode) {
     const flag = getCountryFlag(countryCode);
