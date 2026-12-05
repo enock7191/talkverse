@@ -1,449 +1,413 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TALKVERSE | Match</title>
-
+<title>TALKVERSE | Connections</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #080e1b;
-    color: white;
-    padding: 20px;
-}
-
-header {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 30px;
-}
-
-a {
-    color: #20d99a;
-    text-decoration: none;
-}
-
-h1 {
-    color: #20d99a;
-    margin-bottom: 10px;
-}
-
-.container {
-    max-width: 750px;
-    margin: auto;
-}
-
-.panel {
-    background: #111c30;
-    border: 1px solid #263852;
-    border-radius: 15px;
-    padding: 20px;
-    margin-top: 20px;
-}
-
-.choices {
-    display: flex;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-button {
-    border: none;
-    border-radius: 8px;
-    padding: 13px 18px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.choice {
-    flex: 1;
-    background: #20334c;
-    color: white;
-}
-
-.choice.active {
-    background: #087c61;
-}
-
-.primary {
-    background: #20d99a;
-    color: #07151b;
-}
-
-.secondary {
-    background: #34445c;
-    color: white;
-}
-
-.danger {
-    background: #a83246;
-    color: white;
-}
-
-.controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.video-box {
-    width: 100%;
-    min-height: 220px;
-    background: #050a13;
-    border: 1px solid #263852;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 15px;
-    overflow: hidden;
-}
-
-video {
-    width: 100%;
-    max-height: 350px;
-    object-fit: cover;
-}
-
-.status {
-    color: #20d99a;
-    margin-top: 15px;
-}
-
-.hidden {
-    display: none;
-}
-
-.note {
-    color: #b6c4d5;
-    font-size: 13px;
-    margin-top: 15px;
-    line-height: 1.5;
-}
-
-@media(max-width:500px) {
-    .choices {
-        flex-direction: column;
-    }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:#080e1b;color:#edf4ff;min-height:100vh}
+header{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#0d1728;border-bottom:1px solid #24334b}
+.logo{font-size:22px;font-weight:800;color:#35ddb0}
+header a{color:#aabbd0;text-decoration:none}
+main{max-width:1100px;margin:35px auto;padding:0 20px}
+.hero{padding:32px;border-radius:20px;background:linear-gradient(120deg,#123b3b,#142b4b);border:1px solid #28504e}
+.hero small{color:#55e7bd;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:34px;margin:12px 0}
+.hero p,.muted{color:#b4c4d8;line-height:1.6}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
+.tab{padding:12px 17px;border-radius:10px;background:#142239;color:#c5d3e5;border:1px solid #2b3c55;cursor:pointer;font-weight:bold}
+.tab.active{background:#087c61;color:white;border-color:#20d99a}
+.panel{background:#101c30;border:1px solid #263952;border-radius:16px;padding:22px;margin-bottom:20px}
+.panel h2{margin-bottom:8px;font-size:21px}
+.search{width:100%;padding:14px;border:1px solid #344760;background:#091426;color:white;border-radius:10px;margin:18px 0;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.member{background:linear-gradient(145deg,#14243b,#101b2d);border:1px solid #2b405b;border-radius:15px;padding:20px}
+.avatar{width:55px;height:55px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#087c61,#2563a6);font-size:22px;font-weight:bold;margin-bottom:15px}
+.member h3{margin-bottom:7px;overflow-wrap:anywhere}
+.country{font-size:13px;color:#55dcb5;margin-bottom:12px}
+.bio{color:#b8c6d8;line-height:1.5;font-size:14px;min-height:42px}
+button.action{padding:11px 15px;border:0;border-radius:9px;background:#20d99a;color:#071b19;font-weight:bold;cursor:pointer;margin-top:16px}
+button.action.secondary{background:#263953;color:#e5edf8}
+button.action.danger{background:#803344;color:white}
+button:disabled{opacity:.55;cursor:not-allowed}
+.empty,.notice{padding:18px;border-radius:11px;background:#14243a;color:#b8c9dc;line-height:1.6}
+.notice{border-left:3px solid #20d99a;margin-top:25px;font-size:13px}
+.status{color:#54dfb6;font-size:14px;margin-top:12px;min-height:20px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.badge{font-size:12px;padding:6px 9px;border-radius:20px;background:#263953;color:#c5d7eb}
+[hidden]{display:none!important}
+footer{text-align:center;padding:35px;color:#71849e;font-size:13px}
+@media(max-width:600px){header{padding:0 18px}.hero{padding:23px}.hero h1{font-size:27px}.panel{padding:17px}}
 </style>
 </head>
-
 <body>
 
 <header>
-    <strong>🌍 TALKVERSE</strong>
-    <a href="dashboard.html">← Dashboard</a>
+  <div class="logo">🌍 TALKVERSE</div>
+  <a href="dashboard.html">← Dashboard</a>
 </header>
 
-<div class="container">
+<main>
+  <section class="hero">
+    <small>COMMUNITY CONNECTIONS</small>
+    <h1>Build meaningful connections.</h1>
+    <p>Discover members, send connection requests and manage the people you've connected with.</p>
+  </section>
 
-<h1>🌍 Meet Someone New</h1>
-<p>Choose how you would like to communicate.</p>
+  <nav class="tabs">
+    <button class="tab active" data-tab="discover">Discover Members</button>
+    <button class="tab" data-tab="incoming">Incoming Requests</button>
+    <button class="tab" data-tab="sent">Sent Requests</button>
+    <button class="tab" data-tab="connected">My Connections</button>
+  </nav>
 
-<div class="panel">
+  <section class="panel" id="discoverSection">
+    <h2>Discover members</h2>
+    <p class="muted">Connect with members who have chosen to make their profiles discoverable.</p>
+    <input class="search" id="search" placeholder="Search by username or country...">
+    <div class="grid" id="members"></div>
+  </section>
 
-    <h2>Choose Chat Mode</h2>
+  <section class="panel" id="incomingSection" hidden>
+    <h2>Incoming requests</h2>
+    <p class="muted">Review connection requests sent to you.</p>
+    <div class="grid" id="incoming"></div>
+  </section>
 
-    <div class="choices">
-        <button class="choice active" id="textChoice">
-            💬 Text Chat
-        </button>
+  <section class="panel" id="sentSection" hidden>
+    <h2>Sent requests</h2>
+    <p class="muted">See the connection requests you've sent.</p>
+    <div class="grid" id="sent"></div>
+  </section>
 
-        <button class="choice" id="videoChoice">
-            🎥 Video Chat
-        </button>
-    </div>
+  <section class="panel" id="connectedSection" hidden>
+    <h2>My connections</h2>
+    <p class="muted">Members whose connection requests have been accepted.</p>
+    <div class="grid" id="connected"></div>
+  </section>
 
-    <div id="videoSection" class="hidden">
+  <div class="notice">
+    <strong>🛡️ Your safety matters.</strong><br>
+    Only connect with people you feel comfortable interacting with.
+    Never share passwords, private contact information, school details
+    or your live location. You can report or block unsafe behaviour
+    through the Safety Centre.
+  </div>
 
-        <h3 style="margin-top:20px;">Camera Preview</h3>
+  <p class="status" id="status" role="status">Checking your account...</p>
+</main>
 
-        <div class="video-box">
-            <video id="localVideo" autoplay muted playsinline></video>
-            <p id="cameraMessage">Camera preview will appear here.</p>
-        </div>
-
-        <div class="controls">
-            <button class="secondary" id="cameraButton">
-                Turn On Camera
-            </button>
-        </div>
-
-    </div>
-
-    <div class="controls">
-        <button class="primary" id="startButton">
-            Start Chat
-        </button>
-
-        <button class="secondary" id="skipButton">
-            Skip
-        </button>
-
-        <button class="danger" id="endButton">
-            End Chat
-        </button>
-    </div>
-
-    <p class="status" id="status">
-        Choose a chat mode to begin.
-    </p>
-
-    <p class="note">
-        Demonstration only: no real people are connected.
-        Camera access requires your permission. You can leave
-        whenever you want.
-    </p>
-
-</div>
-
-</div>
+<footer>© 2026 TALKVERSE · Connect. Discover. Respect.</footer>
 
 <script>
 const SUPABASE_URL = "https://kxejymzfhqvunjuxspvk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_ITHhU9HqfdYjzfmYjPJocQ_qSJxWUA1";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+let currentUser = null;
+let members = [];
+let matches = [];
+let activeTab = "discover";
+let busy = false;
 
-console.log("TALKVERSE Supabase:", "Loaded");
-const textChoice = document.getElementById("textChoice");
-const videoChoice = document.getElementById("videoChoice");
-const videoSection = document.getElementById("videoSection");
-const startButton = document.getElementById("startButton");
-const skipButton = document.getElementById("skipButton");
-const endButton = document.getElementById("endButton");
-const cameraButton = document.getElementById("cameraButton");
-const localVideo = document.getElementById("localVideo");
-const cameraMessage = document.getElementById("cameraMessage");
-const statusText = document.getElementById("status");
+const statusBox = document.getElementById("status");
 
-let mode = "text";
-let cameraStream = null;
-let active = false;
-
-function selectMode(selected) {
-    mode = selected;
-
-    textChoice.classList.toggle("active", mode === "text");
-    videoChoice.classList.toggle("active", mode === "video");
-
-    videoSection.classList.toggle("hidden", mode !== "video");
-
-    stopCamera();
-
-    statusText.textContent = mode === "text"
-        ? "Text chat selected."
-        : "Video chat selected.";
+function status(message, error = false) {
+  statusBox.textContent = message;
+  statusBox.style.color = error ? "#fca5a5" : "#54dfb6";
 }
 
-textChoice.addEventListener("click", () => selectMode("text"));
-videoChoice.addEventListener("click", () => selectMode("video"));
-
-async function startCamera() {
-    try {
-        cameraStream = await navigator.mediaDevices.getUserMedia({
-            video: true,
-            audio: false
-        });
-
-        localVideo.srcObject = cameraStream;
-        localVideo.classList.remove("hidden");
-        cameraMessage.classList.add("hidden");
-        cameraButton.textContent = "Camera On";
-        statusText.textContent = "Your camera preview is ready.";
-    } catch (error) {
-        statusText.textContent =
-            "Camera permission was not granted or the camera is unavailable.";
-    }
+function make(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
 }
 
-function stopCamera() {
-    if (cameraStream) {
-        cameraStream.getTracks().forEach(track => track.stop());
-        cameraStream = null;
-    }
-
-    localVideo.srcObject = null;
-    localVideo.classList.add("hidden");
-    cameraMessage.classList.remove("hidden");
-    cameraButton.textContent = "Turn On Camera";
+function getOtherId(match) {
+  return match.user1_id === currentUser.id
+    ? match.user2_id
+    : match.user1_id;
 }
 
-cameraButton.addEventListener("click", startCamera);
+function findMember(id) {
+  return members.find(member => member.id === id);
+}
 
-startButton.addEventListener("click", async () => {
-    active = true;
+function existingMatch(memberId) {
+  return matches.find(match =>
+    match.user1_id === memberId || match.user2_id === memberId
+  );
+}
 
-    if (mode === "video" && !cameraStream) {
-        await startCamera();
+function createMemberCard(member, options = {}) {
+  const card = make("article", "member");
+  const avatar = make("div", "avatar",
+    (member.username || "T").charAt(0).toUpperCase());
+  const name = make("h3", "", member.username || "TALKVERSE Member");
+  const country = make("p", "country",
+    "🌍 " + (member.country || "Country unavailable"));
+  const bio = make("p", "bio",
+    member.bio || "This member hasn't added a bio yet.");
+
+  card.append(avatar, name, country, bio);
+
+  if (options.label) {
+    card.append(make("span", "badge", options.label));
+  }
+
+  if (options.button) card.append(options.button);
+  return card;
+}
+
+function actionButton(label, callback, style = "") {
+  const button = make("button", "action " + style, label);
+  button.type = "button";
+  button.addEventListener("click", callback);
+  return button;
+}
+
+function renderDiscover() {
+  const container = document.getElementById("members");
+  container.innerHTML = "";
+
+  const query = document.getElementById("search").value
+    .trim().toLowerCase();
+
+  const filtered = members.filter(member =>
+    member.id !== currentUser.id &&
+    (
+      (member.username || "").toLowerCase().includes(query) ||
+      (member.country || "").toLowerCase().includes(query)
+    )
+  );
+
+  if (!filtered.length) {
+    container.append(make("div", "empty",
+      "No discoverable members found."));
+    return;
+  }
+
+  filtered.forEach(member => {
+    const oldMatch = existingMatch(member.id);
+    let button;
+
+    if (!oldMatch) {
+      button = actionButton("Send connection request",
+        () => sendRequest(member));
+    } else if (oldMatch.status === "accepted") {
+      button = actionButton("Connected", () => {}, "secondary");
+      button.disabled = true;
+    } else if (oldMatch.status === "pending") {
+      const outgoing = oldMatch.requested_by === currentUser.id;
+      button = actionButton(
+        outgoing ? "Request sent" : "Respond in Incoming Requests",
+        () => {}, "secondary");
+      button.disabled = true;
+    } else {
+      button = actionButton("Request previously declined",
+        () => {}, "secondary");
+      button.disabled = true;
     }
 
-    statusText.textContent = mode === "text"
-        ? "Text chat demo started. Waiting for a secure matching service."
-        : "Video preview demo started. Waiting for a secure matching service.";
+    container.append(createMemberCard(member, {button}));
+  });
+}
+
+function renderRequests(containerId, type) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+
+  const list = matches.filter(match => {
+    if (type === "incoming")
+      return match.status === "pending" &&
+        match.requested_by !== currentUser.id;
+
+    if (type === "sent")
+      return match.status === "pending" &&
+        match.requested_by === currentUser.id;
+
+    return match.status === "accepted";
+  });
+
+  if (!list.length) {
+    container.append(make("div", "empty",
+      type === "incoming" ? "You have no incoming requests." :
+      type === "sent" ? "You haven't sent any pending requests." :
+      "You don't have accepted connections yet."));
+    return;
+  }
+
+  list.forEach(match => {
+    const member = findMember(getOtherId(match));
+
+    if (!member) {
+      const card = make("article", "member");
+      card.append(make("h3", "", "TALKVERSE Member"));
+      card.append(make("p", "bio",
+        type === "incoming"
+          ? "A member sent you a request."
+          : "Member profile is not currently discoverable."));
+      container.append(card);
+      return;
+    }
+
+    if (type === "incoming") {
+      const controls = make("div", "row");
+      controls.append(
+        actionButton("Accept", () => respond(match, "accepted")),
+        actionButton("Decline", () => respond(match, "declined"), "danger")
+      );
+      const card = createMemberCard(member, {label:"Pending request"});
+      card.append(controls);
+      container.append(card);
+    } else if (type === "sent") {
+      container.append(createMemberCard(member, {
+        label:"Waiting for response"
+      }));
+    } else {
+      container.append(createMemberCard(member, {
+        label:"✓ Connected"
+      }));
+    }
+  });
+}
+
+async function sendRequest(member) {
+  if (busy) return;
+  if (existingMatch(member.id)) {
+    status("A connection request already exists for this member.", true);
+    return;
+  }
+
+  busy = true;
+  status("Sending connection request...");
+
+  const {error} = await db.from("matches").insert({
+    user1_id: currentUser.id,
+    user2_id: member.id,
+    requested_by: currentUser.id,
+    match_type: "profile",
+    status: "pending"
+  });
+
+  busy = false;
+
+  if (error) {
+    console.error(error);
+    status("Could not send request: " + error.message, true);
+    return;
+  }
+
+  status("Connection request sent!");
+  await loadMatches();
+}
+
+async function respond(match, decision) {
+  if (busy) return;
+
+  if (match.requested_by === currentUser.id) {
+    status("You cannot respond to your own request.", true);
+    return;
+  }
+
+  busy = true;
+  status("Updating request...");
+
+  const {error} = await db.from("matches")
+    .update({status: decision})
+    .eq("id", match.id)
+    .eq("status", "pending");
+
+  busy = false;
+
+  if (error) {
+    console.error(error);
+    status("Could not update request: " + error.message, true);
+    return;
+  }
+
+  status(decision === "accepted"
+    ? "Connection accepted!"
+    : "Request declined.");
+
+  await loadMatches();
+}
+
+async function loadMatches() {
+  const {data, error} = await db.from("matches")
+    .select("id,user1_id,user2_id,requested_by,match_type,status,created_at")
+    .or("user1_id.eq." + currentUser.id +
+        ",user2_id.eq." + currentUser.id);
+
+  if (error) {
+    console.error(error);
+    status("Could not load connection requests: " + error.message, true);
+    return;
+  }
+
+  matches = data || [];
+  renderAll();
+}
+
+function renderAll() {
+  renderDiscover();
+  renderRequests("incoming", "incoming");
+  renderRequests("sent", "sent");
+  renderRequests("connected", "connected");
+}
+
+function selectTab(tab) {
+  activeTab = tab;
+
+  document.querySelectorAll(".tab").forEach(button => {
+    button.classList.toggle("active", button.dataset.tab === tab);
+  });
+
+  ["discover","incoming","sent","connected"].forEach(name => {
+    document.getElementById(name + "Section").hidden = name !== tab;
+  });
+}
+
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => selectTab(button.dataset.tab));
 });
 
-skipButton.addEventListener("click", () => {
-    if (!active) {
-        statusText.textContent = "Start a demo first.";
-        return;
-    }
+document.getElementById("search").addEventListener("input", renderDiscover);
 
-    stopCamera();
-    active = false;
-    statusText.textContent =
-        "Demo skipped. Real random matching is not connected yet.";
-});
+async function start() {
+  const {data:{session}, error:sessionError} = await db.auth.getSession();
 
-endButton.addEventListener("click", () => {
-    active = false;
-    stopCamera();
-    statusText.textContent = "Chat ended.";
-});
-</script>
-<div class="panel" id="waitingRoom">
-    <h2>🌍 TALKVERSE Waiting Room</h2>
+  if (sessionError || !session) {
+    window.location.href = "login.html";
+    return;
+  }
 
-    <p id="waitingStatus">
-        Ready to meet someone?
-    </p>
+  currentUser = session.user;
 
-    <div id="matchedCountry" style="display:none;text-align:center;margin:20px;">
-        <div id="matchedFlag" style="font-size:65px;">🇰🇪</div>
-        <h3 id="matchedCountryName">Kenya</h3>
-    </div>
+  status("Loading discoverable members...");
 
-    <button class="primary" onclick="joinWaitingRoom()">
-        Join Waiting Room
-    </button>
+  const {data:profileData, error:profileError} = await db
+    .from("discoverable_profiles")
+    .select("id,username,bio,country")
+    .order("username");
 
-    <button class="danger" onclick="leaveWaitingRoom()">
-        Leave Waiting Room
-    </button>
+  if (profileError) {
+    console.error(profileError);
+    status("Could not load member profiles: " + profileError.message, true);
+    return;
+  }
 
-    <p class="note">
-        Country flags will appear when a real, consent-based match is connected.
-    </p>
-</div>
+  members = profileData || [];
 
-<script>let searchTimer;
-
-function joinWaitingRoom() {
-    clearTimeout(searchTimer);
-
-    document.getElementById("waitingStatus").textContent =
-        "🔎 Searching for a safe demo match...";
-
-    searchTimer = setTimeout(function() {
-        document.getElementById("waitingStatus").textContent =
-            "No demo match available yet. Real matching is not connected.";
-    }, 5000);
+  await loadMatches();
+  status("Your TALKVERSE connections are ready.");
 }
 
-function leaveWaitingRoom() {
-    clearTimeout(searchTimer);
-
-    document.getElementById("waitingStatus").textContent =
-        "You have left the waiting room.";
-
-    document.getElementById("matchedCountry").style.display = "none";
-    document.getElementById("matchedFlag").textContent = "";
-    document.getElementById("matchedCountryName").textContent = "";
-
-}
-</script>
-   
-<script>
-
-const countryData = [
-["Afghanistan","AF"],["Albania","AL"],["Algeria","DZ"],
-["Andorra","AD"],["Angola","AO"],["Antigua and Barbuda","AG"],
-["Argentina","AR"],["Armenia","AM"],["Australia","AU"],
-["Austria","AT"],["Azerbaijan","AZ"],["Bahamas","BS"],
-["Bahrain","BH"],["Bangladesh","BD"],["Barbados","BB"],
-["Belarus","BY"],["Belgium","BE"],["Belize","BZ"],
-["Benin","BJ"],["Bhutan","BT"],["Bolivia","BO"],
-["Bosnia and Herzegovina","BA"],["Botswana","BW"],["Brazil","BR"],
-["Brunei","BN"],["Bulgaria","BG"],["Burkina Faso","BF"],
-["Burundi","BI"],["Cabo Verde","CV"],["Cambodia","KH"],
-["Cameroon","CM"],["Canada","CA"],["Central African Republic","CF"],
-["Chad","TD"],["Chile","CL"],["China","CN"],
-["Colombia","CO"],["Comoros","KM"],["Congo","CG"],
-["Costa Rica","CR"],["Croatia","HR"],["Cuba","CU"],
-["Cyprus","CY"],["Czechia","CZ"],["Denmark","DK"],
-["Djibouti","DJ"],["Dominica","DM"],["Dominican Republic","DO"],
-["DR Congo","CD"],["Ecuador","EC"],["Egypt","EG"],
-["El Salvador","SV"],["Equatorial Guinea","GQ"],["Eritrea","ER"],
-["Estonia","EE"],["Eswatini","SZ"],["Ethiopia","ET"],
-["Fiji","FJ"],["Finland","FI"],["France","FR"],
-["Gabon","GA"],["Gambia","GM"],["Georgia","GE"],
-["Germany","DE"],["Ghana","GH"],["Greece","GR"],
-["Grenada","GD"],["Guatemala","GT"],["Guinea","GN"],
-["Guinea-Bissau","GW"],["Guyana","GY"],["Haiti","HT"],
-["Honduras","HN"],["Hungary","HU"],["Iceland","IS"],
-["India","IN"],["Indonesia","ID"],["Iran","IR"],
-["Iraq","IQ"],["Ireland","IE"],["Israel","IL"],
-["Italy","IT"],["Jamaica","JM"],["Japan","JP"],
-["Jordan","JO"],["Kazakhstan","KZ"],["Kenya","KE"],
-["Kiribati","KI"],["Kuwait","KW"],["Kyrgyzstan","KG"],
-["Laos","LA"],["Latvia","LV"],["Lebanon","LB"],
-["Lesotho","LS"],["Liberia","LR"],["Libya","LY"],
-["Liechtenstein","LI"],["Lithuania","LT"],["Luxembourg","LU"],
-["Madagascar","MG"],["Malawi","MW"],["Malaysia","MY"],
-["Maldives","MV"],["Mali","ML"],["Malta","MT"],
-["Marshall Islands","MH"],["Mauritania","MR"],["Mauritius","MU"],
-["Mexico","MX"],["Micronesia","FM"],["Moldova","MD"],
-["Monaco","MC"],["Mongolia","MN"],["Montenegro","ME"],
-["Morocco","MA"],["Mozambique","MZ"],["Myanmar","MM"],
-["Namibia","NA"],["Nauru","NR"],["Nepal","NP"],
-["Netherlands","NL"],["New Zealand","NZ"],["Nicaragua","NI"],
-["Niger","NE"],["Nigeria","NG"],["North Korea","KP"],
-["North Macedonia","MK"],["Norway","NO"],["Oman","OM"],
-["Pakistan","PK"],["Palau","PW"],["Palestine","PS"],
-["Panama","PA"],["Papua New Guinea","PG"],["Paraguay","PY"],
-["Peru","PE"],["Philippines","PH"],["Poland","PL"],
-["Portugal","PT"],["Qatar","QA"],["Romania","RO"],
-["Russia","RU"],["Rwanda","RW"],["Saint Kitts and Nevis","KN"],
-["Saint Lucia","LC"],["Saint Vincent and the Grenadines","VC"],
-["Samoa","WS"],["San Marino","SM"],["Sao Tome and Principe","ST"],
-["Saudi Arabia","SA"],["Senegal","SN"],["Serbia","RS"],
-["Seychelles","SC"],["Sierra Leone","SL"],["Singapore","SG"],
-["Slovakia","SK"],["Slovenia","SI"],["Solomon Islands","SB"],
-["Somalia","SO"],["South Africa","ZA"],["South Korea","KR"],
-["South Sudan","SS"],["Spain","ES"],["Sri Lanka","LK"],
-["Sudan","SD"],["Suriname","SR"],["Sweden","SE"],
-["Switzerland","CH"],["Syria","SY"],["Tajikistan","TJ"],
-["Tanzania","TZ"],["Thailand","TH"],["Timor-Leste","TL"],
-["Togo","TG"],["Tonga","TO"],["Trinidad and Tobago","TT"],
-["Tunisia","TN"],["Turkey","TR"],["Turkmenistan","TM"],
-["Tuvalu","TV"],["Uganda","UG"],["Ukraine","UA"],
-["United Arab Emirates","AE"],["United Kingdom","GB"],
-["United States","US"],["Uruguay","UY"],["Uzbekistan","UZ"],
-["Vanuatu","VU"],["Vatican City","VA"],["Venezuela","VE"],
-["Vietnam","VN"],["Yemen","YE"],["Zambia","ZM"],
-["Zimbabwe","ZW"]
-];
-
-function getFlag(code) {
-    return [...code].map(letter =>
-        String.fromCodePoint(127397 + letter.charCodeAt(0))
-    ).join("");
-}
-
+start();
 </script>
 </body>
 </html>
