@@ -236,6 +236,9 @@ async function checkSession() {
 
   if (profileError) {
     console.error("Profile loading error:", profileError);
+    console.log("PROFILE DATA:", profile);
+console.log("COUNTRY CODE:", profile?.country_code);
+console.log("COUNTRY NAME:", profile?.country);
   }
 
   const username =
