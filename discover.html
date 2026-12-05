@@ -1,365 +1,109 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TALKVERSE | Discover</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js"></script>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#080e1b;color:white}
-header{background:#101b2d;padding:22px 8%;display:flex;justify-content:space-between;align-items:center}
-.logo{color:#20d69b;font-size:23px;font-weight:bold}
-a{color:#20d69b;text-decoration:none}
-main{max-width:1100px;margin:40px auto;padding:20px}
-h1{font-size:36px;margin-bottom:12px}
-h2{margin-bottom:12px}
-.intro,.section-intro{color:#aab8ca;line-height:1.6}
-.intro{margin-bottom:30px}
-.section-intro{margin-bottom:22px}
-.hero{background:linear-gradient(120deg,#103c3b,#11233d);padding:35px;border-radius:16px;margin-bottom:40px}
-.hero h2{color:#20d69b}
-.section{margin-top:45px}
-.search{width:100%;padding:15px;background:#111f33;border:1px solid #30445c;border-radius:8px;color:white;margin-bottom:25px;font-size:16px}
-.search:focus{outline:2px solid #20d69b}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card,.member-card{background:#111f33;border:1px solid #20354c;border-radius:13px;padding:24px;overflow-wrap:anywhere}
-.flag{font-size:38px;margin-bottom:12px}
-.member-country img.emoji,
-.profile-view img.emoji,
-.flag img.emoji {
-  width: 18px;
-  height: 18px;
-  vertical-align: -3px;
-}
-.card h2{color:#20d69b;font-size:21px;margin-bottom:8px}
-.card p,.member-card p{color:#bdc9d8;line-height:1.6}
-.member-card{background:linear-gradient(145deg,#111f33,#14243c);border-color:#30445c}
-.member-avatar{width:55px;height:55px;border-radius:50%;background:#263653;display:flex;align-items:center;justify-content:center;font-size:23px;margin-bottom:15px;color:#20d69b}
-.member-name{display:block;background:none;border:0;color:#20d69b;font-size:19px;font-weight:bold;cursor:pointer;text-align:left;margin-bottom:10px;overflow-wrap:anywhere}
-.member-name:hover{text-decoration:underline}
-.member-country{color:#4adeb2!important;font-size:13px;margin-bottom:10px}
-.member-label{display:inline-block;color:#4adeb2;font-size:12px;margin-top:15px}
-.follow-button{background:#20d69b;color:#08151c;border:0;padding:10px 17px;border-radius:7px;font-weight:bold;cursor:pointer;margin-top:15px}
-.follow-button:hover{background:#4adeb2}
-.follow-button.following{background:#263653;color:#d4e2f3;border:1px solid #506780}
-.follow-button:disabled{opacity:.55;cursor:not-allowed}
-.profile-view{background:linear-gradient(145deg,#111f33,#14243c);border:1px solid #30445c;border-radius:16px;padding:30px;margin-top:25px}
-.profile-view .member-avatar{width:85px;height:85px;font-size:35px}
-.profile-view h2{color:#20d69b;margin:15px 0}
-.profile-view p{color:#bdc9d8;line-height:1.7}
-.back-button{background:#20d69b;color:#08151c;border:0;padding:12px 20px;border-radius:8px;font-weight:bold;cursor:pointer;margin-bottom:25px}
-.notice{background:#14283a;border-left:4px solid #20d69b;padding:20px;margin-top:40px;border-radius:8px;line-height:1.6}
-.message{color:#aab8ca;padding:20px;background:#111f33;border-radius:10px;margin-bottom:20px;line-height:1.6}
-.error{color:#fca5a5}
-footer{text-align:center;padding:30px;color:#8292a8}
-[hidden]{display:none!important}
-@media(max-width:600px){header{padding:20px}main{margin:20px auto}h1{font-size:29px}.hero{padding:25px}}
-</style>
-</head>
-<body>
-<header>
-  <div class="logo">TALKVERSE 🌍</div>
-  <a href="dashboard.html">Dashboard</a>
-</header>
+<section class="section">
+  <h2>Explore Countries</h2>
+  <p class="section-intro">
+    Explore different cultures, traditions and places around the world.
+  </p>
 
-<main>
-<div id="discoveryPage">
-  <h1>Discover the World 🌍</h1>
-  <p class="intro">Explore countries, cultures, languages, traditions and discover members who choose to share their profiles.</p>
+  <input
+    class="search"
+    id="countrySearch"
+    type="text"
+    placeholder="Search for a country..."
+    aria-label="Search countries"
+  >
 
-  <div class="hero">
-    <h2>One World. Many Stories.</h2>
-    <p>Every country and every person has something special to share.</p>
-  </div>
-
-  <section class="section">
-    <h2>🌍 Discover TALKVERSE Members</h2>
-    <p class="section-intro">Explore profiles shared by members who have chosen to make their profiles discoverable.</p>
-    <input class="search" id="memberSearch" type="text" placeholder="Search members by username or country..." aria-label="Search members">
-    <div id="memberStatus" class="message">Checking your account...</div>
-    <div class="grid" id="membersGrid"></div>
-  </section>
-
-  <section class="section">
-    <h2>Explore Countries</h2>
-    <p class="section-intro">Explore different cultures, traditions and places around the world.</p>
-    <input class="search" id="countrySearch" type="text" placeholder="Search for a country..." aria-label="Search countries">
-    <div class="grid" id="countries">
-      <div class="card" data-country="kenya"><div class="flag">🇰🇪</div><h2>Kenya</h2><p>Discover wildlife, diverse cultures, beautiful landscapes and Swahili traditions.</p></div>
-      <div class="card" data-country="japan"><div class="flag">🇯🇵</div><h2>Japan</h2><p>Explore Japanese traditions, food, technology and beautiful landscapes.</p></div>
-      <div class="card" data-country="brazil"><div class="flag">🇧🇷</div><h2>Brazil</h2><p>Discover music, football, rainforests and vibrant cultural traditions.</p></div>
-      <div class="card" data-country="france"><div class="flag">🇫🇷</div><h2>France</h2><p>Explore art, architecture, food and famous historical landmarks.</p></div>
-      <div class="card" data-country="india"><div class="flag">🇮🇳</div><h2>India</h2><p>Discover languages, festivals, history and regional traditions.</p></div>
-      <div class="card" data-country="canada"><div class="flag">🇨🇦</div><h2>Canada</h2><p>Explore natural landscapes, cities and cultural diversity.</p></div>
-      <div class="card" data-country="egypt"><div class="flag">🇪🇬</div><h2>Egypt</h2><p>Discover ancient history, monuments and the Nile River.</p></div>
-      <div class="card" data-country="italy"><div class="flag">🇮🇹</div><h2>Italy</h2><p>Explore Roman history, art, architecture and regional cuisine.</p></div>
-    </div>
-  </section>
-
-  <div class="notice">
-    <h2>🛡️ Discover Safely</h2>
-    <p>Respect other members. Never share passwords, private contact information, school details or your live location. Only information members choose to share is displayed here.</p>
-  </div>
-  <p style="margin-top:25px"><a href="index.html">← Back to homepage</a></p>
-</div>
-
-<section id="profilePage" class="profile-view" hidden>
-  <button class="back-button" id="backButton">← Back to Discover</button>
-  <div class="member-avatar" id="profileAvatar">T</div>
-  <h2 id="profileName">Member</h2>
-  <p id="profileCountry" class="member-country"></p>
-  <p id="profileBio"></p>
-  <button class="follow-button" id="profileFollowButton" type="button">Follow</button>
-  <span class="member-label">● Discoverable profile</span>
-  <p style="margin-top:20px;color:#8292a8;font-size:13px">Only information shared through the TALKVERSE discovery view is displayed here.</p>
+  <div class="grid" id="countries"></div>
 </section>
-</main>
-
-<footer>© 2026 TALKVERSE 🌍 | Connect. Discover. Respect.</footer>
 
 <script>
-const SUPABASE_URL = "https://kxejymzfhqvunjuxspvk.supabase.co";
-const SUPABASE_KEY = "sb_publishable_ITHhU9HqfdYjzfmYjPJocQ_qSJxWUA1";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const countriesData = `
+Afghanistan~AF|Albania~AL|Algeria~DZ|Andorra~AD|Angola~AO|Antigua and Barbuda~AG|Argentina~AR|Armenia~AM|Australia~AU|Austria~AT|Azerbaijan~AZ
+Bahamas~BS|Bahrain~BH|Bangladesh~BD|Barbados~BB|Belarus~BY|Belgium~BE|Belize~BZ|Benin~BJ|Bhutan~BT|Bolivia~BO|Bosnia and Herzegovina~BA|Botswana~BW|Brazil~BR|Brunei~BN|Bulgaria~BG|Burkina Faso~BF|Burundi~BI
+Cabo Verde~CV|Cambodia~KH|Cameroon~CM|Canada~CA|Central African Republic~CF|Chad~TD|Chile~CL|China~CN|Colombia~CO|Comoros~KM|Congo~CG|Costa Rica~CR|Côte d'Ivoire~CI|Croatia~HR|Cuba~CU|Cyprus~CY|Czechia~CZ
+Democratic Republic of the Congo~CD|Denmark~DK|Djibouti~DJ|Dominica~DM|Dominican Republic~DO
+Ecuador~EC|Egypt~EG|El Salvador~SV|Equatorial Guinea~GQ|Eritrea~ER|Estonia~EE|Eswatini~SZ|Ethiopia~ET
+Fiji~FJ|Finland~FI|France~FR
+Gabon~GA|Gambia~GM|Georgia~GE|Germany~DE|Ghana~GH|Greece~GR|Grenada~GD|Guatemala~GT|Guinea~GN|Guinea-Bissau~GW|Guyana~GY
+Haiti~HT|Honduras~HN|Hungary~HU
+Iceland~IS|India~IN|Indonesia~ID|Iran~IR|Iraq~IQ|Ireland~IE|Israel~IL|Italy~IT
+Jamaica~JM|Japan~JP|Jordan~JO
+Kazakhstan~KZ|Kenya~KE|Kiribati~KI|Kuwait~KW|Kyrgyzstan~KG
+Laos~LA|Latvia~LV|Lebanon~LB|Lesotho~LS|Liberia~LR|Libya~LY|Liechtenstein~LI|Lithuania~LT|Luxembourg~LU
+Madagascar~MG|Malawi~MW|Malaysia~MY|Maldives~MV|Mali~ML|Malta~MT|Marshall Islands~MH|Mauritania~MR|Mauritius~MU|Mexico~MX|Micronesia~FM|Moldova~MD|Monaco~MC|Mongolia~MN|Montenegro~ME|Morocco~MA|Mozambique~MZ|Myanmar~MM
+Namibia~NA|Nauru~NR|Nepal~NP|Netherlands~NL|New Zealand~NZ|Nicaragua~NI|Niger~NE|Nigeria~NG|North Korea~KP|North Macedonia~MK|Norway~NO
+Oman~OM
+Pakistan~PK|Palau~PW|Palestine~PS|Panama~PA|Papua New Guinea~PG|Paraguay~PY|Peru~PE|Philippines~PH|Poland~PL|Portugal~PT
+Qatar~QA
+Romania~RO|Russia~RU|Rwanda~RW
+Saint Kitts and Nevis~KN|Saint Lucia~LC|Saint Vincent and the Grenadines~VC|Samoa~WS|San Marino~SM|Sao Tome and Principe~ST|Saudi Arabia~SA|Senegal~SN|Serbia~RS|Seychelles~SC|Sierra Leone~SL|Singapore~SG|Slovakia~SK|Slovenia~SI|Solomon Islands~SB|Somalia~SO|South Africa~ZA|South Korea~KR|South Sudan~SS|Spain~ES|Sri Lanka~LK|Sudan~SD|Suriname~SR|Sweden~SE|Switzerland~CH|Syria~SY
+Tajikistan~TJ|Tanzania~TZ|Thailand~TH|Timor-Leste~TL|Togo~TG|Tonga~TO|Trinidad and Tobago~TT|Tunisia~TN|Turkey~TR|Turkmenistan~TM|Tuvalu~TV
+Uganda~UG|Ukraine~UA|United Arab Emirates~AE|United Kingdom~GB|United States~US|Uruguay~UY|Uzbekistan~UZ
+Vanuatu~VU|Vatican City~VA|Venezuela~VE|Vietnam~VN
+Yemen~YE
+Zambia~ZM|Zimbabwe~ZW
+`;
 
-const membersGrid = document.getElementById("membersGrid");
-const memberStatus = document.getElementById("memberStatus");
-const memberSearch = document.getElementById("memberSearch");
-const discoveryPage = document.getElementById("discoveryPage");
-const profilePage = document.getElementById("profilePage");
+const countries = countriesData
+  .trim()
+  .split("|")
+  .map(item => item.trim())
+  .filter(Boolean)
+  .map(item => {
+    const [name, code] = item.split("~");
+    return { name, code };
+  });
 
-let allMembers = [];
-let currentUserId = null;
-let followingIds = new Set();
-let activeMember = null;
-let busyIds = new Set();
-function getCountryFlag(code) {
-  if (!code) return "🌍";
+const countryGrid = document.getElementById("countries");
+const countrySearch = document.getElementById("countrySearch");
 
-  code = code.trim().toUpperCase();
-
-  if (!/^[A-Z]{2}$/.test(code)) return "🌍";
-
+function countryFlag(code) {
   return String.fromCodePoint(
     ...[...code].map(char => 127397 + char.charCodeAt(0))
   );
 }
 
-function displayCountry(element, country, code) {
-  element.replaceChildren();
+function showCountries(list) {
+  countryGrid.replaceChildren();
 
-  const flag = getCountryFlag(code);
+  list.forEach(country => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.dataset.country = country.name.toLowerCase();
 
-  element.innerHTML = twemoji.parse(flag);
+    const flag = document.createElement("div");
+    flag.className = "flag";
 
-  element.appendChild(
-    document.createTextNode(" " + (country || "Country unavailable"))
-  );
-}
-function isFollowing(id) {
-  return followingIds.has(id);
-}
+    const emoji = countryFlag(country.code);
 
-function makeFollowButton(member) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "follow-button";
+    if (window.twemoji) {
+      flag.innerHTML = twemoji.parse(emoji);
+    } else {
+      flag.textContent = emoji;
+    }
 
-  const own = member.id === currentUserId;
-  const following = isFollowing(member.id);
-
-  button.textContent = own ? "Your profile" : following ? "Unfollow" : "Follow";
-  if (following) button.classList.add("following");
-  button.disabled = own || busyIds.has(member.id);
-
-  if (!own) button.addEventListener("click", () => toggleFollow(member));
-  return button;
-}
-
-function renderMembers(list) {
-  membersGrid.innerHTML = "";
-
-  if (!list.length) {
-    memberStatus.style.display = "block";
-    memberStatus.textContent = "No discoverable members found.";
-    return;
-  }
-
-  memberStatus.style.display = "none";
-
-  list.forEach(member => {
-    const card = document.createElement("article");
-    card.className = "member-card";
-
-    const avatar = document.createElement("div");
-    avatar.className = "member-avatar";
-    avatar.textContent = (member.username || "T").charAt(0).toUpperCase();
-
-    const name = document.createElement("button");
-    name.className = "member-name";
-    name.type = "button";
-    name.textContent = member.username || "TALKVERSE Member";
-    name.addEventListener("click", () => openProfile(member));
-
-    const memberCountry = document.createElement("p");
-    memberCountry.className = "member-country";
-    displayCountry(   memberCountry,   member.country,   member.country_code );
+    const heading = document.createElement("h2");
+    heading.textContent = country.name;
 
     const description = document.createElement("p");
-    description.textContent = member.bio || "This member hasn't added a bio yet.";
+    description.textContent =
+      "Discover the people, culture, traditions and places of " +
+      country.name + ".";
 
-    const label = document.createElement("span");
-    label.className = "member-label";
-    label.textContent = "● Discoverable profile";
-
-    card.append(avatar, name, memberCountry, description, makeFollowButton(member), label);
-    membersGrid.appendChild(card);
+    card.append(flag, heading, description);
+    countryGrid.appendChild(card);
   });
 }
 
-function openProfile(member) {
-  activeMember = member;
+countrySearch.addEventListener("input", () => {
+  const search = countrySearch.value.toLowerCase().trim();
 
-  document.getElementById("profileAvatar").textContent =
-    (member.username || "T").charAt(0).toUpperCase();
-
-  document.getElementById("profileName").textContent =
-    member.username || "TALKVERSE Member";
-
- displayCountry(
-  document.getElementById("profileCountry"),
-  member.country,
-  member.country_code
-);
-
-  document.getElementById("profileBio").textContent =
-    member.bio || "This member hasn't added a bio yet.";
-
-  const oldButton = document.getElementById("profileFollowButton");
-  const newButton = makeFollowButton(member);
-  newButton.id = "profileFollowButton";
-  oldButton.replaceWith(newButton);
-
-  discoveryPage.hidden = true;
-  profilePage.hidden = false;
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function closeProfile() {
-  profilePage.hidden = true;
-  discoveryPage.hidden = false;
-  activeMember = null;
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-document.getElementById("backButton").addEventListener("click", closeProfile);
-
-async function toggleFollow(member) {
-  if (!currentUserId || member.id === currentUserId || busyIds.has(member.id)) return;
-
-  const wasFollowing = isFollowing(member.id);
-  busyIds.add(member.id);
-  renderMembers(filterList());
-
-  if (activeMember?.id === member.id) {
-    const oldButton = document.getElementById("profileFollowButton");
-    const newButton = makeFollowButton(member);
-    newButton.id = "profileFollowButton";
-    oldButton.replaceWith(newButton);
-  }
-
-  const result = wasFollowing
-    ? await db.from("member_follows").delete()
-        .eq("follower_id", currentUserId).eq("followed_id", member.id)
-    : await db.from("member_follows").insert({
-        follower_id: currentUserId,
-        followed_id: member.id
-      });
-
-  busyIds.delete(member.id);
-
-  if (result.error) {
-    alert("Could not update your follow. Please try again.");
-    console.error(result.error);
-  } else if (wasFollowing) {
-    followingIds.delete(member.id);
-  } else {
-    followingIds.add(member.id);
-  }
-
-  renderMembers(filterList());
-
-  if (activeMember?.id === member.id) {
-    const oldButton = document.getElementById("profileFollowButton");
-    const newButton = makeFollowButton(member);
-    newButton.id = "profileFollowButton";
-    oldButton.replaceWith(newButton);
-  }
-}
-
-function filterList() {
-  const query = memberSearch.value.trim().toLowerCase();
-  return allMembers.filter(member =>
-    (member.username || "").toLowerCase().includes(query) ||
-    (member.country || "").toLowerCase().includes(query)
+  const filtered = countries.filter(country =>
+    country.name.toLowerCase().includes(search)
   );
-}
 
-memberSearch.addEventListener("input", () => renderMembers(filterList()));
-
-document.getElementById("countrySearch").addEventListener("input", function() {
-  const query = this.value.toLowerCase();
-  document.querySelectorAll("#countries .card").forEach(card => {
-    card.style.display = card.dataset.country.includes(query) ? "block" : "none";
-  });
+  showCountries(filtered);
 });
 
-async function loadMembers() {
-  memberStatus.style.display = "block";
-  memberStatus.className = "message";
-  memberStatus.textContent = "Loading members...";
-
-  const {data:{session}, error:authError} = await db.auth.getSession();
-
-  if (authError || !session) {
-    memberStatus.textContent = "Please sign in to discover TALKVERSE members.";
-    return;
-  }
-
-  currentUserId = session.user.id;
-
-  const [membersResult, followsResult] = await Promise.all([
-    db.from("discoverable_profiles")
-      .select("id,username,country,country_code,bio")
-      .order("username", {ascending:true}),
-    db.from("member_follows")
-      .select("followed_id")
-      .eq("follower_id", currentUserId)
-  ]);
-
-  if (membersResult.error) {
-    memberStatus.textContent = "Could not load members. Check that the Supabase view includes country.";
-    memberStatus.classList.add("error");
-    console.error(membersResult.error);
-    return;
-  }
-
-  if (followsResult.error) {
-    memberStatus.textContent = "Could not load your follow list. Please refresh.";
-    memberStatus.classList.add("error");
-    console.error(followsResult.error);
-    return;
-  }
-
-  allMembers = membersResult.data || [];
-  followingIds = new Set((followsResult.data || []).map(row => row.followed_id));
-  renderMembers(filterList());
-}
-
-loadMembers();
+showCountries(countries);
 </script>
-</body>
-</html>
