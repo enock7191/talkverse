@@ -34,6 +34,8 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .shared{color:#4adeb2;font-size:12px;margin-top:18px}
 #status{margin-top:15px;font-size:14px;color:#4adeb2;line-height:1.5}
 .country-help{font-size:12px;color:#9aabc3;margin-top:7px}
+.country-display{font-size:17px;margin:12px 0}
+.country-flag{font-size:25px;vertical-align:middle;margin-right:7px}
 @media(max-width:750px){.container{grid-template-columns:1fr}.panel{padding:22px}}
 </style>
 </head>
@@ -60,7 +62,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
     <label for="country">Detected country</label>
     <input id="country" type="text" readonly
       placeholder="Detecting your country...">
-    <p class="country-help">Automatically detected. You cannot edit this field.</p>
+    <p class="country-help">Your country and flag are detected automatically using your approximate IP location.</p>
 
     <label for="privacy">Profile visibility</label>
     <select id="privacy">
@@ -78,8 +80,8 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
     <div class="notice">
       <strong>Your privacy matters</strong><br>
-      Discoverable profiles share your display name, detected country
-      and bio with signed-in members through TALKVERSE discovery.
+      Discoverable profiles share your display name, country,
+      country flag and bio with signed-in members through TALKVERSE discovery.
       Your email, phone number, address, date of birth and school
       are not included. Your profile picture is currently preview-only
       and is not uploaded.
@@ -97,7 +99,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
   <div class="preview-card">
     <h2 id="previewName">Your display name</h2>
-    <p id="previewCountry">Detecting country...</p>
+    <p id="previewCountry" class="country-display">🌍 Detecting country...</p>
     <p id="previewBio">Your introduction will appear here.</p>
   </div>
   <p id="previewPrivacy" class="shared">● Private profile</p>
@@ -127,13 +129,26 @@ const saveBtn = document.getElementById("saveBtn");
 
 let currentUser = null;
 let detectedCountry = "";
+let detectedCountryCode = "";
+
+function getCountryFlag(code){
+  if(!code || !/^[A-Z]{2}$/.test(code)){
+    return "🌍";
+  }
+
+  return String.fromCodePoint(
+    ...[...code].map(char => 127397 + char.charCodeAt(0))
+  );
+}
 
 function updatePreview(){
   document.getElementById("previewName").textContent =
     username.value.trim() || "Your display name";
 
   document.getElementById("previewCountry").textContent =
-    country.value || "Country not detected";
+    detectedCountry
+      ? getCountryFlag(detectedCountryCode) + " " + detectedCountry
+      : "🌍 Country not detected";
 
   document.getElementById("previewBio").textContent =
     bio.value.trim() || "Your introduction will appear here.";
@@ -153,6 +168,8 @@ privacy.addEventListener("change",updatePreview);
 async function detectCountry(){
   country.value = "";
   country.placeholder = "Detecting your country...";
+  detectedCountry = "";
+  detectedCountryCode = "";
   updatePreview();
 
   try{
@@ -160,23 +177,37 @@ async function detectCountry(){
       signal: AbortSignal.timeout(10000)
     });
 
-    if(!response.ok) throw new Error("Country service unavailable.");
+    if(!response.ok){
+      throw new Error("Country service unavailable.");
+    }
 
     const result = await response.json();
 
-    if(!result.country_name || !result.country_code){
+    const countryName = result.country_name;
+    const countryCode = result.country_code;
+
+    if(
+      !countryName ||
+      !countryCode ||
+      !/^[A-Z]{2}$/i.test(countryCode)
+    ){
       throw new Error("Country could not be identified.");
     }
 
-    detectedCountry = result.country_name;
-    country.value = detectedCountry;
+    detectedCountry = countryName;
+    detectedCountryCode = countryCode.toUpperCase();
+
+    country.value =
+      getCountryFlag(detectedCountryCode) + " " + detectedCountry;
+
     country.placeholder = "";
     updatePreview();
 
-    return detectedCountry;
+    return true;
 
   }catch(error){
     detectedCountry = "";
+    detectedCountryCode = "";
     country.value = "";
     country.placeholder = "Country detection failed";
     updatePreview();
@@ -219,7 +250,7 @@ async function loadProfile(){
 
   const {data,error} = await db
     .from("profiles")
-    .select("username,country,bio,profile_completed,privacy")
+    .select("username,country,country_code,bio,profile_completed,privacy")
     .eq("id",currentUser.id)
     .maybeSingle();
 
@@ -262,7 +293,7 @@ form.addEventListener("submit",async(event)=>{
     return;
   }
 
-  if(!detectedCountry){
+  if(!detectedCountry || !detectedCountryCode){
     statusText.textContent =
       "Your country must be detected before you can save your profile. Reload the page and try again.";
     return;
@@ -293,6 +324,7 @@ form.addEventListener("submit",async(event)=>{
         id:currentUser.id,
         username:name,
         country:detectedCountry,
+        country_code:detectedCountryCode,
         bio:bioValue,
         privacy:privacy.value,
         profile_completed:true
