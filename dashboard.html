@@ -254,6 +254,8 @@ console.log("COUNTRY NAME:", profile?.country);
     document.getElementById("welcomeCountry");
 
   const countryName = profile?.country || "";
+  alert("Country: " + profile?.country +
+      "\nCountry code: " + profile?.country_code);
   const countryCode = (profile?.country_code || "").trim().toUpperCase();
 
   if (countryName && countryCode) {
