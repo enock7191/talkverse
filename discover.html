@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TALKVERSE | Discover</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#080e1b;color:white}
@@ -26,6 +27,13 @@ h2{margin-bottom:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 .card,.member-card{background:#111f33;border:1px solid #20354c;border-radius:13px;padding:24px;overflow-wrap:anywhere}
 .flag{font-size:38px;margin-bottom:12px}
+.member-country img.emoji,
+.profile-view img.emoji,
+.flag img.emoji {
+  width: 18px;
+  height: 18px;
+  vertical-align: -3px;
+}
 .card h2{color:#20d69b;font-size:21px;margin-bottom:8px}
 .card p,.member-card p{color:#bdc9d8;line-height:1.6}
 .member-card{background:linear-gradient(145deg,#111f33,#14243c);border-color:#30445c}
@@ -128,7 +136,29 @@ let currentUserId = null;
 let followingIds = new Set();
 let activeMember = null;
 let busyIds = new Set();
+function getCountryFlag(code) {
+  if (!code) return "🌍";
 
+  code = code.trim().toUpperCase();
+
+  if (!/^[A-Z]{2}$/.test(code)) return "🌍";
+
+  return String.fromCodePoint(
+    ...[...code].map(char => 127397 + char.charCodeAt(0))
+  );
+}
+
+function displayCountry(element, country, code) {
+  element.replaceChildren();
+
+  const flag = getCountryFlag(code);
+
+  element.innerHTML = twemoji.parse(flag);
+
+  element.appendChild(
+    document.createTextNode(" " + (country || "Country unavailable"))
+  );
+}
 function isFollowing(id) {
   return followingIds.has(id);
 }
@@ -176,7 +206,7 @@ function renderMembers(list) {
 
     const memberCountry = document.createElement("p");
     memberCountry.className = "member-country";
-    memberCountry.textContent = "🌍 " + (member.country || "Country unavailable");
+    displayCountry(   memberCountry,   member.country,   member.country_code );
 
     const description = document.createElement("p");
     description.textContent = member.bio || "This member hasn't added a bio yet.";
@@ -199,8 +229,11 @@ function openProfile(member) {
   document.getElementById("profileName").textContent =
     member.username || "TALKVERSE Member";
 
-  document.getElementById("profileCountry").textContent =
-    "🌍 " + (member.country || "Country unavailable");
+ displayCountry(
+  document.getElementById("profileCountry"),
+  member.country,
+  member.country_code
+);
 
   document.getElementById("profileBio").textContent =
     member.bio || "This member hasn't added a bio yet.";
@@ -300,7 +333,7 @@ async function loadMembers() {
 
   const [membersResult, followsResult] = await Promise.all([
     db.from("discoverable_profiles")
-      .select("id,username,country,bio")
+      .select("id,username,country,country_code,bio")
       .order("username", {ascending:true}),
     db.from("member_follows")
       .select("followed_id")
