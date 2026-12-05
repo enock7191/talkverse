@@ -8,6 +8,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js"></script>
+
 <style>
 *{box-sizing:border-box}
 
@@ -260,7 +262,7 @@ console.log("COUNTRY NAME:", profile?.country);
 
   if (countryName && countryCode) {
     const flag = getCountryFlag(countryCode);
-    countryElement.textContent = flag + " " + countryName;
+    countryElement.innerHTML =   twemoji.parse(flag) + " " + countryName;
   } else if (countryName) {
     countryElement.textContent = "🌍 " + countryName;
   } else {
