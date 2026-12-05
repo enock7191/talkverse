@@ -44,16 +44,11 @@ Yemen~YE
 Zambia~ZM|Zimbabwe~ZW
 `;
 
-const countries = countriesData
-  .trim()
-  .split("|")
-  .map(item => item.trim())
-  .filter(Boolean)
-  .map(item => {
-    const [name, code] = item.split("~");
-    return { name, code };
-  });
-
+const countries = [...countriesData.matchAll(/([^|~\n]+)~([A-Z]{2})/g)]
+  .map(([, name, code]) => ({
+    name: name.trim(),
+    code: code.trim()
+  }));
 const countryGrid = document.getElementById("countries");
 const countrySearch = document.getElementById("countrySearch");
 
