@@ -59,6 +59,12 @@ h1{font-size:30px}
 
 .intro{color:#a7b5c9;line-height:1.6}
 
+.country-display{
+  color:#38e6b0;
+  font-size:17px;
+  margin-top:8px;
+}
+
 .grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
@@ -120,6 +126,9 @@ footer{
   </p>
 
   <h2 id="welcomeUser">Welcome!</h2>
+  <p id="welcomeCountry" class="country-display">
+    Loading your country...
+  </p>
 
   <div class="grid">
 
@@ -140,11 +149,14 @@ footer{
       <p>Visit your communication centre.</p>
       <a href="messages.html">Open Messages →</a>
     </section>
-<section class="card">
-  <h2>🎥 Video Connections</h2>
-  <p>Explore the TALKVERSE video connections page.</p>
-  <a href="video.html">Open Video Connections →</a>
-</section>    <section class="card">
+
+    <section class="card">
+      <h2>🎥 Video Connections</h2>
+      <p>Explore the TALKVERSE video connections page.</p>
+      <a href="video.html">Open Video Connections →</a>
+    </section>
+
+    <section class="card">
       <h2>🛡️ Safety Centre</h2>
       <p>Learn about respectful communication and online safety.</p>
       <a href="safety.html">Visit Safety Centre →</a>
@@ -180,16 +192,32 @@ footer{
 const SUPABASE_URL =
   "https://kxejymzfhqvunjuxspvk.supabase.co";
 
-// Paste the SAME browser-safe publishable key used in login.html.
-const SUPABASE_KEY = "sb_publishable_ITHhU9HqfdYjzfmYjPJocQ_qSJxWUA1";
+const SUPABASE_KEY =
+  "sb_publishable_ITHhU9HqfdYjzfmYjPJocQ_qSJxWUA1";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
+// Generate a flag emoji from any valid two-letter country code.
+function getCountryFlag(code) {
+  if (!code) return "🌍";
+
+  code = code.trim().toUpperCase();
+
+  if (!/^[A-Z]{2}$/.test(code)) {
+    return "🌍";
+  }
+
+  return String.fromCodePoint(
+    ...[...code].map(char => 127397 + char.charCodeAt(0))
+  );
+}
+
 async function checkSession() {
-  const { data, error } = await supabaseClient.auth.getSession();
+  const { data, error } =
+    await supabaseClient.auth.getSession();
 
   if (error || !data.session) {
     window.location.replace("login.html");
@@ -197,13 +225,42 @@ async function checkSession() {
   }
 
   const user = data.session.user;
+
+  // Get the user's saved profile from Supabase.
+  const { data: profile, error: profileError } =
+    await supabaseClient
+      .from("profiles")
+      .select("username,country,country_code,privacy")
+      .eq("id", user.id)
+      .maybeSingle();
+
+  if (profileError) {
+    console.error("Profile loading error:", profileError);
+  }
+
   const username =
+    profile?.username ||
     user.user_metadata?.username ||
     user.email?.split("@")[0] ||
     "User";
 
   document.getElementById("welcomeUser").textContent =
     "Welcome, " + username + "!";
+
+  const countryElement =
+    document.getElementById("welcomeCountry");
+
+  const countryName = profile?.country || "";
+  const countryCode = profile?.country_code || "";
+
+  if (countryName && countryCode) {
+    const flag = getCountryFlag(countryCode);
+    countryElement.textContent = flag + " " + countryName;
+  } else if (countryName) {
+    countryElement.textContent = "🌍 " + countryName;
+  } else {
+    countryElement.textContent = "🌍 Country not set yet";
+  }
 
   document.body.classList.remove("loading");
 }
@@ -215,7 +272,8 @@ document.getElementById("signOutButton").addEventListener(
     button.disabled = true;
     button.textContent = "Signing out...";
 
-    const { error } = await supabaseClient.auth.signOut();
+    const { error } =
+      await supabaseClient.auth.signOut();
 
     if (error) {
       alert("Sign-out failed: " + error.message);
