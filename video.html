@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TALKVERSE | Video Connections</title>
+<title>TALKVERSE | Video Calls</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -17,104 +17,164 @@ body{
 }
 
 header{
-  padding:22px 8%;
+  padding:18px 6%;
   background:#111d30;
   display:flex;
   justify-content:space-between;
   align-items:center;
+  border-bottom:1px solid #263951;
 }
 
-.logo{
-  color:#38e6b0;
-  font-size:23px;
-  font-weight:bold;
-}
-
+.logo{color:#38e6b0;font-size:23px;font-weight:bold}
 a{color:#38e6b0;text-decoration:none}
 
-main{
-  max-width:900px;
-  margin:55px auto;
-  padding:20px;
+main{max-width:1150px;margin:35px auto;padding:20px}
+
+.heading{margin-bottom:25px}
+.heading h1{font-size:30px;margin-bottom:10px}
+.heading p{color:#a7b5c9;line-height:1.6}
+
+.call-layout{
+  display:grid;
+  grid-template-columns:1.6fr 1fr;
+  gap:20px;
 }
 
 .panel{
-  background:linear-gradient(145deg,#14243b,#101a2c);
+  background:#111d30;
   border:1px solid #263951;
-  border-radius:18px;
-  padding:40px 25px;
+  border-radius:16px;
+  padding:22px;
+}
+
+.video-screen{
+  height:360px;
+  background:linear-gradient(145deg,#172b42,#080e1b);
+  border:1px solid #30435c;
+  border-radius:13px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
   text-align:center;
 }
 
-.camera{
-  font-size:65px;
-  margin-bottom:20px;
-}
-
-h1{
-  font-size:32px;
-  margin-bottom:15px;
-}
-
-p{
-  color:#a7b5c9;
-  line-height:1.8;
-}
+.video-icon{font-size:65px;margin-bottom:15px}
+.video-screen h2{margin-bottom:10px}
+.video-screen p{color:#a7b5c9;font-size:14px}
 
 .status{
   display:inline-block;
-  margin:25px 0;
-  padding:10px 18px;
+  margin-top:18px;
+  padding:9px 15px;
   background:#263653;
   color:#facc15;
   border-radius:30px;
-  font-size:13px;
+  font-size:12px;
   font-weight:bold;
 }
 
-.features{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  gap:18px;
-  margin-top:30px;
+.controls{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:22px;
 }
 
-.feature{
-  background:#111d30;
-  border:1px solid #263951;
-  border-radius:12px;
-  padding:22px;
-  text-align:left;
+.control{
+  border:1px solid #344962;
+  background:#1b2d43;
+  color:white;
+  padding:13px 17px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
 }
 
-.feature h3{
+.control:hover{background:#29425e}
+
+.control.off{
+  background:#69313a;
+  border-color:#9b4550;
+}
+
+.control:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+.end-call{
+  background:#d83f50;
+  border:0;
+}
+
+.end-call:hover{background:#b92d3d}
+
+.side-title{
   color:#38e6b0;
-  margin-bottom:10px;
+  margin-bottom:16px;
+  font-size:18px;
 }
 
-.safety{
-  margin-top:30px;
-  padding:22px;
+.call-card{
+  background:#17283e;
+  padding:18px;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+
+.call-card p{
+  color:#a7b5c9;
+  line-height:1.7;
+  font-size:14px;
+}
+
+.call-card h3{margin-bottom:10px}
+
+.notice{
   background:#14283a;
   border-left:4px solid #38e6b0;
+  padding:18px;
   border-radius:10px;
-  text-align:left;
+  margin-top:22px;
 }
 
-.button{
+.notice h3{margin-bottom:9px;color:#38e6b0}
+.notice p{color:#a7b5c9;line-height:1.7;font-size:14px}
+
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+
+.action-link{
   display:inline-block;
-  margin-top:25px;
-  padding:13px 22px;
-  background:#38e6b0;
-  color:#08151c;
+  padding:11px 15px;
+  background:#20364e;
   border-radius:8px;
-  font-weight:bold;
+  font-size:14px;
 }
 
 footer{
   text-align:center;
   padding:30px;
   color:#8292a9;
+}
+
+@media(max-width:800px){
+  .call-layout{grid-template-columns:1fr}
+  .video-screen{height:280px}
+}
+
+@media(max-width:480px){
+  header{padding:16px 5%}
+  .logo{font-size:19px}
+  .heading h1{font-size:25px}
+  .panel{padding:15px}
+  .control{padding:12px}
 }
 </style>
 </head>
@@ -128,67 +188,113 @@ footer{
 
 <main>
 
-<section class="panel">
+<div class="heading">
+  <h1>Video Connections 🎥</h1>
+  <p>Connect face-to-face with approved TALKVERSE contacts.</p>
+</div>
 
-  <div class="camera">🎥</div>
+<div class="call-layout">
 
-  <h1>Video Connections</h1>
+  <section class="panel">
 
-  <p>
-    Meet people, share experiences and connect
-    with the TALKVERSE community.
-  </p>
-
-  <div class="status">
-    ● COMING SOON
-  </div>
-
-  <p>
-    Our video connection system is still being developed.
-    We are working towards a safe and welcoming experience.
-  </p>
-
-  <div class="features">
-
-    <div class="feature">
-      <h3>🌍 Global Connections</h3>
-      <p>Discover opportunities to connect with people from different cultures.</p>
+    <div class="video-screen">
+      <div class="video-icon">🎥</div>
+      <h2>Video Call Room</h2>
+      <p id="callStatus">Video calling is not connected yet.</p>
+      <div class="status" id="statusBadge">● NOT CONNECTED</div>
     </div>
 
-    <div class="feature">
-      <h3>🛡️ Safe Environment</h3>
-      <p>Future video spaces will use moderation and age-appropriate access.</p>
+    <div class="controls">
+      <button class="control" id="cameraButton" disabled>
+        📷 Camera Off
+      </button>
+
+      <button class="control" id="micButton" disabled>
+        🎙️ Microphone Off
+      </button>
+
+      <button class="control end-call" id="endButton" disabled>
+        ✕ End Call
+      </button>
     </div>
 
-    <div class="feature">
+    <div class="notice">
+      <h3>Connection Status</h3>
+      <p>
+        This is the video-call interface. A secure calling
+        service must be connected before live calls can begin.
+      </p>
+    </div>
+
+  </section>
+
+  <aside class="panel">
+
+    <h2 class="side-title">Your Video Space</h2>
+
+    <div class="call-card">
+      <h3>👥 Approved Contacts</h3>
+      <p>
+        Video calls should only be available between
+        approved contacts.
+      </p>
+    </div>
+
+    <div class="call-card">
+      <h3>🔔 Call Notifications</h3>
+      <p>
+        Incoming-call notifications will appear here
+        when the calling system is connected.
+      </p>
+    </div>
+
+    <div class="call-card">
+      <h3>🛡️ Safety Centre</h3>
+      <p>
+        Report inappropriate behaviour and block
+        unwanted contact.
+      </p>
+      <div class="actions">
+        <a class="action-link" href="safety.html">Open Safety Centre</a>
+      </div>
+    </div>
+
+    <div class="call-card">
       <h3>👤 Your Profile</h3>
-      <p>Keep your profile information up to date.</p>
-      <a href="profile.html">Open Profile →</a>
+      <p>Manage your TALKVERSE profile.</p>
+      <div class="actions">
+        <a class="action-link" href="profile.html">Open Profile</a>
+      </div>
     </div>
 
-  </div>
+  </aside>
 
-  <div class="safety">
-    <h3>🛡️ TALKVERSE Safety First</h3>
-    <p>
-      Video connections are not active yet.
-      Future rooms must have appropriate moderation,
-      privacy protections and age-based safeguards.
-      Never share private information with strangers.
-    </p>
-  </div>
-
-  <a class="button" href="dashboard.html">
-    Back to Dashboard
-  </a>
-
-</section>
+</div>
 
 </main>
 
 <footer>
   © 2026 TALKVERSE 🌍 | Connect. Discover. Respect.
 </footer>
+
+<script>
+const cameraButton = document.getElementById("cameraButton");
+const micButton = document.getElementById("micButton");
+const endButton = document.getElementById("endButton");
+
+cameraButton.addEventListener("click", () => {
+  cameraButton.classList.toggle("off");
+});
+
+micButton.addEventListener("click", () => {
+  micButton.classList.toggle("off");
+});
+
+endButton.addEventListener("click", () => {
+  document.getElementById("callStatus").textContent =
+    "No active call.";
+});
+</script>
 
 </body>
 </html>
