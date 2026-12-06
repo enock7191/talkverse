@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TALKVERSE | Members</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --bg:#080e1d;
+  --panel:#121e34;
+  --green:#39edb5;
+  --text:#f4f7ff;
+  --muted:#9baac2;
+  --border:rgba(128,160,220,.16);
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header {
+  padding:20px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  background:#0b1427;
+}
+.logo { color:var(--green); font-size:23px; font-weight:900; }
+header a { color:var(--text); text-decoration:none; }
+main { max-width:1100px; margin:auto; padding:35px 20px; }
+h1 { margin-bottom:8px; }
+.subtitle { color:var(--muted); }
+.search {
+  width:100%;
+  padding:15px;
+  margin:25px 0;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  color:white;
+  font-size:15px;
+  outline:none;
+}
+.search:focus { border-color:var(--green); }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;
+}
+.member {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:22px;
+}
+.avatar {
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#26c6da,#7561ff);
+  font-size:23px;
+  font-weight:bold;
+  margin-bottom:15px;
+}
+.member h3 { margin:0 0 8px; }
+.country { color:var(--green); font-size:13px; }
+.bio {
+  color:#c1cce0;
+  font-size:14px;
+  line-height:1.6;
+  margin-top:13px;
+  overflow-wrap:anywhere;
+}
+.details { color:var(--muted); font-size:12px; margin-top:12px; }
+.status { color:var(--muted); padding:20px 0; }
+.back {
+  color:var(--green);
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+<header>
+  <a class="logo" href="dashboard.html">TALKVERSE 🌍</a>
+  <a href="dashboard.html">← Dashboard</a>
+</header>
+
+<main>
+  <h1>Discover Members 👥</h1>
+  <p class="subtitle">Discover members who have chosen to make their profiles visible.</p>
+
+  <input
+    id="search"
+    class="search"
+    type="search"
+    placeholder="Search by username or country..."
+    aria-label="Search members"
+  >
+
+  <p id="status" class="status">Loading members...</p>
+  <section id="members" class="grid"></section>
+</main>
+
+<script>
+const SUPABASE_URL =
+  "https://kxejymzfhqvunjuxspvk.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_ITHhU9HqfdYjzfmYjPJocQ_qSJxWUA1";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const membersContainer = document.getElementById("members");
+const statusElement = document.getElementById("status");
+const searchInput = document.getElementById("search");
+
+let allMembers = [];
+
+function addText(parent, tag, className, value) {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = value || "";
+  parent.appendChild(element);
+  return element;
+}
+
+function displayMembers(list) {
+  membersContainer.replaceChildren();
+
+  if (!list.length) {
+    statusElement.textContent = "No discoverable members found.";
+    return;
+  }
+
+  statusElement.textContent = list.length + " member(s) found.";
+
+  list.forEach(member => {
+    const card = document.createElement("article");
+    card.className = "member";
+
+    const avatar = addText(
+      card, "div", "avatar",
+      (member.username || "M").charAt(0).toUpperCase()
+    );
+
+    addText(card, "h3", "", member.username || "Member");
+
+    if (member.country) {
+      addText(card, "div", "country", "🌍 " + member.country);
+    }
+
+    if (member.bio) {
+      addText(card, "p", "bio", member.bio);
+    }
+
+    if (member.preferred_language) {
+      addText(
+        card, "div", "details",
+        "Language: " + member.preferred_language
+      );
+    }
+
+    if (Array.isArray(member.interests) && member.interests.length) {
+      addText(
+        card, "div", "details",
+        "Interests: " + member.interests.join(", ")
+      );
+    }
+
+    membersContainer.appendChild(card);
+  });
+}
+
+async function loadMembers() {
+  const { data: sessionData, error: sessionError } =
+    await supabaseClient.auth.getSession();
+
+  if (sessionError || !sessionData.session) {
+    window.location.replace("login.html");
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from("discoverable_profiles")
+    .select("id,username,bio,country,country_code,preferred_language,interests")
+    .order("username", { ascending:true });
+
+  if (error) {
+    console.error("Member loading error:", error);
+    statusElement.textContent =
+      "Could not load members: " + error.message;
+    return;
+  }
+
+  const currentUserId = sessionData.session.user.id;
+
+  allMembers = (data || []).filter(
+    member => member.id !== currentUserId
+  );
+
+  displayMembers(allMembers);
+}
+
+searchInput.addEventListener("input", function() {
+  const query = this.value.trim().toLowerCase();
+
+  const filtered = allMembers.filter(member =>
+    (member.username || "").toLowerCase().includes(query) ||
+    (member.country || "").toLowerCase().includes(query)
+  );
+
+  displayMembers(filtered);
+});
+
+loadMembers();
+</script>
+</body>
+</html>
