@@ -236,12 +236,14 @@ function showCountries(list) {
     flag.className = "flag";
 
     const emoji = countryFlag(country.code);
+flag.textContent = emoji;
 
-    if (window.twemoji) {
-      flag.innerHTML = twemoji.parse(emoji);
-    } else {
-      flag.textContent = emoji;
-    }
+if (window.twemoji) {
+  flag.innerHTML = twemoji.parse(emoji, {
+    folder: "svg",
+    ext: ".svg"
+  });
+}
 
     const heading = document.createElement("h2");
     heading.textContent = country.name;
