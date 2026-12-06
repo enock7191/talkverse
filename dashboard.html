@@ -4,197 +4,451 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TALKVERSE Dashboard</title>
+<title>TALKVERSE | Social Network</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js"></script>
 
 <style>
-* {
-  box-sizing: border-box;
+:root{
+  --bg:#070b18;
+  --panel:#10182b;
+  --panel2:#151f36;
+  --border:rgba(128,160,220,.15);
+  --text:#f4f7ff;
+  --muted:#929fb9;
+  --green:#39edb5;
+  --blue:#48aaff;
+  --purple:#9875ff;
 }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  color: white;
-  min-height: 100vh;
+*{box-sizing:border-box}
 
-  /* NEW TALKVERSE BACKGROUND */
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Inter,Arial,sans-serif;
+  color:var(--text);
   background:
-    radial-gradient(
-      ellipse at 15% 20%,
-      rgba(0,190,255,.18),
-      transparent 38%
-    ),
-    radial-gradient(
-      ellipse at 85% 15%,
-      rgba(0,255,170,.13),
-      transparent 35%
-    ),
-    radial-gradient(
-      ellipse at 50% 85%,
-      rgba(90,60,220,.16),
-      transparent 42%
-    ),
-    linear-gradient(
-      135deg,
-      #050816 0%,
-      #0b1630 45%,
-      #07101e 100%
-    );
-
-  background-attachment: fixed;
+    radial-gradient(ellipse at 10% 10%,rgba(31,105,255,.19),transparent 38%),
+    radial-gradient(ellipse at 85% 20%,rgba(0,240,190,.12),transparent 34%),
+    radial-gradient(ellipse at 60% 100%,rgba(124,75,255,.16),transparent 42%),
+    linear-gradient(135deg,#060a16,#0b1428 55%,#080d1b);
 }
 
-body.loading {
-  visibility: hidden;
+body.loading{visibility:hidden}
+
+a{
+  color:inherit;
+  text-decoration:none;
 }
 
-header {
-  padding: 20px;
-  background: rgba(8, 15, 32, .72);
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid rgba(80, 130, 180, .18);
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
+button{
+  font:inherit;
+  cursor:pointer;
 }
 
-.logo {
-  color: #38e6b0;
-  font-size: 24px;
-  font-weight: bold;
+.topbar{
+  height:76px;
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 4%;
+  background:rgba(7,11,24,.88);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
 }
 
-a {
-  color: #38e6b0;
-  text-decoration: none;
+.logo{
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:1px;
+  color:var(--green);
 }
 
-a:hover {
-  color: #8affdf;
+.logo span{color:white}
+
+.top-search{
+  width:300px;
+  max-width:35%;
+  padding:12px 17px;
+  border-radius:30px;
+  background:#141e34;
+  border:1px solid var(--border);
+  color:white;
+  outline:none;
 }
 
-button {
-  background: #38e6b0;
-  color: #080e1b;
-  border: 0;
-  padding: 11px 18px;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: .2s;
+.top-search:focus{
+  border-color:var(--green);
 }
 
-button:hover {
-  background: #75f5ce;
-  transform: translateY(-2px);
+.top-actions{
+  display:flex;
+  align-items:center;
+  gap:13px;
 }
 
-button:disabled {
-  opacity: .6;
-  cursor: not-allowed;
+.icon-link{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  background:#17233a;
+  border:1px solid var(--border);
+  border-radius:50%;
+  font-size:19px;
+  transition:.2s;
 }
 
-main {
-  max-width: 1000px;
-  margin: auto;
-  padding: 30px 20px;
+.icon-link:hover{
+  background:#203451;
+  border-color:var(--green);
 }
 
-h1 {
-  font-size: 30px;
+.signout{
+  background:var(--green);
+  border:0;
+  color:#06131a;
+  padding:11px 17px;
+  border-radius:25px;
+  font-weight:bold;
 }
 
-.intro {
-  color: #a7b5c9;
-  line-height: 1.6;
+.layout{
+  max-width:1500px;
+  margin:auto;
+  padding:30px 3%;
+  display:grid;
+  grid-template-columns:230px minmax(0,1fr) 275px;
+  gap:25px;
+  align-items:start;
 }
 
-.country-display {
-  color: #38e6b0;
-  font-size: 17px;
-  margin-top: 8px;
+.sidebar{
+  position:sticky;
+  top:100px;
 }
 
-.country-display img.emoji {
-  width: 18px;
-  height: 18px;
-  vertical-align: -3px;
+.side-heading{
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:2px;
+  margin:15px 0 12px;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 18px;
-  margin-top: 30px;
+.nav-link{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:14px;
+  margin-bottom:7px;
+  border-radius:12px;
+  color:#b9c5dc;
+  transition:.2s;
 }
 
-.card {
-  background: rgba(17, 29, 48, .72);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(100, 150, 200, .18);
-  border-radius: 14px;
-  padding: 22px;
-  transition: .25s;
+.nav-link:hover,
+.nav-link.active{
+  background:linear-gradient(100deg,rgba(57,237,181,.16),rgba(72,170,255,.08));
+  color:var(--green);
 }
 
-.card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(56, 230, 176, .5);
-  background: rgba(22, 42, 65, .85);
+.nav-icon{
+  font-size:21px;
+  width:27px;
+  text-align:center;
 }
 
-.card p {
-  color: #a7b5c9;
-  line-height: 1.6;
+.profile-shortcut{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:15px;
+  margin-top:25px;
+  background:rgba(20,31,53,.7);
+  border:1px solid var(--border);
+  border-radius:15px;
 }
 
-.card a {
-  display: inline-block;
-  margin-top: 10px;
-  font-weight: bold;
+.avatar{
+  width:43px;
+  height:43px;
+  flex-shrink:0;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#26c6da,#7561ff);
+  font-size:20px;
+  font-weight:bold;
 }
 
-.safety {
-  margin-top: 25px;
-  background: rgba(17, 29, 48, .72);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(100, 150, 200, .18);
-  padding: 22px;
-  border-radius: 14px;
-  line-height: 1.7;
+.small-muted{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:5px;
 }
 
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #8292a9;
+.content{min-width:0}
+
+.welcome{
+  position:relative;
+  overflow:hidden;
+  padding:30px;
+  min-height:190px;
+  border-radius:22px;
+  background:
+    radial-gradient(circle at 85% 15%,rgba(57,237,181,.23),transparent 35%),
+    linear-gradient(115deg,#14294b,#17213e 55%,#25204c);
+  border:1px solid rgba(95,160,255,.22);
 }
 
-@media(max-width:600px) {
-  header {
-    padding: 16px;
+.welcome:after{
+  content:"🌍";
+  position:absolute;
+  right:30px;
+  bottom:-25px;
+  font-size:125px;
+  opacity:.13;
+  pointer-events:none;
+}
+
+.welcome-label{
+  color:var(--green);
+  font-size:12px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+
+.welcome h1{
+  font-size:32px;
+  margin:13px 0 8px;
+}
+
+.welcome p{
+  color:#c0cbe0;
+  line-height:1.6;
+  max-width:460px;
+  margin:0;
+}
+
+.country{
+  margin-top:17px;
+  color:var(--green);
+  font-weight:bold;
+}
+
+.country img.emoji{
+  width:19px;
+  height:19px;
+  vertical-align:middle;
+}
+
+.section-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin:30px 0 17px;
+}
+
+.section-title h2{
+  font-size:19px;
+  margin:0;
+}
+
+.section-title a{
+  color:var(--green);
+  font-size:13px;
+}
+
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+
+.feature{
+  min-height:155px;
+  position:relative;
+  overflow:hidden;
+  padding:21px;
+  border:1px solid var(--border);
+  border-radius:17px;
+  background:linear-gradient(145deg,rgba(24,37,64,.94),rgba(12,20,38,.94));
+  transition:.25s;
+}
+
+.feature:hover{
+  transform:translateY(-4px);
+  border-color:rgba(57,237,181,.55);
+  background:linear-gradient(145deg,#1b3150,#111c35);
+}
+
+.feature-icon{
+  font-size:29px;
+  margin-bottom:15px;
+}
+
+.feature h3{
+  font-size:17px;
+  margin:0 0 8px;
+}
+
+.feature p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin:0;
+}
+
+.feature-arrow{
+  color:var(--green);
+  position:absolute;
+  right:18px;
+  bottom:17px;
+  font-size:19px;
+}
+
+.right-panel{
+  position:sticky;
+  top:100px;
+}
+
+.widget{
+  padding:19px;
+  margin-bottom:17px;
+  border-radius:17px;
+  background:rgba(16,24,43,.78);
+  border:1px solid var(--border);
+}
+
+.widget h3{
+  font-size:15px;
+  margin:0 0 17px;
+}
+
+.widget-link{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 0;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  font-size:13px;
+  color:#c3cee2;
+}
+
+.widget-link:last-child{border:0}
+
+.widget-link:hover{color:var(--green)}
+
+.widget-icon{
+  font-size:21px;
+}
+
+.safety-note{
+  padding:18px;
+  border-radius:16px;
+  background:linear-gradient(135deg,rgba(0,170,130,.12),rgba(50,100,255,.12));
+  border:1px solid rgba(57,237,181,.2);
+}
+
+.safety-note h3{
+  margin:0 0 9px;
+  color:var(--green);
+  font-size:15px;
+}
+
+.safety-note p{
+  color:#b2bfd3;
+  font-size:12px;
+  line-height:1.7;
+  margin:0;
+}
+
+footer{
+  text-align:center;
+  color:#75839e;
+  padding:30px 15px;
+  font-size:12px;
+  border-top:1px solid var(--border);
+}
+
+@media(max-width:1050px){
+  .layout{
+    grid-template-columns:190px minmax(0,1fr);
   }
 
-  .logo {
-    font-size: 21px;
+  .right-panel{display:none}
+}
+
+@media(max-width:650px){
+  .topbar{
+    height:auto;
+    min-height:70px;
+    padding:14px;
+    flex-wrap:wrap;
   }
 
-  main {
-    padding: 24px 15px;
+  .logo{font-size:21px}
+
+  .top-search{
+    order:3;
+    max-width:100%;
+    width:100%;
   }
 
-  h1 {
-    font-size: 26px;
+  .top-actions{gap:7px}
+
+  .layout{
+    display:block;
+    padding:20px 14px;
   }
 
-  .grid {
-    grid-template-columns: 1fr;
+  .sidebar{
+    position:static;
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    padding-bottom:12px;
+  }
+
+  .side-heading,
+  .profile-shortcut{display:none}
+
+  .nav-link{
+    flex-shrink:0;
+    padding:11px;
+    margin:0;
+    font-size:12px;
+  }
+
+  .nav-icon{font-size:17px;width:auto}
+
+  .welcome{
+    padding:23px;
+    min-height:180px;
+  }
+
+  .welcome h1{font-size:26px}
+
+  .feature-grid{grid-template-columns:1fr}
+
+  .feature{min-height:135px}
+
+  .signout{
+    padding:9px 12px;
+    font-size:12px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    transition:none!important;
   }
 }
 </style>
@@ -202,88 +456,246 @@ footer {
 
 <body class="loading">
 
-<header>
-  <div class="logo">TALKVERSE 🌍</div>
+<header class="topbar">
 
-  <div>
-    <a href="index.html">Home</a>
-    &nbsp;&nbsp;
-    <button id="signOutButton">Sign out</button>
+  <a class="logo" href="dashboard.html">
+    TALK<span>VERSE</span> 🌍
+  </a>
+
+  <input
+    class="top-search"
+    type="search"
+    placeholder="Search TALKVERSE..."
+    aria-label="Search TALKVERSE"
+    id="searchInput"
+  >
+
+  <div class="top-actions">
+
+    <a class="icon-link"
+       href="notifications.html"
+       title="Notifications"
+       aria-label="Notifications">🔔</a>
+
+    <a class="icon-link"
+       href="profile.html"
+       title="My profile"
+       aria-label="My profile">👤</a>
+
+    <button class="signout" id="signOutButton">
+      Sign out
+    </button>
+
   </div>
 </header>
 
-<main>
-  <h1>Welcome to TALKVERSE</h1>
+<div class="layout">
 
-  <p class="intro">
-    Your dashboard — a place to connect, discover and communicate.
-  </p>
+  <!-- LEFT NAVIGATION -->
 
-  <h2 id="welcomeUser">Welcome!</h2>
+  <aside class="sidebar">
 
-  <p id="welcomeCountry" class="country-display">
-    Loading your country...
-  </p>
+    <div class="side-heading">MAIN MENU</div>
 
-  <div class="grid">
+    <a class="nav-link active" href="dashboard.html">
+      <span class="nav-icon">🏠</span>
+      Home
+    </a>
 
-    <section class="card">
-      <h2>🌍 Discover</h2>
-      <p>Explore different cultures and discover the world.</p>
-      <a href="discover.html">Explore the World →</a>
+    <a class="nav-link" href="members.html">
+      <span class="nav-icon">👥</span>
+      Members
+    </a>
+
+    <a class="nav-link" href="notifications.html">
+      <span class="nav-icon">🔔</span>
+      Notifications
+    </a>
+
+    <div class="side-heading">COMMUNICATION</div>
+
+    <a class="nav-link" href="messages.html">
+      <span class="nav-icon">💬</span>
+      Chat
+    </a>
+
+    <a class="nav-link" href="video.html">
+      <span class="nav-icon">🎥</span>
+      Video
+    </a>
+
+    <div class="side-heading">DISCOVER</div>
+
+    <a class="nav-link" href="discover.html">
+      <span class="nav-icon">🌍</span>
+      Countries
+    </a>
+
+    <a class="nav-link" href="safety.html">
+      <span class="nav-icon">🛡️</span>
+      Safety Centre
+    </a>
+
+    <a class="nav-link" href="profile.html">
+      <span class="nav-icon">⚙️</span>
+      My Profile
+    </a>
+
+    <div class="profile-shortcut">
+      <div class="avatar" id="sidebarAvatar">T</div>
+      <div>
+        <strong id="sidebarUsername">Member</strong>
+        <div class="small-muted">TALKVERSE member</div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+
+  <main class="content">
+
+    <section class="welcome">
+
+      <div class="welcome-label">
+        YOUR WORLD. YOUR COMMUNITY.
+      </div>
+
+      <h1 id="welcomeUser">Welcome to TALKVERSE!</h1>
+
+      <p>
+        Connect with people, exchange ideas and discover
+        communities around the world.
+      </p>
+
+      <div class="country" id="welcomeCountry">
+        Loading your country...
+      </div>
+
     </section>
 
-    <section class="card">
-      <h2>👤 My Profile</h2>
-      <p>Visit your TALKVERSE profile area.</p>
-      <a href="profile.html">Open My Profile →</a>
+    <div class="section-title">
+      <h2>Explore TALKVERSE</h2>
+    </div>
+
+    <div class="feature-grid">
+
+      <a class="feature" href="members.html">
+        <div class="feature-icon">👥</div>
+        <h3>Member Profiles</h3>
+        <p>Discover community members and visit their profiles.</p>
+        <span class="feature-arrow">→</span>
+      </a>
+
+      <a class="feature" href="notifications.html">
+        <div class="feature-icon">🔔</div>
+        <h3>Notifications</h3>
+        <p>Visit your notification centre for account and community updates.</p>
+        <span class="feature-arrow">→</span>
+      </a>
+
+      <a class="feature" href="messages.html">
+        <div class="feature-icon">💬</div>
+        <h3>Public & Private Chat</h3>
+        <p>Access TALKVERSE conversations and messaging.</p>
+        <span class="feature-arrow">→</span>
+      </a>
+
+      <a class="feature" href="video.html">
+        <div class="feature-icon">🎥</div>
+        <h3>Video Connections</h3>
+        <p>Explore video communication features.</p>
+        <span class="feature-arrow">→</span>
+      </a>
+
+      <a class="feature" href="discover.html">
+        <div class="feature-icon">🌍</div>
+        <h3>Explore Countries</h3>
+        <p>Discover countries, cultures and places around the world.</p>
+        <span class="feature-arrow">→</span>
+      </a>
+
+      <a class="feature" href="safety.html">
+        <div class="feature-icon">🛡️</div>
+        <h3>Safety Centre</h3>
+        <p>Find safety information, reporting and community guidelines.</p>
+        <span class="feature-arrow">→</span>
+      </a>
+
+    </div>
+
+  </main>
+
+  <!-- RIGHT SIDEBAR -->
+
+  <aside class="right-panel">
+
+    <section class="widget">
+      <h3>YOUR ACCOUNT</h3>
+
+      <a href="profile.html" class="widget-link">
+        <span class="widget-icon">👤</span>
+        My Profile
+      </a>
+
+      <a href="notifications.html" class="widget-link">
+        <span class="widget-icon">🔔</span>
+        Notification Centre
+      </a>
+
+      <a href="members.html" class="widget-link">
+        <span class="widget-icon">👥</span>
+        Browse Members
+      </a>
     </section>
 
-    <section class="card">
-      <h2>💬 Messages</h2>
-      <p>Visit your communication centre.</p>
-      <a href="messages.html">Open Messages →</a>
+    <section class="widget">
+      <h3>CONNECT</h3>
+
+      <a href="messages.html" class="widget-link">
+        <span class="widget-icon">💬</span>
+        Community Chat
+      </a>
+
+      <a href="video.html" class="widget-link">
+        <span class="widget-icon">🎥</span>
+        Video Connections
+      </a>
+
+      <a href="discover.html" class="widget-link">
+        <span class="widget-icon">🌍</span>
+        Explore Countries
+      </a>
     </section>
 
-    <section class="card">
-      <h2>🎥 Video Connections</h2>
-      <p>Explore the TALKVERSE video connections page.</p>
-      <a href="video.html">Open Video Connections →</a>
+    <section class="safety-note">
+      <h3>🛡️ Stay Safe on TALKVERSE</h3>
+      <p>
+        Respect other members. Never share passwords or
+        sensitive personal information. Report inappropriate
+        behaviour. Young users must have protected,
+        age-appropriate spaces separate from adults.
+      </p>
+      <br>
+      <a href="safety.html"
+         style="color:#39edb5;font-size:13px;font-weight:bold">
+        Visit Safety Centre →
+      </a>
     </section>
 
-    <section class="card">
-      <h2>🛡️ Safety Centre</h2>
-      <p>Learn about respectful communication and online safety.</p>
-      <a href="safety.html">Visit Safety Centre →</a>
-    </section>
+  </aside>
 
-    <section class="card">
-      <h2>⚙️ Settings</h2>
-      <p>Account settings will be added in a future update.</p>
-    </section>
-
-  </div>
-
-  <section class="safety">
-    <h2>🛡️ TALKVERSE Safety Promise</h2>
-    <p>
-      No pornography or nudity. No harassment or bullying.
-      Respect every user. Report inappropriate behaviour.
-      Younger users must have age-appropriate, supervised spaces
-      separate from adults. Never share passwords or private information.
-    </p>
-  </section>
-
-  <p class="intro">
-    More features coming soon. TALKVERSE is still under development.
-  </p>
-</main>
+</div>
 
 <footer>
-  © 2026 TALKVERSE 🌍 | Connect. Discover. Respect.
+  © 2026 TALKVERSE 🌍
+  <br><br>
+  Connect. Communicate. Discover. Respect.
 </footer>
 
 <script>
+/* EXISTING SUPABASE CONFIGURATION */
+
 const SUPABASE_URL =
   "https://kxejymzfhqvunjuxspvk.supabase.co";
 
@@ -295,8 +707,10 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-// Generate a flag emoji from any valid two-letter country code.
+/* COUNTRY FLAG FUNCTION */
+
 function getCountryFlag(code) {
+
   if (!code) return "🌍";
 
   code = code.trim().toUpperCase();
@@ -306,11 +720,16 @@ function getCountryFlag(code) {
   }
 
   return String.fromCodePoint(
-    ...[...code].map(char => 127397 + char.charCodeAt(0))
+    ...[...code].map(
+      char => 127397 + char.charCodeAt(0)
+    )
   );
 }
 
+/* EXISTING AUTHENTICATION AND PROFILE LOGIC */
+
 async function checkSession() {
+
   const { data, error } =
     await supabaseClient.auth.getSession();
 
@@ -321,7 +740,8 @@ async function checkSession() {
 
   const user = data.session.user;
 
-  // Get the user's saved profile from Supabase.
+  /* LOAD EXISTING PROFILE */
+
   const { data: profile, error: profileError } =
     await supabaseClient
       .from("profiles")
@@ -330,11 +750,13 @@ async function checkSession() {
       .maybeSingle();
 
   if (profileError) {
-    console.error("Profile loading error:", profileError);
-    console.log("PROFILE DATA:", profile);
-    console.log("COUNTRY CODE:", profile?.country_code);
-    console.log("COUNTRY NAME:", profile?.country);
+    console.error(
+      "Profile loading error:",
+      profileError
+    );
   }
+
+  /* USERNAME */
 
   const username =
     profile?.username ||
@@ -345,31 +767,49 @@ async function checkSession() {
   document.getElementById("welcomeUser").textContent =
     "Welcome, " + username + "!";
 
+  document.getElementById("sidebarUsername").textContent =
+    username;
+
+  document.getElementById("sidebarAvatar").textContent =
+    username.charAt(0).toUpperCase();
+
+  /* COUNTRY AND FLAG */
+
   const countryElement =
     document.getElementById("welcomeCountry");
 
   const countryName = profile?.country || "";
+
   const countryCode =
     (profile?.country_code || "").trim().toUpperCase();
 
   if (countryName && countryCode) {
+
     const flag = getCountryFlag(countryCode);
+
     countryElement.innerHTML =
       twemoji.parse(flag) + " " + countryName;
 
   } else if (countryName) {
-    countryElement.textContent = "🌍 " + countryName;
+
+    countryElement.textContent =
+      "🌍 " + countryName;
 
   } else {
-    countryElement.textContent = "🌍 Country not set yet";
+
+    countryElement.textContent =
+      "🌍 Country not set yet";
   }
 
   document.body.classList.remove("loading");
 }
 
+/* SIGN OUT */
+
 document.getElementById("signOutButton").addEventListener(
   "click",
   async function() {
+
     const button = this;
 
     button.disabled = true;
@@ -379,10 +819,12 @@ document.getElementById("signOutButton").addEventListener(
       await supabaseClient.auth.signOut();
 
     if (error) {
+
       alert("Sign-out failed: " + error.message);
 
       button.disabled = false;
       button.textContent = "Sign out";
+
       return;
     }
 
@@ -390,7 +832,28 @@ document.getElementById("signOutButton").addEventListener(
   }
 );
 
+/* SEARCH FIELD */
+
+document.getElementById("searchInput").addEventListener(
+  "keydown",
+  function(event) {
+
+    if (event.key !== "Enter") return;
+
+    const query = this.value.trim();
+
+    if (!query) return;
+
+    // Direct users to the member directory with a search query.
+    window.location.href =
+      "members.html?q=" + encodeURIComponent(query);
+  }
+);
+
+/* START DASHBOARD */
+
 checkSession();
+
 </script>
 
 </body>
