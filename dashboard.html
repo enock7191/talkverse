@@ -7,108 +7,195 @@
 <title>TALKVERSE Dashboard</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js"></script>
 
 <style>
-*{box-sizing:border-box}
-
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#080e1b;
-  color:white;
+* {
+  box-sizing: border-box;
 }
 
-body.loading{visibility:hidden}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  min-height: 100vh;
 
-header{
-  padding:20px;
-  background:#111d30;
-  border-bottom:1px solid #263951;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
+  /* NEW TALKVERSE BACKGROUND */
+  background:
+    radial-gradient(
+      ellipse at 15% 20%,
+      rgba(0,190,255,.18),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 85% 15%,
+      rgba(0,255,170,.13),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 50% 85%,
+      rgba(90,60,220,.16),
+      transparent 42%
+    ),
+    linear-gradient(
+      135deg,
+      #050816 0%,
+      #0b1630 45%,
+      #07101e 100%
+    );
+
+  background-attachment: fixed;
 }
 
-.logo{
-  color:#38e6b0;
-  font-size:24px;
-  font-weight:bold;
+body.loading {
+  visibility: hidden;
 }
 
-a{color:#38e6b0;text-decoration:none}
+header {
+  padding: 20px;
+  background: rgba(8, 15, 32, .72);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(80, 130, 180, .18);
 
-button{
-  background:#38e6b0;
-  color:#080e1b;
-  border:0;
-  padding:11px 18px;
-  border-radius:8px;
-  font-weight:bold;
-  cursor:pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
 }
 
-main{
-  max-width:1000px;
-  margin:auto;
-  padding:30px 20px;
+.logo {
+  color: #38e6b0;
+  font-size: 24px;
+  font-weight: bold;
 }
 
-h1{font-size:30px}
-
-.intro{color:#a7b5c9;line-height:1.6}
-
-.country-display{
-  color:#38e6b0;
-  font-size:17px;
-  margin-top:8px;
+a {
+  color: #38e6b0;
+  text-decoration: none;
 }
 
-.country-display img.emoji{
-  width:18px;
-  height:18px;
-  vertical-align:-3px;
-}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:18px;
-  margin-top:30px;
+a:hover {
+  color: #8affdf;
 }
 
-.card{
-  background:#111d30;
-  border:1px solid #263951;
-  border-radius:14px;
-  padding:22px;
+button {
+  background: #38e6b0;
+  color: #080e1b;
+  border: 0;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
 }
 
-.card p{
-  color:#a7b5c9;
-  line-height:1.6;
+button:hover {
+  background: #75f5ce;
+  transform: translateY(-2px);
 }
 
-.card a{
-  display:inline-block;
-  margin-top:10px;
-  font-weight:bold;
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
 }
 
-.safety{
-  margin-top:25px;
-  background:#111d30;
-  padding:22px;
-  border-radius:14px;
-  line-height:1.7;
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 30px 20px;
 }
 
-footer{
-  text-align:center;
-  padding:25px;
-  color:#8292a9;
+h1 {
+  font-size: 30px;
+}
+
+.intro {
+  color: #a7b5c9;
+  line-height: 1.6;
+}
+
+.country-display {
+  color: #38e6b0;
+  font-size: 17px;
+  margin-top: 8px;
+}
+
+.country-display img.emoji {
+  width: 18px;
+  height: 18px;
+  vertical-align: -3px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.card {
+  background: rgba(17, 29, 48, .72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(100, 150, 200, .18);
+  border-radius: 14px;
+  padding: 22px;
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(56, 230, 176, .5);
+  background: rgba(22, 42, 65, .85);
+}
+
+.card p {
+  color: #a7b5c9;
+  line-height: 1.6;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.safety {
+  margin-top: 25px;
+  background: rgba(17, 29, 48, .72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(100, 150, 200, .18);
+  padding: 22px;
+  border-radius: 14px;
+  line-height: 1.7;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8292a9;
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 16px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  main {
+    padding: 24px 15px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
@@ -133,6 +220,7 @@ footer{
   </p>
 
   <h2 id="welcomeUser">Welcome!</h2>
+
   <p id="welcomeCountry" class="country-display">
     Loading your country...
   </p>
@@ -244,8 +332,8 @@ async function checkSession() {
   if (profileError) {
     console.error("Profile loading error:", profileError);
     console.log("PROFILE DATA:", profile);
-console.log("COUNTRY CODE:", profile?.country_code);
-console.log("COUNTRY NAME:", profile?.country);
+    console.log("COUNTRY CODE:", profile?.country_code);
+    console.log("COUNTRY NAME:", profile?.country);
   }
 
   const username =
@@ -261,13 +349,17 @@ console.log("COUNTRY NAME:", profile?.country);
     document.getElementById("welcomeCountry");
 
   const countryName = profile?.country || "";
-  const countryCode = (profile?.country_code || "").trim().toUpperCase();
+  const countryCode =
+    (profile?.country_code || "").trim().toUpperCase();
 
   if (countryName && countryCode) {
     const flag = getCountryFlag(countryCode);
-    countryElement.innerHTML =   twemoji.parse(flag) + " " + countryName;
+    countryElement.innerHTML =
+      twemoji.parse(flag) + " " + countryName;
+
   } else if (countryName) {
     countryElement.textContent = "🌍 " + countryName;
+
   } else {
     countryElement.textContent = "🌍 Country not set yet";
   }
@@ -277,8 +369,9 @@ console.log("COUNTRY NAME:", profile?.country);
 
 document.getElementById("signOutButton").addEventListener(
   "click",
-  async function () {
+  async function() {
     const button = this;
+
     button.disabled = true;
     button.textContent = "Signing out...";
 
@@ -287,6 +380,7 @@ document.getElementById("signOutButton").addEventListener(
 
     if (error) {
       alert("Sign-out failed: " + error.message);
+
       button.disabled = false;
       button.textContent = "Sign out";
       return;
