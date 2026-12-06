@@ -1,20 +1,24 @@
-```html
+
+<!-- TWEMOJI: COUNTRY FLAGS -->
+<script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js"></script>
+
 <style>
-/* TALKVERSE — EXPLORE COUNTRIES */
+/* TALKVERSE DASHBOARD-MATCHED COUNTRY DESIGN */
 
 .countries-section {
-  padding: 35px 0;
+  padding: 30px 0;
+  color: white;
 }
 
 .countries-heading {
+  color: white;
   font-size: 28px;
-  font-weight: 800;
-  color: #ffffff;
-  margin-bottom: 10px;
+  font-weight: bold;
+  margin: 0 0 10px;
 }
 
 .countries-intro {
-  color: #94a3b8;
+  color: #a7b5c9;
   font-size: 15px;
   line-height: 1.6;
   margin-bottom: 25px;
@@ -23,115 +27,102 @@
 .country-search-wrap {
   position: relative;
   max-width: 520px;
-  margin-bottom: 30px;
+  margin-bottom: 25px;
 }
 
 #countrySearch {
   width: 100%;
-  padding: 16px 18px 16px 48px;
-  border-radius: 14px;
-  border: 1px solid #263650;
-  background: #101b2d;
-  color: #ffffff;
+  padding: 14px 16px 14px 45px;
+  border-radius: 8px;
+  border: 1px solid #263951;
+  background: #111d30;
+  color: white;
   font-size: 15px;
   outline: none;
-  transition: border-color .25s, box-shadow .25s;
-}
-
-#countrySearch:focus {
-  border-color: #38bdf8;
-  box-shadow: 0 0 0 4px rgba(56,189,248,.10);
 }
 
 #countrySearch::placeholder {
-  color: #718096;
+  color: #8292a9;
+}
+
+#countrySearch:focus {
+  border-color: #38e6b0;
+  box-shadow: 0 0 0 3px rgba(56,230,176,.10);
 }
 
 .country-search-icon {
   position: absolute;
-  left: 17px;
+  left: 16px;
   top: 50%;
   transform: translateY(-50%);
-  color: #718096;
-  font-size: 19px;
+  color: #38e6b0;
+  font-size: 20px;
   pointer-events: none;
 }
 
 #countries {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 25px;
 }
 
-#countries .card {
-  position: relative;
-  overflow: hidden;
-  min-height: 185px;
-  padding: 24px 18px;
+#countries .country-card {
+  background: #111d30;
+  border: 1px solid #263951;
+  border-radius: 14px;
+  padding: 22px;
   text-align: center;
-  border-radius: 18px;
-  border: 1px solid rgba(148,163,184,.13);
-  background: linear-gradient(145deg, #142238, #0d1728);
-  transition: transform .25s ease, border-color .25s ease,
-              box-shadow .25s ease;
+  min-width: 0;
+  transition: .25s ease;
 }
 
-#countries .card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 20%;
-  width: 60%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #38bdf8, transparent);
-  opacity: .5;
+#countries .country-card:hover {
+  transform: translateY(-4px);
+  border-color: #38e6b0;
+  box-shadow: 0 8px 22px rgba(0,0,0,.22);
 }
 
-#countries .card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(56,189,248,.55);
-  box-shadow: 0 12px 30px rgba(0,0,0,.25);
-}
-
-#countries .flag {
+#countries .country-flag {
+  min-height: 58px;
+  margin-bottom: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 62px;
-  margin-bottom: 14px;
-  font-size: 48px;
+  font-size: 42px;
 }
 
-#countries .flag img.emoji {
-  width: 58px;
-  height: 44px;
+#countries .country-flag img.emoji {
+  width: 48px;
+  height: 36px;
   object-fit: contain;
+  vertical-align: middle;
 }
 
-#countries .card h2 {
-  color: #f8fafc;
-  font-size: 16px;
-  font-weight: 700;
-  margin-bottom: 8px;
+#countries .country-card h3 {
+  color: #38e6b0;
+  font-size: 18px;
+  margin: 0 0 10px;
 }
 
-#countries .card p {
-  color: #8fa2bb;
-  font-size: 12px;
-  line-height: 1.5;
+#countries .country-card p {
+  color: #a7b5c9;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
 }
 
 .country-empty {
   grid-column: 1 / -1;
-  padding: 35px 15px;
+  background: #111d30;
+  border: 1px solid #263951;
+  border-radius: 14px;
+  padding: 25px;
   text-align: center;
-  color: #94a3b8;
-  background: #101b2d;
-  border: 1px solid #263650;
-  border-radius: 16px;
+  color: #a7b5c9;
 }
 
-@media (max-width: 600px) {
+@media(max-width: 600px) {
   .countries-heading {
     font-size: 24px;
   }
@@ -141,18 +132,22 @@
     gap: 12px;
   }
 
-  #countries .card {
-    min-height: 170px;
-    padding: 20px 10px;
+  #countries .country-card {
+    padding: 18px 10px;
   }
 
-  #countries .card h2 {
-    font-size: 14px;
+  #countries .country-card h3 {
+    font-size: 15px;
+  }
+
+  #countries .country-card p {
+    font-size: 12px;
   }
 }
 </style>
 
 <section class="section countries-section">
+
   <h2 class="countries-heading">Explore Countries 🌍</h2>
 
   <p class="countries-intro">
@@ -162,6 +157,7 @@
 
   <div class="country-search-wrap">
     <span class="country-search-icon">⌕</span>
+
     <input
       id="countrySearch"
       type="text"
@@ -171,6 +167,7 @@
   </div>
 
   <div id="countries"></div>
+
 </section>
 
 <script>
@@ -229,23 +226,21 @@ function showCountries(list) {
 
   list.forEach(country => {
     const card = document.createElement("div");
-    card.className = "card";
-    card.dataset.country = country.name.toLowerCase();
+    card.className = "country-card";
 
     const flag = document.createElement("div");
-    flag.className = "flag";
+    flag.className = "country-flag";
 
     const emoji = countryFlag(country.code);
-flag.textContent = emoji;
 
-if (window.twemoji) {
-  flag.innerHTML = twemoji.parse(emoji, {
-    folder: "svg",
-    ext: ".svg"
-  });
-}
+    // Use the same Twemoji method as the TALKVERSE dashboard.
+    if (window.twemoji) {
+      flag.innerHTML = twemoji.parse(emoji);
+    } else {
+      flag.textContent = emoji;
+    }
 
-    const heading = document.createElement("h2");
+    const heading = document.createElement("h3");
     heading.textContent = country.name;
 
     const description = document.createElement("p");
@@ -269,4 +264,3 @@ countrySearch.addEventListener("input", () => {
 
 showCountries(countries);
 </script>
-```
