@@ -1,17 +1,27 @@
 
-<!-- TWEMOJI: COUNTRY FLAGS -->
+<!-- TWEMOJI COUNTRY FLAGS -->
 <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js"></script>
 
 <style>
-/* TALKVERSE DASHBOARD-MATCHED COUNTRY DESIGN */
+/* TALKVERSE COUNTRY SECTION - DASHBOARD THEME */
+
+body {
+  background: #080e1b;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
 
 .countries-section {
-  padding: 30px 0;
-  color: white;
+  background: #080e1b !important;
+  color: #ffffff;
+  padding: 30px 20px;
+  border-radius: 14px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .countries-heading {
-  color: white;
+  color: #38e6b0;
   font-size: 28px;
   font-weight: bold;
   margin: 0 0 10px;
@@ -32,11 +42,12 @@
 
 #countrySearch {
   width: 100%;
+  box-sizing: border-box;
   padding: 14px 16px 14px 45px;
   border-radius: 8px;
   border: 1px solid #263951;
   background: #111d30;
-  color: white;
+  color: #ffffff;
   font-size: 15px;
   outline: none;
 }
@@ -65,6 +76,7 @@
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 18px;
   margin-top: 25px;
+  width: 100%;
 }
 
 #countries .country-card {
@@ -74,6 +86,7 @@
   padding: 22px;
   text-align: center;
   min-width: 0;
+  box-sizing: border-box;
   transition: .25s ease;
 }
 
@@ -123,6 +136,10 @@
 }
 
 @media(max-width: 600px) {
+  .countries-section {
+    padding: 22px 12px;
+  }
+
   .countries-heading {
     font-size: 24px;
   }
@@ -146,7 +163,7 @@
 }
 </style>
 
-<section class="section countries-section">
+<section class="countries-section">
 
   <h2 class="countries-heading">Explore Countries 🌍</h2>
 
@@ -233,9 +250,8 @@ function showCountries(list) {
 
     const emoji = countryFlag(country.code);
 
-    // Use the same Twemoji method as the TALKVERSE dashboard.
     if (window.twemoji) {
-      flag.innerHTML = twemoji.parse(emoji);
+      flag.innerHTML = window.twemoji.parse(emoji);
     } else {
       flag.textContent = emoji;
     }
