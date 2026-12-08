@@ -1,104 +1,382 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07140d">
 <title>TALKVERSE | Safety Centre</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#080e1b;color:white;line-height:1.7}
-header{background:#101b2d;padding:22px 8%;display:flex;justify-content:space-between}
-.logo{color:#20d69b;font-size:23px;font-weight:bold}
-a{color:#20d69b;text-decoration:none}
-main{max-width:850px;margin:45px auto;padding:20px}
-h1{font-size:34px;margin-bottom:10px}
-.intro{color:#aab8ca;margin-bottom:30px}
-section{background:#111f33;border:1px solid #20354c;padding:25px;border-radius:12px;margin-bottom:20px}
-h2{color:#20d69b;margin-bottom:12px}
-ul{padding-left:22px}
-li{margin:8px 0}
-.warning{border-left:4px solid #20d69b;background:#14283a;padding:20px;border-radius:8px;margin:20px 0}
-footer{text-align:center;padding:30px;color:#8292a8}
+:root {
+  --bg:#07140d;
+  --panel:#0d2115;
+  --panel2:#12301d;
+  --green:#22c55e;
+  --light:#4ade80;
+  --text:#f4fff6;
+  --muted:#a5bba9;
+  --border:rgba(34,197,94,.23);
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at 10% 5%,rgba(34,197,94,.14),transparent 40%),
+    linear-gradient(135deg,#06110a,#0b1b11 55%,#07140d);
+  color:var(--text);
+  line-height:1.7;
+  min-height:100vh;
+}
+
+a {
+  color:var(--light);
+  text-decoration:none;
+}
+
+header {
+  min-height:75px;
+  padding:15px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  background:rgba(7,20,13,.95);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:900;
+  color:var(--green);
+  letter-spacing:1px;
+}
+
+.logo span {
+  color:white;
+}
+
+.dashboard-link {
+  padding:9px 16px;
+  border:1px solid var(--border);
+  border-radius:25px;
+  font-size:13px;
+}
+
+.dashboard-link:hover {
+  background:var(--panel2);
+}
+
+main {
+  max-width:950px;
+  margin:45px auto;
+  padding:0 20px;
+}
+
+.hero {
+  padding:35px;
+  border-radius:22px;
+  background:
+    radial-gradient(circle at 90% 10%,rgba(34,197,94,.2),transparent 35%),
+    linear-gradient(120deg,#12301d,#0d2115 65%,#102719);
+  border:1px solid var(--border);
+  margin-bottom:28px;
+}
+
+.hero-label {
+  color:var(--light);
+  font-size:12px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+
+h1 {
+  font-size:36px;
+  margin:12px 0;
+}
+
+.hero p {
+  color:var(--muted);
+  max-width:650px;
+}
+
+.status {
+  display:inline-block;
+  margin-top:18px;
+  padding:7px 12px;
+  border-radius:20px;
+  background:rgba(34,197,94,.12);
+  border:1px solid var(--border);
+  color:var(--light);
+  font-size:12px;
+}
+
+.section-heading {
+  margin:32px 0 16px;
+}
+
+.section-heading h2 {
+  font-size:21px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:4px;
+}
+
+.safety-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+
+.safety-card {
+  background:linear-gradient(145deg,#12301d,#0b1b11);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:23px;
+  transition:.2s;
+}
+
+.safety-card:hover {
+  border-color:var(--green);
+  transform:translateY(-3px);
+}
+
+.card-icon {
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+.safety-card h2 {
+  color:var(--light);
+  font-size:18px;
+  margin-bottom:12px;
+}
+
+ul {
+  padding-left:20px;
+}
+
+li {
+  color:#c6d7c9;
+  font-size:14px;
+  margin:8px 0;
+}
+
+.notice {
+  margin-top:22px;
+  padding:23px;
+  border-radius:16px;
+  background:rgba(34,197,94,.09);
+  border:1px solid var(--border);
+}
+
+.notice h2 {
+  color:var(--light);
+  margin-bottom:9px;
+  font-size:19px;
+}
+
+.notice p {
+  color:#c6d7c9;
+  font-size:14px;
+}
+
+.notice.warning {
+  border-left:4px solid #eab308;
+  background:rgba(234,179,8,.07);
+}
+
+.notice.warning h2 {
+  color:#facc15;
+}
+
+footer {
+  text-align:center;
+  padding:30px 15px;
+  margin-top:50px;
+  color:#829b88;
+  border-top:1px solid var(--border);
+  font-size:12px;
+}
+
+@media(max-width:650px) {
+  header {
+    padding:14px;
+  }
+
+  .logo {
+    font-size:19px;
+  }
+
+  main {
+    margin:25px auto;
+    padding:0 14px;
+  }
+
+  .hero {
+    padding:24px;
+  }
+
+  h1 {
+    font-size:28px;
+  }
+
+  .safety-grid {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    transition:none!important;
+  }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="logo">TALKVERSE 🌍</div>
-<a href="dashboard.html">Dashboard</a>
+  <a class="logo" href="dashboard.html">
+    TALK<span>VERSE</span> 🌍
+  </a>
+
+  <a class="dashboard-link" href="dashboard.html">
+    ← Dashboard
+  </a>
 </header>
 
 <main>
 
-<h1>🛡️ Safety Centre</h1>
-<p class="intro">Your safety matters. Help us make every conversation respectful.</p>
+  <section class="hero">
+    <div class="hero-label">YOUR SAFETY MATTERS</div>
+    <h1>🛡️ Safety Centre</h1>
+    <p>
+      A respectful community starts with everyone.
+      Learn how to protect your privacy, recognize
+      inappropriate behaviour and help keep TALKVERSE safe.
+    </p>
+    <div class="status">Community Safety Guidelines</div>
+  </section>
 
-<section>
-<h2>1. Respect Everyone</h2>
-<ul>
-<li>Treat every person with kindness.</li>
-<li>No bullying, harassment or threats.</li>
-<li>Respect different cultures and opinions.</li>
-<li>Do not pressure anyone to share personal information.</li>
-</ul>
-</section>
+  <div class="section-heading">
+    <h2>Our Safety Guidelines</h2>
+    <p>Important rules and advice for every community member.</p>
+  </div>
 
-<section>
-<h2>2. Zero Tolerance for Explicit Content</h2>
-<ul>
-<li>No pornography or nudity.</li>
-<li>No sexually inappropriate behaviour.</li>
-<li>No sharing explicit images or videos.</li>
-<li>Inappropriate content must be reported and reviewed.</li>
-</ul>
-</section>
+  <div class="safety-grid">
 
-<section>
-<h2>3. Protect Your Privacy</h2>
-<ul>
-<li>Never share your password.</li>
-<li>Do not reveal your home address or phone number.</li>
-<li>Be careful when sharing photos and personal details.</li>
-<li>Do not share another person's private information.</li>
-</ul>
-</section>
+    <section class="safety-card">
+      <div class="card-icon">🤝</div>
+      <h2>1. Respect Everyone</h2>
+      <ul>
+        <li>Treat every person with kindness.</li>
+        <li>No bullying, harassment or threats.</li>
+        <li>Respect different cultures and opinions.</li>
+        <li>Never pressure someone to communicate with you.</li>
+      </ul>
+    </section>
 
-<section>
-<h2>4. Younger User Protection</h2>
-<ul>
-<li>Younger users must have age-appropriate supervised spaces.</li>
-<li>Younger users must remain separate from adult spaces.</li>
-<li>No unrestricted private random video matching for minors.</li>
-<li>Guardian involvement and effective moderation are required.</li>
-</ul>
-</section>
+    <section class="safety-card">
+      <div class="card-icon">🚫</div>
+      <h2>2. Prohibited Content</h2>
+      <ul>
+        <li>No pornography or nudity.</li>
+        <li>No sexually inappropriate behaviour.</li>
+        <li>No sharing explicit images or videos.</li>
+        <li>No threats, exploitation or harmful content.</li>
+      </ul>
+    </section>
 
-<section>
-<h2>5. Reporting and Blocking</h2>
-<ul>
-<li>Report suspicious or inappropriate behaviour.</li>
-<li>Stop interacting with anyone who makes you uncomfortable.</li>
-<li>Use blocking tools when they become available.</li>
-<li>Contact a trusted adult if you feel unsafe.</li>
-</ul>
-<p><strong>Important:</strong> Reporting and blocking tools are not yet active in this prototype.</p>
-</section>
+    <section class="safety-card">
+      <div class="card-icon">🔐</div>
+      <h2>3. Protect Your Privacy</h2>
+      <ul>
+        <li>Never share your password or login codes.</li>
+        <li>Avoid sharing your home address.</li>
+        <li>Think carefully before sharing photos.</li>
+        <li>Never publish another person's private information.</li>
+      </ul>
+    </section>
 
-<div class="warning">
-<h2>Our Safety Promise</h2>
-TALKVERSE aims to provide a respectful, moderated environment.
-Safety systems must be developed and tested before real users
-can communicate through the platform.
-</div>
+    <section class="safety-card">
+      <div class="card-icon">👨‍👩‍👧</div>
+      <h2>4. Younger User Protection</h2>
+      <ul>
+        <li>Young users need protected, age-appropriate spaces.</li>
+        <li>Keep younger users separate from adult spaces.</li>
+        <li>No unrestricted private random video matching for minors.</li>
+        <li>Effective moderation and appropriate guardian involvement are required.</li>
+      </ul>
+    </section>
 
-<p><a href="index.html">← Back to homepage</a></p>
+    <section class="safety-card">
+      <div class="card-icon">🚨</div>
+      <h2>5. Reporting Behaviour</h2>
+      <ul>
+        <li>Report suspicious or inappropriate behaviour.</li>
+        <li>Do not respond to threatening messages.</li>
+        <li>Keep relevant evidence if you need help reporting an incident.</li>
+        <li>Contact a trusted adult if you feel unsafe.</li>
+      </ul>
+    </section>
+
+    <section class="safety-card">
+      <div class="card-icon">🚷</div>
+      <h2>6. Blocking and Boundaries</h2>
+      <ul>
+        <li>You do not have to communicate with anyone.</li>
+        <li>Stop conversations that make you uncomfortable.</li>
+        <li>Use blocking tools when available.</li>
+        <li>Respect another person's decision not to communicate.</li>
+      </ul>
+    </section>
+
+  </div>
+
+  <section class="notice warning">
+    <h2>⚠️ Important: Prototype Limitations</h2>
+    <p>
+      Reporting and blocking are currently guidelines only.
+      These tools are not yet connected or active.
+      Do not rely on this page as an active reporting system.
+      Safety systems must be implemented and tested before
+      unrestricted communication is enabled.
+    </p>
+  </section>
+
+  <section class="notice">
+    <h2>💚 Our Safety Promise</h2>
+    <p>
+      TALKVERSE aims to create a respectful, inclusive and
+      protected community. We are working toward stronger
+      privacy controls, effective moderation, safe reporting
+      and age-appropriate experiences.
+    </p>
+  </section>
+
+  <p style="margin-top:25px">
+    <a href="dashboard.html">← Return to Dashboard</a>
+  </p>
 
 </main>
 
 <footer>
-© 2026 TALKVERSE 🌍 | Connect. Discover. Respect.
+  © 2026 TALKVERSE 🌍
+  <br>
+  Connect. Communicate. Discover. Respect.
 </footer>
 
 </body>
